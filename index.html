@@ -21,6 +21,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',system-ui,sans-serif}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+.hero>*{min-width:0}
 body{
   background:
     radial-gradient(circle at 85% 8%,rgba(139,92,246,.22),transparent 38%),
@@ -176,6 +178,30 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
   .grid{grid-template-columns:1fr}
   .about-card{flex-direction:column;text-align:center}
 }
+
+body{background:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(circle at 10% 30%,rgba(139,92,246,.2),transparent 40%),radial-gradient(circle at 90% 5%,rgba(34,211,238,.14),transparent 35%),#080d1a}
+.phone-box{position:relative;background:none!important;border:0!important;box-shadow:none!important;min-height:340px;display:grid;place-items:center}
+.phone{width:180px;height:320px;border:6px solid #1e293b;border-radius:34px;background:#0b1224;padding:20px 12px;transform:rotate(-8deg);box-shadow:0 0 60px rgba(99,102,241,.5)}
+.phone small{display:block;text-align:center;font-weight:800;margin-bottom:14px}
+.phone div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone span{background:#17213a;border-radius:14px;padding:12px 4px;text-align:center;font-size:.65rem}
+.phone b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:12px;color:#fff;font-size:1.1rem}
+.f{position:absolute;font-style:normal;font-weight:800;background:rgba(30,41,75,.85);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:7px 12px}
+.f1{left:4%;top:38%;color:#fbbf24;transform:rotate(-8deg)}.f2{right:6%;bottom:22%;color:#67e8f9}.f3{left:18%;top:10%;color:#a78bfa}.f4{left:10%;bottom:12%;font-size:1.5rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important}
+.grid .card{padding:14px;border-radius:16px;background:linear-gradient(160deg,#141c30,#0f1626);display:flex;flex-direction:column}
+.grid .card>p{display:none}.grid .chips{margin-block:8px}
+.grid .row{margin-top:auto}
+.grid .row .btn.main{flex:1 1 100%;background:linear-gradient(90deg,#22d3ee,#8b5cf6);border:0;color:#fff}
+.grid .row .btn{padding:7px;font-size:.82rem}
+.btn.main{color:#fff}
+.cover{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.shots img{height:240px;border-radius:12px}
+.sec{margin-block:26px;scroll-margin-top:90px}.req,.req2{display:grid;gap:10px}.req2[hidden]{display:none}.qr{display:grid;place-items:center;margin-top:12px}.qr:not(:empty){background:#fff;padding:12px;border-radius:12px}
+textarea{background:var(--sur);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;min-height:90px}
+#topList{padding-inline-start:22px}#topList li{padding:8px 0;border-bottom:1px solid var(--bd)}
+.nav-links{flex-wrap:wrap}
+@media(max-width:1100px){.header-search{display:none}}
 </style>
 </head>
 <body>
@@ -189,7 +215,7 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
       <a href="#home">الرئيسية</a>
       <a href="#cat">الأقسام</a>
       <a href="#lib">التطبيقات</a>
-      <a href="#about">عن المطور</a>
+      <a href="#about">عن المطور</a><a href="#top">الأكثر تحميلاً</a><a href="#suggest">اقترح تطبيقاً</a><a href="#submit">أرسل تطبيقك</a><a href="#guide">الدليل</a><a href="#account">حسابي</a>
     </nav>
     <div class="header-search">
       <input id="qTop" type="search" placeholder="ابحث عن تطبيق..." aria-label="بحث سريع">
@@ -204,7 +230,7 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
     <button id="favBtn" type="button">المفضلة (0)</button>
     <a href="#lib">كل التطبيقات</a>
     <a href="#cat">الأقسام</a>
-    <a href="#about">عن المطور</a>
+    <a href="#about">عن المطور</a><a href="#top">الأكثر تحميلاً</a><a href="#suggest">اقترح تطبيقاً</a><a href="#submit">أرسل تطبيقك</a><a href="#guide">الدليل</a><a href="#account">حسابي</a>
   </nav>
 
   <section class="hero" id="home">
@@ -219,26 +245,14 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
     </div>
 
     <div class="phone-box" aria-hidden="true">
-      <svg class="phone-svg" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#22d3ee"/>
-            <stop offset="100%" stop-color="#8b5cf6"/>
-          </linearGradient>
-        </defs>
-        <rect x="95" y="12" width="170" height="236" rx="28" fill="#0b1120" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
-        <rect x="150" y="22" width="60" height="8" rx="4" fill="#1e293b"/>
-        <rect x="115" y="46" width="130" height="26" rx="10" fill="#172238"/>
-        <rect x="115" y="84" width="58" height="58" rx="16" fill="url(#g1)"/>
-        <rect x="187" y="84" width="58" height="58" rx="16" fill="#172238" stroke="rgba(34,211,238,.35)"/>
-        <rect x="115" y="156" width="58" height="58" rx="16" fill="#172238" stroke="rgba(139,92,246,.35)"/>
-        <rect x="187" y="156" width="58" height="58" rx="16" fill="url(#g1)" opacity=".85"/>
-        <path d="M135 113L144 104M144 122L135 113M153 104L144 113L153 122" stroke="#06121a" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+      <div class="phone"><small>متجر التطبيقات</small><div><span><b style="background:linear-gradient(135deg,#06b6d4,#7c3aed)">C</b>Canva</span><span><b style="background:#22c55e">✆</b>WhatsApp</span><span><b style="background:#6366f1">🎮</b>ألعاب</span><span><b style="background:#3b82f6">✓</b>أدوات</span></div></div><em class="f f1">★★★★★</em><em class="f f2">&lt;/&gt; APK</em><em class="f f3">✦</em><em class="f f4">📦</em>
     </div>
   </section>
 
+  <section class="panel" style="margin-block:20px"><span class="badge">مساعد التطبيقات</span><h2>ما الذي تريد إنجازه اليوم؟</h2>
+  <div class="pills"><button class="pill" type="button" data-goal="إنتاجية">تنظيم مهامه</button><button class="pill" type="button" data-goal="صور وفيديو">تحرير صور</button><button class="pill" type="button" data-goal="تعليم">تعلّم لغة</button></div></section>
   <div id="lib" style="scroll-margin-top:84px"></div>
+  <h2>التطبيقات والألعاب المختارة</h2>
   <section class="panel" aria-label="البحث والتصفية">
     <label class="label" for="q">ابحث بالاسم أو المطوّر أو القسم</label>
     <input id="q" type="search" placeholder="مثال: واتساب، كانفا، تعليم، ألعاب">
@@ -263,6 +277,30 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
 
   <section class="grid" id="grid" aria-label="قائمة التطبيقات"></section>
 
+  <section id="top" class="sec"><h2>الأكثر تحميلاً</h2><ol id="topList"></ol></section>
+
+  <section id="suggest" class="sec panel"><h2>اقترح تطبيقاً</h2>
+    <form class="req" data-type="suggest"><input name="app_name" required maxlength="100" placeholder="اسم التطبيق"><textarea name="message" maxlength="1000" placeholder="لماذا تقترحه؟"></textarea><button class="btn main">إرسال الاقتراح</button><p class="meta"></p></form></section>
+
+  <section id="submit" class="sec panel"><h2>أرسل تطبيقك</h2>
+    <form class="req" data-type="submit"><input name="name" required maxlength="100" placeholder="اسم المطوّر"><input name="email" type="email" required maxlength="200" placeholder="البريد الإلكتروني"><input name="app_name" required maxlength="100" placeholder="اسم التطبيق"><input name="link" type="url" pattern="https://.*" required maxlength="500" placeholder="رابط التحميل الرسمي https://"><button class="btn main">إرسال للمراجعة</button><p class="meta"></p></form></section>
+
+  <section id="guide" class="sec"><h2>الدليل</h2>
+    <details><summary>كيف تعرف التطبيق الآمن؟</summary><p>تأكد من اسم المطوّر، واقرأ الصلاحيات المطلوبة، وابتعد عن تطبيق يطلب ما لا يحتاجه.</p></details>
+    <details><summary>الرابط الرسمي والنسخة المعدّلة</summary><p>الرابط الرسمي يأتي من موقع المطوّر أو المتجر. النسخ المعدّلة قد تحتوي برامج ضارة وتسرق بياناتك.</p></details>
+    <details><summary>حماية الجهاز بعد التثبيت</summary><p>راجع الصلاحيات، وحدّث التطبيقات والنظام، واحذف ما لا تستخدمه.</p></details></section>
+
+  <section class="sec"><h2>الخصوصية والشروط</h2>
+    <details><summary>سياسة الخصوصية</summary><p>نحفظ ما تكتبه في نموذجي الاقتراح والإرسال لمراجعته فقط، ونحفظ بريد المشتركين. إذا أنشأت حساباً نحفظ بريدك ومفضلتك لمزامنتها، وبدون حساب تبقى المفضلة على جهازك. التخزين لدى Supabase.</p></details>
+    <details><summary>شروط الاستخدام</summary><p>التطبيقات وعلاماتها ملك لمطوّريها. الروابط الخارجية تخضع لشروط أصحابها، وتطبيقات المطور مرفوعة على تخزين الموقع.</p></details></section>
+
+  <section id="account" class="sec panel"><h2>حسابي</h2><p class="meta">سجّل لتجد مفضلتك على أي جهاز.</p>
+    <form id="acc" class="req2"><input id="accEmail" type="email" required placeholder="البريد الإلكتروني" autocomplete="username"><input id="accPass" type="password" required minlength="8" placeholder="كلمة المرور (8 أحرف على الأقل)" autocomplete="current-password"><button class="btn main" value="login">دخول</button><button class="btn" value="signup">إنشاء حساب</button></form>
+    <button class="btn" id="accOut" type="button" hidden>تسجيل الخروج</button><p class="meta" id="accMsg"></p></section>
+
+  <section class="sec panel"><h2>اشترك في متابعة التطبيقات</h2>
+    <form id="sub" class="req2"><input type="email" required maxlength="200" placeholder="you@example.com"><button class="btn main">اشترك</button></form><p class="meta" id="subMsg"></p></section>
+
   <section class="about-card" id="about">
     <div class="avatar">ي ع</div>
     <div>
@@ -280,24 +318,26 @@ footer a{color:var(--ac);text-decoration:none;font-weight:700}
 </main>
 
 <footer>
-  © 2026 المطور يوسف عبدالحميد · <a href="admin.html">دخول المطور</a>
+  © 2026 المطور يوسف عبدالحميد · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="admin.html">دخول المطور</a>
 </footer>
 
 <dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
 const URL_='https://yfoxtbhcjzmqbljvsfnd.supabase.co';
 const KEY='sb_publishable_dy0KTGNXz9cX4EKIT265_g_EI5WDw1u';
 const A='أندرويد', I='آيفون';
 const app=(id,name,dev,cat,os,size,rating,url,desc)=>({id,name,dev,cat,os,size,rating,url,desc,date:0});
-let apps=[
-  app('canva','كانفا','Canva','صور وفيديو',[A,I],112,4.8,'https://www.canva.com/download/','تصميم منشورات وشعارات وعروض تقديمية من الجوال أو الحاسب.'),
-  app('whatsapp','واتساب','WhatsApp Inc.','تواصل اجتماعي',[A,I],68,4.7,'https://www.whatsapp.com/download','مراسلة ومكالمات صوتية ومرئية مع مجموعات وقنوات.'),
-  app('minecraft','ماين كرافت','Mojang Studios','ألعاب',[A],640,4.7,'https://www.minecraft.net/en-us/download','عالم مفتوح من البناء والاستكشاف.'),
-  app('duolingo','دولينجو','Duolingo','تعليم',[A,I],46,4.6,'https://www.duolingo.com/','تعلّم اللغات بجلسات قصيرة يومية.'),
-  app('notion','نوتشن','Notion Labs','إنتاجية',[A,I],74,4.5,'https://www.notion.com/desktop','ملاحظات ومهام ومستندات في مساحة واحدة.'),
-  app('bitwarden','بت واردن','Bitwarden Inc.','أدوات',[A],32,4.4,'https://bitwarden.com/download/','مدير كلمات مرور مفتوح المصدر.')
+const fallback=[
+  app('canva','كانفا','Canva','صور وفيديو',[A,I],112,0,'https://www.canva.com/download/','تصميم منشورات وشعارات وعروض تقديمية من الجوال أو الحاسب.'),
+  app('whatsapp','واتساب','WhatsApp Inc.','تواصل اجتماعي',[A,I],68,0,'https://www.whatsapp.com/download','مراسلة ومكالمات صوتية ومرئية مع مجموعات وقنوات.'),
+  app('minecraft','ماين كرافت','Mojang Studios','ألعاب',[A],640,0,'https://www.minecraft.net/en-us/download','عالم مفتوح من البناء والاستكشاف.'),
+  app('duolingo','دولينجو','Duolingo','تعليم',[A,I],46,0,'https://www.duolingo.com/','تعلّم اللغات بجلسات قصيرة يومية.'),
+  app('notion','نوتشن','Notion Labs','إنتاجية',[A,I],74,0,'https://www.notion.com/desktop','ملاحظات ومهام ومستندات في مساحة واحدة.'),
+  app('bitwarden','بت واردن','Bitwarden Inc.','أدوات',[A],32,0,'https://bitwarden.com/download/','مدير كلمات مرور مفتوح المصدر.')
 ];
+let apps=[];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let favs=[], onlyFav=false, selCat='', selOs='';
@@ -309,20 +349,52 @@ function cats(){
   pills('catPills','كل الأقسام',[...new Set(apps.map(a=>a.cat))],selCat);
   pills('osPills','كل الأنظمة',[A,I],selOs);
 }
+function drawTop(){$('topList').innerHTML=[...apps].sort((x,y)=>(y.dl||0)-(x.dl||0)).slice(0,5).map(a=>`<li>${esc(a.name)} <span class="meta">· ${a.dl||0} تحميل</span></li>`).join('')}
 function draw(){
+  drawTop();
   const q=$('q').value.trim().toLowerCase(), c=selCat, o=selOs;
   const list=apps.filter(a=>(!onlyFav||favs.includes(a.id))&&(!c||a.cat===c)&&(!o||a.os.includes(o))&&[a.name,a.dev,a.cat,a.id].join(' ').toLowerCase().includes(q))
     .sort($('sort').value==='new'?(x,y)=>y.date-x.date:(x,y)=>(y.rating||0)-(x.rating||0));
   $('count').textContent='عدد النتائج: '+list.length;
-  $('grid').innerHTML=list.map(a=>`<article class="card"><div class="head"><span class="ico">${esc(a.name[0])}</span><div><h3>${esc(a.name)}</h3><div class="meta">${esc(a.dev)}</div></div>${a.rating?`<span class="rate">${a.rating}</span>`:''}</div><div class="chips">${[a.cat,a.os.join(' و'),a.size?a.size+' ميجابايت':''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(a.desc)}</p>${actions(a)}</article>`).join('')||'<p class="meta">لا يوجد تطبيق مطابق.</p>';
+  $('grid').innerHTML=list.map(a=>`<article class="card">${a.imgs?.length?`<img class="cover" src="${esc(a.imgs[0])}" alt="صورة ${esc(a.name)}" loading="lazy">`:''}<div class="head"><span class="ico">${esc(a.name[0])}</span><div><h3>${esc(a.name)}</h3><div class="meta">${esc(a.dev)}</div></div>${a.rating?`<span class="rate">${a.rating}</span>`:''}</div><div class="chips">${[a.cat,a.os.join(' و'),a.size?a.size+' ميجابايت':''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}${a.mine?'<span class="badge">تطبيقي</span>':''}</div><p>${esc(a.desc)}</p>${actions(a)}</article>`).join('')||'<p class="meta">لا يوجد تطبيق مطابق.</p>';
   $('favBtn').textContent=onlyFav?'عرض الكل':`المفضلة (${apps.filter(a=>favs.includes(a.id)).length})`;
 }
+let user=null;
+const api=(path,body,extra={})=>fetch(URL_+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(user?{Authorization:'Bearer '+user.access_token}:{}),...extra},body:JSON.stringify(body)});
+function saveFavs(){
+  try{localStorage.setItem('favs',JSON.stringify(favs))}catch(x){}
+  if(user)api('/rest/v1/favorites',{user_id:user.user.id,ids:favs},{Prefer:'resolution=merge-duplicates'}).then(r=>{if(!r.ok)$('accMsg').textContent='تعذّرت مزامنة المفضلة، سجّل الدخول من جديد.'}).catch(()=>{});
+}
+function showUser(){$('acc').hidden=!!user;$('accOut').hidden=!user;$('accMsg').textContent=user?'مسجّل باسم '+user.user.email:''}
+$('acc').addEventListener('submit',async e=>{
+  e.preventDefault();const signup=e.submitter?.value==='signup';$('accMsg').textContent='لحظة...';
+  try{
+    const r=await api(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email:$('accEmail').value.trim(),password:$('accPass').value});
+    const d=await r.json();
+    if(!r.ok)throw new Error(signup?'تعذّر إنشاء الحساب، ربما البريد مسجل أو الكلمة ضعيفة.':'البريد أو كلمة المرور غير صحيحة.');
+    if(!d.access_token){$('accMsg').textContent='راجع بريدك لتأكيد الحساب ثم سجّل الدخول.';return}
+    user=d;$('acc').reset();showUser();
+    const f=await fetch(URL_+'/rest/v1/favorites?select=ids',{headers:{apikey:KEY,Authorization:'Bearer '+user.access_token}});
+    if(f.ok){const saved=await f.json();favs=[...new Set([...favs,...(saved[0]?.ids||[])])];saveFavs();draw()}
+  }catch(x){$('accMsg').textContent=x.message}
+});
+$('accOut').onclick=()=>{user=null;favs=[];try{localStorage.removeItem('favs')}catch(x){}showUser();draw()};
+$('sub').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  const r=await api('/rest/v1/subscribers',{email:f.querySelector('input').value.trim().toLowerCase()}).catch(()=>null);
+  if(r&&(r.ok||r.status===409)){f.reset();$('subMsg').textContent='تم تسجيل بريدك، شكراً لاشتراكك.'}else $('subMsg').textContent='تعذّر الاشتراك، تأكد من البريد.';
+});
 document.addEventListener('click',e=>{
+  if(e.target.dataset.copy)navigator.clipboard.writeText(e.target.dataset.copy).then(()=>e.target.textContent='تم النسخ',()=>e.target.textContent='تعذّر النسخ');
+  if(e.target.dataset.qr){const box=$('qr');box.replaceChildren();if(window.QRCode)new QRCode(box,{text:e.target.dataset.qr,width:180,height:180});else box.textContent='تعذّر إنشاء الرمز.'}
+  const link=e.target.closest('a[target=_blank]');
+  if(link){const a=apps.find(x=>x.url===link.getAttribute('href'));if(a&&a.id.startsWith('db')){a.dl=(a.dl||0)+1;drawTop();fetch(URL_+'/rest/v1/rpc/count_download',{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({app_id:Number(a.id.slice(2))})}).catch(()=>{})}}
+  if(e.target.dataset.goal){selCat=e.target.dataset.goal;selOs='';onlyFav=false;$('q').value='';cats();draw();$('lib').scrollIntoView()}
   const d=e.target.dataset, f=d.fav, i=d.info;
   if(d.cat!==undefined){selCat=d.cat;cats();draw()}
   if(d.os!==undefined){selOs=d.os;cats();draw()}
-  if(f){favs=favs.includes(f)?favs.filter(x=>x!==f):[...favs,f];try{localStorage.setItem('favs',JSON.stringify(favs))}catch(x){}draw()}
-  if(i){const a=apps.find(x=>x.id===i);$('dlg').innerHTML=`<h2>${esc(a.name)}</h2><p class="meta">${esc(a.dev)} · ${esc(meta(a))}</p><p>${esc(a.desc)}</p><form method="dialog" class="row"><a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener">تحميل</a><button class="btn">إغلاق</button></form>`;$('dlg').showModal()}
+  if(f){favs=favs.includes(f)?favs.filter(x=>x!==f):[...favs,f];saveFavs();draw()}
+  if(i){const a=apps.find(x=>x.id===i);$('dlg').innerHTML=`<h2>${esc(a.name)}</h2><p class="meta">${esc(a.dev)} · ${esc(meta(a))}</p><p>${esc(a.desc)}</p><div class="shots">${(a.imgs||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="لقطة من ${esc(a.name)}"></a>`).join('')}</div><div class="qr" id="qr"></div><form method="dialog" class="row"><button class="btn" type="button" data-qr="${esc(a.url)}">امسح للتحميل على هاتفك</button><button class="btn" type="button" data-copy="${esc(a.url)}">نسخ الرابط</button><a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener">تحميل</a><button class="btn">إغلاق</button></form>`;$('dlg').showModal()}
 });
 $('menuBtn').onclick=()=>{$('menu').hidden=!$('menu').hidden};
 $('menu').addEventListener('click',()=>$('menu').hidden=true);
@@ -330,16 +402,32 @@ $('favBtn').onclick=()=>{onlyFav=!onlyFav;draw();$('lib').scrollIntoView()};
 $('q').addEventListener('input',()=>{ $('qTop').value=$('q').value; draw(); });
 $('qTop').addEventListener('input',()=>{ $('q').value=$('qTop').value; draw(); });
 $('sort').addEventListener('input',draw);
+document.querySelectorAll('.req').forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();const m=f.querySelector('p'),b=f.querySelector('button');b.disabled=true;m.textContent='جاري الإرسال...';
+  try{const r=await fetch(URL_+'/rest/v1/requests',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({type:f.dataset.type,...Object.fromEntries(new FormData(f))})});
+    if(!r.ok)throw r.status;f.reset();m.textContent='وصلنا طلبك، شكراً لك.'}
+  catch(x){m.textContent='تعذّر الإرسال، حاول مرة أخرى.'}
+  b.disabled=false;
+}));
 cats();draw();
 fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}})
   .then(r=>{if(!r.ok)throw r.status;return r.json()})
   .then(rows=>{
-    apps=rows.filter(r=>/^https:\/\//.test(r.download_url))
-      .map(r=>({id:'db'+r.id,name:r.name,dev:'المطور يوسف عبدالحميد',cat:r.category,os:[A],size:r.size_mb,rating:0,url:r.download_url,desc:r.description||'',date:Date.parse(r.created_at)}))
-      .concat(apps);
+    const norm=u=>String(u||'').trim().replace(/\/+$/,'').toLowerCase();
+    const seen=new Set(apps.map(a=>norm(a.url)));
+    const hosted=/\/storage\/v1\/object\/public\//;
+    const mine=[],extra=[];
+    rows.filter(r=>/^https:\/\//.test(r.download_url||'')).forEach(r=>{
+      const url=r.download_url,isMine=hosted.test(url),key=norm(url);
+      if(seen.has(key))return;
+      seen.add(key);
+      const item={id:'db'+r.id,name:r.name,dev:r.dev||(isMine?'يوسف عبدالحميد':'رابط رسمي'),cat:r.category,os:(r.os||A).split(' و'),size:r.size_mb,rating:Number(r.rating)||0,url,desc:r.description||'',dl:r.downloads||0,imgs:(r.images||[]).filter(u=>/^https:\/\//.test(u)),date:Date.parse(r.created_at),mine:isMine};
+      (isMine?mine:extra).push(item);
+    });
+    apps=[...mine,...extra,...apps];
     $('sort').value='new';cats();draw();
   })
-  .catch(()=>{$('count').textContent+=' · تعذّر تحميل تطبيقات المطور، حدّث الصفحة.'});
+  .catch(()=>{apps=fallback;cats();draw();$('count').textContent+=' · تعذّر تحميل تطبيقات المطور، حدّث الصفحة.'});
 </script>
 </body>
 </html>

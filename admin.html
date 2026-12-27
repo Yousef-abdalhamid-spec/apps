@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة المطور | متجر التطبيقات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +71,7 @@ textarea{min-height:96px;resize:vertical}
   <section class="card" id="panelCard" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div>
-        <h2>رفع تطبيق APK</h2>
+        <h2 id="formTitle">إضافة تطبيق</h2>
         <p class="meta" id="userEmail"></p>
       </div>
       <button class="btn" id="logoutBtn" type="button">خروج</button>
@@ -93,12 +94,25 @@ textarea{min-height:96px;resize:vertical}
       <label for="appDesc">الوصف</label>
       <textarea id="appDesc" required></textarea>
 
-      <label for="apkFile">ملف APK (الحد الأقصى 50MB)</label>
-      <input id="apkFile" type="file" required>
+      <label for="appUrl">رابط رسمي (إذا لم ترفع ملفاً)</label>
+      <input id="appUrl" type="url" placeholder="https://">
 
-      <button class="btn main" id="uploadBtn" type="submit">رفع ونشر التطبيق</button>
+      <label for="apkFile">ملف APK (الحد الأقصى 50MB)</label>
+      <input id="apkFile" type="file">
+
+      <label for="appImgs">صور التطبيق (الأولى هي الغلاف، حتى 5MB للصورة)</label>
+      <input id="appImgs" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+
+      <button class="btn main" id="uploadBtn" type="submit">حفظ ونشر</button>
       <div class="msg" id="uploadMsg"></div>
+      <button class="btn" type="button" id="cancelEdit" hidden>إلغاء التعديل</button>
     </form>
+    <h2 style="margin-top:24px">التطبيقات المنشورة</h2>
+    <div id="list"></div>
+    <h2 style="margin-top:24px">الطلبات الواردة</h2>
+    <div id="reqs"></div>
+    <h2 style="margin-top:24px">المشتركون</h2>
+    <p class="meta" id="subs" style="white-space:pre-line;overflow-wrap:anywhere"></p>
   </section>
 </main>
 
@@ -116,11 +130,83 @@ function setMsg(id,text,isErr=false){
   el.classList.toggle('err',isErr);
 }
 
+let rows=[], editing=null;
+const auth=()=>({apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=representation'});
+async function loadList(){
+  const r=await fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}}).catch(()=>null);
+  if(!r||!r.ok){$('list').textContent='تعذّر تحميل القائمة.';return;}
+  rows=await r.json();
+  $('list').replaceChildren(...rows.map(a=>{
+    const d=document.createElement('div');d.style.cssText='display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)';
+    const n=document.createElement('span');n.textContent=a.name;n.style.flex='1';d.append(n);
+    for(const [t,fn] of [['تعديل',startEdit],['حذف',removeApp]]){
+      const b=document.createElement('button');b.type='button';b.className='btn'+(t==='حذف'?' err':'');b.textContent=t;b.onclick=()=>fn(a);d.append(b);
+    }
+    return d;
+  }));
+}
+function startEdit(a){
+  editing=a;
+  $('appName').value=a.name;$('appCat').value=a.category;$('appDesc').value=a.description||'';$('appUrl').value=a.download_url;
+  $('formTitle').textContent='تعديل: '+a.name;$('cancelEdit').hidden=false;
+  $('formTitle').scrollIntoView();
+}
+function endEdit(){editing=null;$('uploadForm').reset();$('formTitle').textContent='إضافة تطبيق';$('cancelEdit').hidden=true;}
+async function removeFile(url){
+  const pre=`${URL_}/storage/v1/object/public/${BUCKET}/`;
+  if(url.startsWith(pre))await fetch(`${URL_}/storage/v1/object/${BUCKET}/${url.slice(pre.length)}`,{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}}).catch(()=>{});
+}
+async function removeApp(a){
+  if(!confirm('حذف «'+a.name+'» نهائياً؟'))return;
+  const r=await fetch(`${URL_}/rest/v1/apps?id=eq.${a.id}`,{method:'DELETE',headers:auth()});
+  const gone=r.ok?await r.json():[];
+  if(!gone.length){setMsg('uploadMsg','تعذّر الحذف، سجّل الخروج وادخل من جديد.',true);return;}
+  await removeFile(a.download_url);
+  await removeImages(a.images);
+  if(editing&&editing.id===a.id)endEdit();
+  loadList();
+}
+
+const IMG=`${URL_}/storage/v1/object/public/app-images/`;
+async function removeImages(list){
+  for(const u of list||[])if(u.startsWith(IMG))await fetch(`${URL_}/storage/v1/object/app-images/${u.slice(IMG.length)}`,{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}}).catch(()=>{});
+}
+async function uploadImages(files){
+  const out=[];
+  for(const [i,f] of files.entries()){
+    const name=`${Date.now()}_${i}.${f.type.split('/')[1]}`;
+    const r=await fetch(`${URL_}/storage/v1/object/app-images/${name}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':f.type},body:f});
+    if(!r.ok){await removeImages(out);throw new Error('فشل رفع الصورة: '+f.name);}
+    out.push(IMG+name);
+  }
+  return out;
+}
+
+async function loadRequests(){
+  const r=await fetch(URL_+'/rest/v1/requests?select=*&order=created_at.desc',{headers:auth()}).catch(()=>null);
+  if(!r||!r.ok){$('reqs').textContent='تعذّر تحميل الطلبات، ادخل من جديد.';return;}
+  const list=await r.json();
+  $('reqs').replaceChildren(...list.map(q=>{
+    const d=document.createElement('div');d.style.cssText='padding:10px 0;border-bottom:1px solid var(--bd);white-space:pre-line;overflow-wrap:anywhere';
+    d.textContent=[(q.type==='submit'?'تطبيق مُرسل: ':'اقتراح: ')+q.app_name,q.name,q.email,q.link,q.message].filter(Boolean).join('\n')+'\n';
+    const b=document.createElement('button');b.type='button';b.className='btn err';b.textContent='حذف';
+    b.onclick=async()=>{if(!confirm('حذف الطلب؟'))return;await fetch(URL_+'/rest/v1/requests?id=eq.'+q.id,{method:'DELETE',headers:auth()});loadRequests();};
+    d.append(b);return d;
+  }));
+  if(!list.length)$('reqs').textContent='لا توجد طلبات.';
+}
+
+async function loadSubs(){
+  const r=await fetch(URL_+'/rest/v1/subscribers?select=email&order=created_at.desc',{headers:auth()}).catch(()=>null);
+  $('subs').textContent=r&&r.ok?((await r.json()).map(x=>x.email).join('\n')||'لا يوجد مشتركون.'):'تعذّر التحميل.';
+}
+
 function showState(){
   const logged=Boolean(session&&session.access_token);
   $('loginCard').hidden=logged;
   $('panelCard').hidden=!logged;
   $('userEmail').textContent=logged?(session.user?.email||''):'';
+  if(logged){loadList();loadRequests();loadSubs();}
 }
 
 try{
@@ -149,6 +235,8 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 
+$('cancelEdit').addEventListener('click',endEdit);
+
 $('logoutBtn').addEventListener('click',()=>{
   session=null;
   try{sessionStorage.removeItem('sb_dev_session');}catch(x){}
@@ -162,20 +250,18 @@ $('uploadForm').addEventListener('submit',async e=>{
     return;
   }
   const file=$('apkFile').files[0];
-  if(!file){setMsg('uploadMsg','اختر ملف APK.',true);return;}
-  if(!/\.apk\+?$/i.test(file.name)){
-    setMsg('uploadMsg','يُسمح بملفات .apk فقط.',true);
-    return;
-  }
-  if(file.size>MAX_BYTES){
-    setMsg('uploadMsg','حجم الملف يتجاوز الحد الأقصى 50MB.',true);
-    return;
-  }
+  const link=$('appUrl').value.trim();
+  if(!file&&!/^https:\/\//.test(link)){setMsg('uploadMsg','اختر ملف APK أو اكتب رابطاً يبدأ بـ https://',true);return;}
+  if(file&&!/\.apk\+?$/i.test(file.name)){setMsg('uploadMsg','يُسمح بملفات .apk فقط.',true);return;}
+  if(file&&file.size>MAX_BYTES){setMsg('uploadMsg','حجم الملف يتجاوز الحد الأقصى 50MB.',true);return;}
 
   $('uploadBtn').disabled=true;
-  setMsg('uploadMsg','جاري رفع ملف APK...');
+  setMsg('uploadMsg',file?'جاري رفع ملف APK...':'جاري الحفظ...');
 
   try{
+    const body={name:$('appName').value.trim(),category:$('appCat').value,description:$('appDesc').value.trim(),download_url:link};
+    if(!editing){body.dev='المطور يوسف عبدالحميد';body.os='أندرويد';}
+    if(file){
     const safeName=Date.now()+'_'+file.name.replace(/\+$/,'').replace(/[^a-zA-Z0-9._-]/g,'_');
     const upRes=await fetch(`${URL_}/storage/v1/object/${BUCKET}/${safeName}`,{
       method:'POST',
@@ -193,28 +279,22 @@ $('uploadForm').addEventListener('submit',async e=>{
     }
 
     const publicUrl=`${URL_}/storage/v1/object/public/${BUCKET}/${safeName}`;
-    const sizeMb=Math.max(1,Math.round(file.size/(1024*1024)));
-
-    const dbRes=await fetch(`${URL_}/rest/v1/apps`,{
-      method:'POST',
-      headers:{
-        apikey:KEY,
-        Authorization:'Bearer '+session.access_token,
-        'Content-Type':'application/json',
-        Prefer:'return=representation'
-      },
-      body:JSON.stringify({
-        name:$('appName').value.trim(),
-        category:$('appCat').value,
-        description:$('appDesc').value.trim(),
-        size_mb:sizeMb,
-        download_url:publicUrl
-      })
-    });
-    if(!dbRes.ok)throw new Error('تم رفع الملف لكن تعذّر حفظ بيانات التطبيق.');
-
-    setMsg('uploadMsg','تم رفع التطبيق ونشره بنجاح.');
-    $('uploadForm').reset();
+      body.download_url=publicUrl;
+      body.size_mb=Math.max(1,Math.round(file.size/(1024*1024)));
+    }
+    const pics=[...$('appImgs').files];
+    if(pics.some(f=>f.size>5*1024*1024))throw new Error('إحدى الصور أكبر من 5MB.');
+    if(pics.length)body.images=await uploadImages(pics);
+    const dbRes=await fetch(`${URL_}/rest/v1/apps`+(editing?`?id=eq.${editing.id}`:''),{method:editing?'PATCH':'POST',headers:auth(),body:JSON.stringify(body)});
+    if(!dbRes.ok||!(await dbRes.json()).length){
+      if(file)await removeFile(body.download_url);
+      await removeImages(body.images);
+      throw new Error('تعذّر حفظ بيانات التطبيق.');
+    }
+    if(editing&&editing.download_url!==body.download_url)await removeFile(editing.download_url);
+    if(editing&&body.images)await removeImages(editing.images);
+    endEdit();loadList();
+    setMsg('uploadMsg','تم الحفظ والنشر بنجاح.');
   }catch(err){
     setMsg('uploadMsg',err.message||'حدث خطأ أثناء الرفع.',true);
   }finally{

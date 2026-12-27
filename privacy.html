@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية | متجر ودليل التطبيقات</title>
+<meta name="description" content="ما يجمعه موقع متجر التطبيقات من بيانات، ولماذا، وأين تُحفظ، وكيف تطلب حذفها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090d16;
+  --sur:#111827;
+  --el:#182235;
+  --bd:rgba(148,163,184,.16);
+  --tx:#f1f5f9;
+  --mu:#94a3b8;
+  --ac:#22d3ee;
+  --pu:#8b5cf6;
+  --gr:linear-gradient(135deg,#22d3ee 0%,#6366f1 55%,#8b5cf6 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  background:
+    linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px) 0 0/34px 34px,
+    radial-gradient(circle at 10% 30%,rgba(139,92,246,.2),transparent 40%),
+    radial-gradient(circle at 90% 5%,rgba(34,211,238,.14),transparent 35%),
+    #080d1a;
+  color:var(--tx);
+  line-height:1.65;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:auto;padding:0 18px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(9,13,22,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bd);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);font-weight:800;flex-shrink:0}
+.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--gr);color:#fff;font-weight:800;box-shadow:0 6px 22px rgba(99,102,241,.35)}
+.brand small{display:block;color:var(--mu);font-weight:400;font-size:.74rem;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{color:var(--mu);text-decoration:none;font-weight:700;font-size:.92rem;padding:7px 12px;border-radius:10px;transition:.2s;white-space:nowrap}
+.nav-links a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.btn{
+  background:var(--el);color:var(--tx);border:1px solid var(--bd);
+  border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;
+  text-decoration:none;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;
+}
+.btn:hover{border-color:rgba(34,211,238,.45)}
+.btn.main,.btn.on{background:var(--gr);border-color:transparent;color:#fff}
+.menu-btn{display:none}
+
+/* Mobile drawer menu */
+#menu{
+  background:var(--sur);border:1px solid var(--bd);border-radius:20px;
+  margin:12px 0;padding:6px 16px;
+}
+#menu a,#menu button{
+  display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--bd);
+  color:var(--tx);text-align:start;text-decoration:none;font-weight:800;font-size:1rem;padding:13px 4px;cursor:pointer;
+}
+#menu>:last-child{border:0}
+
+/* Document */
+.badge{
+  display:inline-block;color:var(--ac);border:1px solid rgba(34,211,238,.35);
+  background:rgba(34,211,238,.1);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700;
+}
+.doc-wrap{max-width:920px;margin-inline:auto}
+.doc-head{padding:38px 0 4px}
+.doc-head h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.3;font-weight:800;margin:14px 0 10px}
+.doc-head p{color:var(--mu);font-size:1rem;max-width:620px}
+.doc-head .meta{color:var(--mu);font-size:.9rem;margin-top:8px}
+.doc-head .btn{margin-top:16px}
+
+.doc{
+  background:var(--sur);border:1px solid var(--bd);border-radius:22px;
+  padding:26px 26px 10px;margin:20px 0 34px;
+}
+.doc h2{
+  font-size:1.06rem;font-weight:800;line-height:1.6;
+  margin:22px 0 8px;padding-inline-start:12px;border-inline-start:3px solid var(--ac);
+}
+.doc h2:first-child{margin-top:2px}
+.doc p{color:var(--mu);font-size:1rem;line-height:1.8}
+.doc ul{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+.doc li{color:var(--mu);font-size:1rem;line-height:1.8}
+.doc li::marker{color:var(--ac)}
+.doc strong{color:var(--tx);font-weight:700}
+.doc a{color:var(--ac);text-decoration:none;font-weight:700}
+.doc a:hover{text-decoration:underline}
+.doc .end{margin:22px 0 18px;color:var(--mu);font-size:.92rem}
+.note{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
+.note p{color:var(--tx);font-size:.94rem}
+
+footer{
+  text-align:center;color:var(--mu);border-top:1px solid var(--bd);
+  padding:24px 16px;margin-top:34px;font-size:.9rem;
+}
+footer a{color:var(--ac);text-decoration:none;font-weight:700}
+
+@media (max-width:960px){
+  .doc-head{padding-top:28px}
+}
+@media (max-width:720px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .doc{padding:20px 18px 6px;border-radius:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav-bar">
+    <a href="index.html" class="brand">
+      <span class="logo" dir="ltr">&lt;/&gt;</span>
+      <span>متجر التطبيقات<small>المطور يوسف عبدالحميد</small></span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="index.html#home">الرئيسية</a>
+      <a href="index.html#cat">الأقسام</a>
+      <a href="index.html#lib">التطبيقات</a>
+      <a href="index.html#about">عن المطور</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+    </nav>
+    <button class="btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav id="menu" hidden aria-label="قائمة الجوال">
+    <a href="index.html">المتجر</a>
+    <a href="index.html#lib">كل التطبيقات</a>
+    <a href="index.html#cat">الأقسام</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="terms.html">شروط الاستخدام</a>
+  </nav>
+
+  <div class="doc-wrap">
+  <section class="doc-head">
+    <span class="badge">سياسة الخصوصية</span>
+    <h1>سياسة الخصوصية</h1>
+    <p>ما نحفظه، ولماذا، وأين، وكيف تطلب حذفه.</p>
+    <p class="meta">آخر تحديث: ديسمبر ٢٠٢٦</p>
+    <a href="index.html" class="btn main">العودة للمتجر</a>
+  </section>
+
+  <article class="doc">
+    <h2>عن هذه السياسة</h2>
+    <p>هذه الصفحة تشرح ما يجمعه موقع «متجر ودليل التطبيقات» من بيانات، ولماذا، وأين تُحفظ، وكيف تطلب حذفها. الموقع دليل لعرض التطبيقات وروابطها، ويُنشره ويطوّره المطور يوسف عبدالحميد.</p>
+
+    <h2>١. عند التصفح بدون حساب</h2>
+    <p>يمكنك تصفح الموقع والانتقال إلى روابط التطبيقات بدون تسجيل. في هذه الحالة لا نحفظ عنك أي بيانات شخصية، ولا شيء يُخزَّن على السيرفر. المفضلة تُحفظ في التخزين المحلي لمتصفحك على جهازك، وتبقى هناك حتى تحذف بيانات المتصفح أو تزيلها بنفسك.</p>
+
+    <h2>٢. عند إنشاء حساب</h2>
+    <p>الحساب اختياري، والغرض الوحيد منه هو حفظ مفضلتك لتجدها على أكثر من جهاز. عند إنشائه نحفظ بريدك الإلكتروني وكلمة المرور، وكلمة المرور تُدار عبر Supabase ولا تظهر لنا كنص. تُحفظ أيضاً قائمة التطبيقات التي أضفتها إلى المفضلة، مرتبطة بحسابك.</p>
+
+    <h2>٣. ما تحفظه النماذج</h2>
+    <ul>
+      <li><strong>اقترح تطبيقاً:</strong> اسم التطبيق والرسالة التي تكتبها.</li>
+      <li><strong>أرسل تطبيقك:</strong> اسم المطوّر، البريد الإلكتروني، اسم التطبيق، ورابط التحميل.</li>
+      <li><strong>الاشتراك:</strong> البريد الإلكتروني فقط.</li>
+    </ul>
+    <p style="margin-top:10px">الحقول الظاهرة في كل نموذج هي فقط ما يُحفظ. لا نطلب ولا نخزّن أي بيانات أخرى عنك.</p>
+
+    <h2>٤. عدّاد التحميلات</h2>
+    <p>عند فتح رابط تحميل تطبيق من تطبيقات المطور يُضاف واحد إلى عدّاد تحميلات ذلك التطبيق. العدّاد رقم إجمالي فقط ولا يُربط بك ولا يُستخدم لتتبعك.</p>
+
+    <h2>٥. أين تُحفظ البيانات</h2>
+    <p>قاعدة البيانات والتخزين لدى Supabase. صور التطبيقات وملفات APK تُقدَّم من تخزين Supabase أيضاً. الموقع يحمّل خط Cairo من Google Fonts، ومكتبة رموز QR من cdnjs. هاتان خدمتان خارجيتان، ومتصفحك يتصل بهما مباشرة عند فتح الصفحة، وقد تسجّل كل منهما عنوان IP الخاص بك حسب سياساتها. وقد تحتفظ خدمة الاستضافة بسجلات الطلبات التقنية المعتادة.</p>
+
+    <h2>٦. ما لا نفعله</h2>
+    <p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبع أو بيكسل، ولا نشارك بياناتك مع أي طرف آخر. الاستثناء الوحيد هو الخدمات المذكورة في البند السابق، لأنها هي التي يعمل عليها الموقع.</p>
+
+    <h2>٧. حذف بياناتك</h2>
+    <p>الموقع لا ينشر بريداً للتواصل. لطلب حذف حسابك أو حذف ما أرسلته عبر النماذج، استخدم نموذج «اقترح تطبيقاً» في الصفحة الرئيسية، واكتب في الرسالة أنك تطلب حذف بياناتك مع البريد الإلكتروني المستخدم. سنحذف ما يخصك.</p>
+
+    <h2>٨. تغييرات على السياسة</h2>
+    <p>إذا تغيّر ما يجمعه الموقع أو طريقة استخدامه، سنحدّث هذه الصفحة ونغيّر تاريخ آخر تحديث في أعلاها.</p>
+
+    <p class="end">للاستخدام والمسؤوليات، راجع <a href="terms.html">شروط الاستخدام</a>.</p>
+  </article>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 المطور يوسف عبدالحميد · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="index.html">المتجر</a>
+</footer>
+
+<script>
+var b=document.getElementById('menuBtn'),m=document.getElementById('menu');
+b.addEventListener('click',function(){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});
+m.addEventListener('click',function(){m.hidden=true;b.setAttribute('aria-expanded','false')});
+</script>
+</body>
+</html>
