@@ -1191,7 +1191,7 @@
     }
 
     async function uploadApkToSupabase(file, meta, token) {
-      const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const safeName = `${Date.now()}_${file.name.replace(/\+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
       const uploadUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${safeName}`;
 
       const uploadRes = await fetch(uploadUrl, {
@@ -1240,7 +1240,7 @@
 
     function handleApkFile(file) {
       if (!file) return;
-      if (!file.name.toLowerCase().endsWith('.apk')) {
+      if (!/\.apk\+?$/i.test(file.name)) {
         alert('يرجى اختيار ملف بصيغة .apk فقط. اسم الملف المختار: ' + file.name);
         fileInput.value = '';
         selectedApkFile = null;
