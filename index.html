@@ -950,7 +950,7 @@
             <div class="dropzone-icon">📦</div>
             <strong>اضغط لاختيار ملف APK أو اسحبه وأفلته هنا</strong>
             <p>يدعم ملفات .apk فقط</p>
-            <input type="file" id="apkFileInput" accept=".apk,application/vnd.android.package-archive" hidden />
+            <input type="file" id="apkFileInput" hidden />
             <div class="file-info" id="apkFileInfo"></div>
           </div>
 
@@ -1241,7 +1241,7 @@
     function handleApkFile(file) {
       if (!file) return;
       if (!file.name.toLowerCase().endsWith('.apk')) {
-        alert('يرجى اختيار ملف بصيغة .apk فقط.');
+        alert('يرجى اختيار ملف بصيغة .apk فقط. اسم الملف المختار: ' + file.name);
         fileInput.value = '';
         selectedApkFile = null;
         fileInfo.style.display = 'none';
