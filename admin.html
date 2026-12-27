@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المطور | متجر التطبيقات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090d16;
+  --sur:#111827;
+  --el:#182235;
+  --bd:rgba(148,163,184,.16);
+  --tx:#f1f5f9;
+  --mu:#94a3b8;
+  --ac:#22d3ee;
+  --gr:linear-gradient(135deg,#22d3ee 0%,#6366f1 55%,#8b5cf6 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',system-ui,sans-serif}
+body{
+  background:radial-gradient(circle at 85% 8%,rgba(139,92,246,.2),transparent 38%),var(--bg);
+  color:var(--tx);line-height:1.65;min-height:100vh;
+}
+.wrap{max-width:780px;margin:auto;padding:24px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;border-bottom:1px solid var(--bd);padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);font-weight:800}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--gr);color:#06121a;font-weight:800}
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:20px;padding:22px;margin-bottom:18px}
+label{display:block;font-size:.88rem;font-weight:700;color:var(--mu);margin:12px 0 6px}
+input,select,textarea{
+  width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);
+  border-radius:12px;padding:11px 14px;font-size:.98rem;outline:none;
+}
+textarea{min-height:96px;resize:vertical}
+.btn{
+  background:var(--el);color:var(--tx);border:1px solid var(--bd);border-radius:12px;
+  padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem;
+}
+.btn.main{background:var(--gr);border:0;color:#06121a;width:100%;margin-top:16px}
+.msg{margin-top:12px;font-size:.92rem;color:var(--ac);min-height:22px}
+.err{color:#f87171}
+.meta{color:var(--mu);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <a href="index.html" class="brand">
+      <span class="logo" dir="ltr">&lt;/&gt;</span>
+      <span>لوحة المطور · يوسف عبدالحميد</span>
+    </a>
+    <a href="index.html" class="btn">العودة للمتجر</a>
+  </header>
+
+  <section class="card" id="loginCard">
+    <h2>تسجيل دخول المطور</h2>
+    <p class="meta">هذه اللوحة مخصصة للمطور فقط لرفع ملفات APK (الحد الأقصى 50MB).</p>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" required autocomplete="username">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" required autocomplete="current-password">
+      <button class="btn main" type="submit">دخول</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </section>
+
+  <section class="card" id="panelCard" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>رفع تطبيق APK</h2>
+        <p class="meta" id="userEmail"></p>
+      </div>
+      <button class="btn" id="logoutBtn" type="button">خروج</button>
+    </div>
+
+    <form id="uploadForm">
+      <label for="appName">اسم التطبيق</label>
+      <input id="appName" type="text" required>
+
+      <label for="appCat">القسم</label>
+      <select id="appCat" required>
+        <option value="أدوات">أدوات</option>
+        <option value="إنتاجية">إنتاجية</option>
+        <option value="ألعاب">ألعاب</option>
+        <option value="تعليم">تعليم</option>
+        <option value="تواصل اجتماعي">تواصل اجتماعي</option>
+        <option value="صور وفيديو">صور وفيديو</option>
+      </select>
+
+      <label for="appDesc">الوصف</label>
+      <textarea id="appDesc" required></textarea>
+
+      <label for="apkFile">ملف APK (الحد الأقصى 50MB)</label>
+      <input id="apkFile" type="file" required>
+
+      <button class="btn main" id="uploadBtn" type="submit">رفع ونشر التطبيق</button>
+      <div class="msg" id="uploadMsg"></div>
+    </form>
+  </section>
+</main>
+
+<script>
+const URL_='https://yfoxtbhcjzmqbljvsfnd.supabase.co';
+const KEY='sb_publishable_dy0KTGNXz9cX4EKIT265_g_EI5WDw1u';
+const BUCKET='apk-files';
+const MAX_BYTES=50*1024*1024;
+const $=id=>document.getElementById(id);
+let session=null;
+
+function setMsg(id,text,isErr=false){
+  const el=$(id);
+  el.textContent=text;
+  el.classList.toggle('err',isErr);
+}
+
+function showState(){
+  const logged=Boolean(session&&session.access_token);
+  $('loginCard').hidden=logged;
+  $('panelCard').hidden=!logged;
+  $('userEmail').textContent=logged?(session.user?.email||''):'';
+}
+
+try{
+  const saved=JSON.parse(sessionStorage.getItem('sb_dev_session')||'null');
+  if(saved&&saved.access_token){session=saved;}
+}catch(e){}
+showState();
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  setMsg('loginMsg','جاري التحقق...');
+  try{
+    const res=await fetch(URL_+'/auth/v1/token?grant_type=password',{
+      method:'POST',
+      headers:{apikey:KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})
+    });
+    const data=await res.json();
+    if(!res.ok||!data.access_token)throw new Error(data.error_description||data.msg||'بيانات الدخول غير صحيحة.');
+    session=data;
+    try{sessionStorage.setItem('sb_dev_session',JSON.stringify(data));}catch(x){}
+    setMsg('loginMsg','');
+    showState();
+  }catch(err){
+    setMsg('loginMsg',err.message||'تعذّر تسجيل الدخول.',true);
+  }
+});
+
+$('logoutBtn').addEventListener('click',()=>{
+  session=null;
+  try{sessionStorage.removeItem('sb_dev_session');}catch(x){}
+  showState();
+});
+
+$('uploadForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!session||!session.access_token){
+    setMsg('uploadMsg','سجّل الدخول أولاً.',true);
+    return;
+  }
+  const file=$('apkFile').files[0];
+  if(!file){setMsg('uploadMsg','اختر ملف APK.',true);return;}
+  if(!/\.apk\+?$/i.test(file.name)){
+    setMsg('uploadMsg','يُسمح بملفات .apk فقط.',true);
+    return;
+  }
+  if(file.size>MAX_BYTES){
+    setMsg('uploadMsg','حجم الملف يتجاوز الحد الأقصى 50MB.',true);
+    return;
+  }
+
+  $('uploadBtn').disabled=true;
+  setMsg('uploadMsg','جاري رفع ملف APK...');
+
+  try{
+    const safeName=Date.now()+'_'+file.name.replace(/\+$/,'').replace(/[^a-zA-Z0-9._-]/g,'_');
+    const upRes=await fetch(`${URL_}/storage/v1/object/${BUCKET}/${safeName}`,{
+      method:'POST',
+      headers:{
+        apikey:KEY,
+        Authorization:'Bearer '+session.access_token,
+        'Content-Type':'application/vnd.android.package-archive'
+      },
+      body:file
+    });
+    if(!upRes.ok){
+      const d=await upRes.json().catch(()=>({}));
+      if(upRes.status===401||/jwt|exp/i.test(d.message||'')){$('logoutBtn').click();setMsg('loginMsg','انتهت الجلسة، سجّل الدخول من جديد.',true);return;}
+      throw new Error('فشل رفع الملف إلى التخزين: '+(d.message||upRes.status));
+    }
+
+    const publicUrl=`${URL_}/storage/v1/object/public/${BUCKET}/${safeName}`;
+    const sizeMb=Math.max(1,Math.round(file.size/(1024*1024)));
+
+    const dbRes=await fetch(`${URL_}/rest/v1/apps`,{
+      method:'POST',
+      headers:{
+        apikey:KEY,
+        Authorization:'Bearer '+session.access_token,
+        'Content-Type':'application/json',
+        Prefer:'return=representation'
+      },
+      body:JSON.stringify({
+        name:$('appName').value.trim(),
+        category:$('appCat').value,
+        description:$('appDesc').value.trim(),
+        size_mb:sizeMb,
+        download_url:publicUrl
+      })
+    });
+    if(!dbRes.ok)throw new Error('تم رفع الملف لكن تعذّر حفظ بيانات التطبيق.');
+
+    setMsg('uploadMsg','تم رفع التطبيق ونشره بنجاح.');
+    $('uploadForm').reset();
+  }catch(err){
+    setMsg('uploadMsg',err.message||'حدث خطأ أثناء الرفع.',true);
+  }finally{
+    $('uploadBtn').disabled=false;
+  }
+});
+</script>
+</body>
+</html>
