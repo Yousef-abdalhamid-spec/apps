@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التطبيقات المختار | يوسف عبدالحميد</title>
+  <meta name="description" content="دليل تطبيقات وألعاب مختارة بعناية بواسطة المطور يوسف عبدالحميد. روابط تحميل رسمية وآمنة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg-card: #121826;
+      --bg-card-hover: #1a2234;
+      --border: #1e293b;
+      --primary: #7c5cfc;
+      --primary-hover: #6a4af0;
+      --primary-soft: rgba(124, 92, 252, 0.15);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ========== Header ========== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #7c5cfc, #a78bfa);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--primary-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c5cfc, #6a4af0);
+      color: white;
+      box-shadow: 0 6px 20px rgba(124, 92, 252, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(124, 92, 252, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card);
+      border-color: #334155;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ========== Hero ========== */
+    .hero {
+      padding: 70px 0 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 50%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(124, 92, 252, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: #c4b5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #a78bfa, #7c5cfc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 6px;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .app-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .app-mini:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .app-mini-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-mini-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .app-mini-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .app-mini .dl {
+      font-size: 0.82rem;
+      color: #c4b5fd;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ========== Notice ========== */
+    .notice {
+      background: linear-gradient(90deg, rgba(124, 92, 252, 0.12), rgba(34, 197, 94, 0.08));
+      border: 1px solid rgba(124, 92, 252, 0.25);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 10px 0 40px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .notice strong {
+      color: #c4b5fd;
+    }
+
+    /* ========== Sections ========== */
+    section {
+      padding: 50px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ========== Categories ========== */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .cat-card:hover {
+      background: var(--bg-card-hover);
+      border-color: #334155;
+      transform: translateY(-3px);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+    }
+
+    .cat-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .cat-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== Apps Grid ========== */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+    }
+
+    .app-card:hover {
+      border-color: #334155;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .app-card-top {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-card .app-icon {
+      width: 52px;
+      height: 52px;
+      font-size: 1.15rem;
+      border-radius: 14px;
+    }
+
+    .app-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .app-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .app-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .app-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .official-tag {
+      font-size: 0.75rem;
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* ========== About ========== */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #7c5cfc, #a78bfa);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .about-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .feature span {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-soft);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    
+    /* ========== Developer Upload APK ========== */
+    .upload-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(124, 92, 252, 0.45);
+      border-radius: 14px;
+      padding: 26px 20px;
+      text-align: center;
+      background: rgba(124, 92, 252, 0.05);
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 18px;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: rgba(124, 92, 252, 0.12);
+    }
+
+    .dropzone-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .dropzone p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .file-info {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .apk-tag {
+      font-size: 0.75rem;
+      background: rgba(124, 92, 252, 0.16);
+      color: #c4b5fd;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* ========== Suggest Form ========== */
+    .form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      max-width: 560px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ========== Footer ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 30px;
+      margin-top: 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-grid h4 {
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-grid a:hover {
+      color: #c4b5fd;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .categories,
+      .apps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .categories,
+      .apps-grid,
+      .features,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-icon">&lt;/&gt;</div>
+        <div>
+          <div>دليل التطبيقات</div>
+          <small style="font-size:0.75rem;color:var(--text-muted);font-weight:500">يوسف عبدالحميد</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="active">الرئيسية</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#apps">التطبيقات</a>
+        <a href="#about">عن المطور</a>
+        <a href="#upload">رفع APK</a>
+        <a href="#suggest">اقترح تطبيقًا</a>
+      </nav>
+
+      <a href="#apps" class="btn btn-primary">تصفح التطبيقات</a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">روابط رسمية • مختارة بعناية</div>
+        <h1>دليل التطبيقات المختار<br>بواسطة <span>يوسف عبدالحميد</span></h1>
+        <p>
+          مجموعة منتقاة من أفضل التطبيقات والألعاب بروابط تحميل رسمية من المطورين الأصليين.
+          كل تطبيق يتم مراجعته قبل إضافته للتأكد من الأمان والجودة.
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">استكشف التطبيقات</a>
+          <a href="#about" class="btn btn-ghost">عن المطور</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>
+          <span>أحدث الإضافات</span>
+          <span style="display:flex;align-items:center;font-size:0.8rem;color:var(--success)">
+            <span class="live-dot"></span> مباشر
+          </span>
+        </h3>
+
+        <div class="app-mini">
+          <div class="app-icon" style="background:linear-gradient(135deg,#00c4cc,#7b2ff7)">ك</div>
+          <div class="app-mini-info">
+            <strong>Canva</strong>
+            <span>تصميم • رسمي</span>
+          </div>
+          <a href="https://www.canva.com/download/" target="_blank" rel="noopener" class="dl">تحميل ↗</a>
+        </div>
+
+        <div class="app-mini">
+          <div class="app-icon" style="background:linear-gradient(135deg,#25d366,#128c7e)">و</div>
+          <div class="app-mini-info">
+            <strong>WhatsApp</strong>
+            <span>مراسلة • رسمي</span>
+          </div>
+          <a href="https://www.whatsapp.com/download" target="_blank" rel="noopener" class="dl">تحميل ↗</a>
+        </div>
+
+        <div class="app-mini">
+          <div class="app-icon" style="background:linear-gradient(135deg,#5b8c3e,#3a5f2a)">م</div>
+          <div class="app-mini-info">
+            <strong>Minecraft</strong>
+            <span>ألعاب • رسمي</span>
+          </div>
+          <a href="https://www.minecraft.net/en-us/download" target="_blank" rel="noopener" class="dl">تحميل ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="notice">
+      <span style="font-size:1.2rem">ℹ️</span>
+      <div>
+        <strong>تنويه مهم:</strong>
+        هذا الدليل يعرض تطبيقات مختارة بروابطها الرسمية من مواقع المطورين الأصليين.
+        الموقع لا يستضيف ملفات التطبيقات ولا يدّعي ملكيتها. الهدف هو تسهيل الوصول للروابط الآمنة والموثوقة.
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>الأقسام</h2>
+          <p>تصفح حسب نوع الاستخدام</p>
+        </div>
+      </div>
+
+      <div class="categories">
+        <div class="cat-card">
+          <div class="cat-icon">💬</div>
+          <h3>تواصل اجتماعي</h3>
+          <p>دردشة ومكالمات ومشاركة يومية</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">📋</div>
+          <h3>إنتاجية</h3>
+          <p>تنظيم المهام والملاحظات والعمل</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🎨</div>
+          <h3>صور وفيديو</h3>
+          <p>تصميم وتحرير ومونتاج</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">📚</div>
+          <h3>تعليم</h3>
+          <p>تعلّم اللغات والمهارات</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🛠️</div>
+          <h3>أدوات</h3>
+          <p>حماية الجهاز وإدارة الملفات</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🎮</div>
+          <h3>ألعاب</h3>
+          <p>ألعاب خفيفة ومغامرات</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section id="apps">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>تطبيقات مختارة</h2>
+          <p>أعلى التقييمات • روابط رسمية</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <!-- Canva -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon" style="background:linear-gradient(135deg,#00c4cc,#7b2ff7)">ك</div>
+            <div>
+              <h3>Canva</h3>
+              <div class="app-meta">تصميم • 112 ميجابايت تقريبًا</div>
+            </div>
+          </div>
+          <p>أداة تصميم سهلة لإنشاء منشورات وشعارات وعروض تقديمية جاهزة للنشر من الجوال أو الحاسب.</p>
+          <div class="app-card-footer">
+            <div class="rating">★ 4.8</div>
+            <span class="official-tag">رابط رسمي</span>
+            <a href="https://www.canva.com/download/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:0.85rem">تحميل</a>
+          </div>
+        </article>
+
+        <!-- WhatsApp -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon" style="background:linear-gradient(135deg,#25d366,#128c7e)">و</div>
+            <div>
+              <h3>WhatsApp</h3>
+              <div class="app-meta">مراسلة • 68 ميجابايت تقريبًا</div>
+            </div>
+          </div>
+          <p>تطبيق مراسلة ومكالمات صوتية ومرئية مجاني، مع مجموعات وقنوات وتشفير من الطرف إلى الطرف.</p>
+          <div class="app-card-footer">
+            <div class="rating">★ 4.7</div>
+            <span class="official-tag">رابط رسمي</span>
+            <a href="https://www.whatsapp.com/download" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:0.85rem">تحميل</a>
+          </div>
+        </article>
+
+        <!-- Minecraft -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon" style="background:linear-gradient(135deg,#5b8c3e,#3a5f2a)">م</div>
+            <div>
+              <h3>Minecraft</h3>
+              <div class="app-meta">ألعاب • 640 ميجابايت تقريبًا</div>
+            </div>
+          </div>
+          <p>عالم مفتوح من البناء والاستكشاف، مع أوضاع لعب فردي وجماعي وأدوات إبداعية على الجوال.</p>
+          <div class="app-card-footer">
+            <div class="rating">★ 4.7</div>
+            <span class="official-tag">رابط رسمي</span>
+            <a href="https://www.minecraft.net/en-us/download" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:0.85rem">تحميل</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-box">
+        <div class="avatar">ي ع</div>
+        <div>
+          <h2>المطور يوسف عبدالحميد</h2>
+          <p>
+            مطور تطبيقات مهتم ببناء تجارب مستخدم سريعة وحديثة.
+            هذا الدليل يجمع تطبيقات مختارة بعناية مع روابطها الرسمية لتسهيل الوصول الآمن لها.
+          </p>
+          <div class="features">
+            <div class="feature"><span>✓</span> روابط من المصادر الرسمية</div>
+            <div class="feature"><span>✓</span> مراجعة قبل الإضافة</div>
+            <div class="feature"><span>✓</span> تحديث الروابط عند الحاجة</div>
+            <div class="feature"><span>✓</span> مجاني بالكامل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Upload APK -->
+  <section id="upload">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>لوحة المطور: رفع تطبيق (APK)</h2>
+          <p>ارفع ملفات التطبيقات بصيغة .apk لإضافتها مباشرة إلى قائمة التطبيقات</p>
+        </div>
+      </div>
+
+      <div class="upload-box">
+        <form id="apkUploadForm">
+          <div class="dropzone" id="apkDropzone">
+            <div class="dropzone-icon">📦</div>
+            <strong>اضغط لاختيار ملف APK أو اسحبه وأفلته هنا</strong>
+            <p>يدعم ملفات .apk فقط</p>
+            <input type="file" id="apkFileInput" accept=".apk,application/vnd.android.package-archive" hidden />
+            <div class="file-info" id="apkFileInfo"></div>
+          </div>
+
+          <div class="upload-grid">
+            <div class="form-group">
+              <label>اسم التطبيق</label>
+              <input type="text" id="apkAppName" placeholder="مثال: مدير المهام" required />
+            </div>
+            <div class="form-group">
+              <label>التصنيف</label>
+              <input type="text" id="apkAppCategory" placeholder="مثال: إنتاجية / ألعاب" value="أدوات" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>وصف التطبيق</label>
+            <textarea id="apkAppDesc" placeholder="اكتب نبذة مختصرة عن مميزات التطبيق..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%">نشر التطبيق في المتجر</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Suggest -->
+  <section id="suggest">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>اقترح تطبيقًا</h2>
+          <p>لم تجد ما تبحث عنه؟ أخبرنا وسنراجعه</p>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <form onsubmit="event.preventDefault(); alert('شكرًا لاقتراحك! سيتم مراجعته قريبًا.'); this.reset();">
+          <div class="form-group">
+            <label>اسمك</label>
+            <input type="text" placeholder="اسمك الكريم" required />
+          </div>
+          <div class="form-group">
+            <label>بريدك الإلكتروني</label>
+            <input type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>اسم التطبيق ولماذا تحتاجه</label>
+            <textarea placeholder="مثال: أريد تطبيقًا لتنظيم المهام اليومية..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">إرسال الاقتراح</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>دليل التطبيقات</h4>
+          <p>
+            منصة بسيطة لعرض تطبيقات مختارة بروابطها الرسمية.
+            الهدف تسهيل الوصول الآمن وليس استضافة الملفات.
+          </p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <a href="#apps">التطبيقات</a>
+          <a href="#categories">الأقسام</a>
+          <a href="#about">عن المطور</a>
+          <a href="#upload">رفع APK</a>
+        <a href="#suggest">اقترح تطبيقًا</a>
+        </div>
+        <div>
+          <h4>معلومات</h4>
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <p style="margin-top:12px">التحميل يتم من المواقع الرسمية للمطورين.</p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 دليل التطبيقات المختار بواسطة يوسف عبدالحميد — جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Simple mobile menu toggle (basic)
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none';
+        } else {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'column';
+          navLinks.style.position = 'absolute';
+          navLinks.style.top = '60px';
+          navLinks.style.left = '0';
+          navLinks.style.right = '0';
+          navLinks.style.background = 'var(--bg)';
+          navLinks.style.padding = '16px';
+          navLinks.style.borderBottom = '1px solid var(--border)';
+        }
+      });
+    }
+
+    // ========== APK Upload Logic (Supabase Storage + DB with Local Preview Fallback) ==========
+    const SUPABASE_CONFIG = {
+      url: "https://yfoxtbhcjzmqbljvsfnd.supabase.co",
+      anonKey: "sb_publishable_dy0KTGNXz9cX4EKIT265_g_EI5WDw1u",
+      bucket: "apk-files",
+      table: "apps"
+    };
+
+    const dropzone = document.getElementById('apkDropzone');
+    const fileInput = document.getElementById('apkFileInput');
+    const fileInfo = document.getElementById('apkFileInfo');
+    const apkForm = document.getElementById('apkUploadForm');
+    const appsGrid = document.querySelector('.apps-grid');
+    const submitBtn = apkForm ? apkForm.querySelector('button[type="submit"]') : null;
+    let selectedApkFile = null;
+
+    function isSupabaseReady() {
+      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function createAppCard({ name, category, sizeMB, desc, downloadUrl, fileName, isOfficial }) {
+      const firstLetter = escapeHtml(name.charAt(0) || 'ت');
+      const card = document.createElement('article');
+      card.className = 'app-card';
+      const badgeHtml = isOfficial
+        ? '<span class="official-tag">رابط رسمي</span>'
+        : '<span class="apk-tag">ملف APK</span>';
+      const downloadAttr = fileName ? ` download="${escapeHtml(fileName)}"` : ' target="_blank" rel="noopener"';
+
+      card.innerHTML = `
+        <div class="app-card-top">
+          <div class="app-icon" style="background:linear-gradient(135deg,#7c5cfc,#22c55e)">${firstLetter}</div>
+          <div>
+            <h3>${escapeHtml(name)}</h3>
+            <div class="app-meta">${escapeHtml(category)} • ${escapeHtml(sizeMB)} ميجابايت (APK)</div>
+          </div>
+        </div>
+        <p>${escapeHtml(desc)}</p>
+        <div class="app-card-footer">
+          <div class="rating">★ جديد</div>
+          ${badgeHtml}
+          <a href="${escapeHtml(downloadUrl)}"${downloadAttr} class="btn btn-primary" style="padding:8px 14px;font-size:0.85rem">تحميل</a>
+        </div>
+      `;
+      return card;
+    }
+
+    async function loadSupabaseApps() {
+      if (!isSupabaseReady() || !appsGrid) return;
+      try {
+        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        rows.reverse().forEach(row => {
+          const card = createAppCard({
+            name: row.name || 'تطبيق',
+            category: row.category || 'أدوات',
+            sizeMB: row.size_mb || '—',
+            desc: row.description || '',
+            downloadUrl: row.download_url,
+            fileName: row.file_name || '',
+            isOfficial: false
+          });
+          appsGrid.prepend(card);
+        });
+      } catch (err) {
+        console.warn('تعذر تحميل التطبيقات من Supabase:', err);
+      }
+    }
+
+    const MAX_APK_BYTES = 50 * 1024 * 1024; // حد الخطة المجانية
+
+    async function signInDeveloper(email, password) {
+      const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        throw new Error('فشل تسجيل الدخول: ' + (data.msg || data.error_description || data.message || res.status));
+      }
+      return data.access_token;
+    }
+
+    function askDeveloperLogin() {
+      const dialog = document.getElementById('devLogin');
+      return new Promise((resolve, reject) => {
+        dialog.returnValue = '';
+        dialog.addEventListener('close', () => {
+          if (dialog.returnValue !== 'ok') return reject(new Error('تم إلغاء الرفع.'));
+          resolve([
+            document.getElementById('devEmail').value.trim(),
+            document.getElementById('devPassword').value
+          ]);
+        }, { once: true });
+        dialog.showModal();
+      });
+    }
+
+    async function errorDetail(res) {
+      const data = await res.json().catch(() => ({}));
+      return `${res.status} ${data.message || data.error || ''}`;
+    }
+
+    async function uploadApkToSupabase(file, meta, token) {
+      const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const uploadUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${safeName}`;
+
+      const uploadRes = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_CONFIG.anonKey,
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/vnd.android.package-archive'
+        },
+        body: file
+      });
+      if (!uploadRes.ok) {
+        throw new Error('فشل رفع ملف APK: ' + await errorDetail(uploadRes));
+      }
+
+      const publicUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/${safeName}`;
+
+      const dbRes = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_CONFIG.anonKey,
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify({
+          name: meta.name,
+          category: meta.category,
+          description: meta.desc,
+          size_mb: meta.sizeMB,
+          file_name: file.name,
+          download_url: publicUrl
+        })
+      });
+      if (!dbRes.ok) {
+        const detail = await errorDetail(dbRes);
+        // حذف الملف حتى لا يبقى يتيماً في التخزين
+        await fetch(uploadUrl, {
+          method: 'DELETE',
+          headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: `Bearer ${token}` }
+        }).catch(() => {});
+        throw new Error('تعذر حفظ بيانات التطبيق: ' + detail);
+      }
+      return publicUrl;
+    }
+
+    function handleApkFile(file) {
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith('.apk')) {
+        alert('يرجى اختيار ملف بصيغة .apk فقط.');
+        fileInput.value = '';
+        selectedApkFile = null;
+        fileInfo.style.display = 'none';
+        return;
+      }
+      if (file.size > MAX_APK_BYTES) {
+        alert('حجم الملف أكبر من 50 ميجابايت.');
+        fileInput.value = '';
+        selectedApkFile = null;
+        fileInfo.style.display = 'none';
+        return;
+      }
+      selectedApkFile = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      fileInfo.textContent = `تم اختيار: ${file.name} (${sizeMB} ميجابايت)`;
+      fileInfo.style.display = 'inline-block';
+    }
+
+    if (dropzone && fileInput) {
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleApkFile(e.target.files[0]));
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dragover');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        handleApkFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    if (apkForm && appsGrid) {
+      apkForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedApkFile) {
+          alert('من فضلك اختر ملف APK أولاً.');
+          return;
+        }
+        const name = document.getElementById('apkAppName').value.trim();
+        const category = document.getElementById('apkAppCategory').value.trim();
+        const desc = document.getElementById('apkAppDesc').value.trim();
+        const sizeMB = (selectedApkFile.size / (1024 * 1024)).toFixed(2);
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'جاري الرفع...';
+        }
+
+        try {
+          let downloadUrl = URL.createObjectURL(selectedApkFile);
+          let fileNameForDownload = selectedApkFile.name;
+          let savedRemotely = false;
+
+          if (isSupabaseReady()) {
+            const token = await signInDeveloper(...await askDeveloperLogin());
+            downloadUrl = await uploadApkToSupabase(selectedApkFile, { name, category, desc, sizeMB }, token);
+            fileNameForDownload = '';
+            savedRemotely = true;
+          }
+
+          const card = createAppCard({
+            name,
+            category,
+            sizeMB,
+            desc,
+            downloadUrl,
+            fileName: fileNameForDownload,
+            isOfficial: false
+          });
+
+          appsGrid.prepend(card);
+          alert(
+            savedRemotely
+              ? 'تم رفع التطبيق ونشره لجميع الزوار بنجاح!'
+              : 'تم إضافة التطبيق للمعاينة المحلية! (أضف بيانات Supabase لتفعيل النشر الدائم لجميع الزوار)'
+          );
+          apkForm.reset();
+          selectedApkFile = null;
+          fileInfo.style.display = 'none';
+          document.getElementById('apps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          alert(err.message || 'حدث خطأ أثناء رفع التطبيق.');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'نشر التطبيق في المتجر';
+          }
+        }
+      });
+    }
+
+    loadSupabaseApps();
+  </script>
+  <dialog id="devLogin" dir="rtl" style="border:none;border-radius:12px;padding:20px;width:min(320px,90vw)">
+    <form method="dialog" style="display:grid;gap:10px">
+      <strong>دخول المطور</strong>
+      <input type="email" id="devEmail" placeholder="البريد" autocomplete="username" style="padding:10px" />
+      <input type="password" id="devPassword" placeholder="كلمة المرور" autocomplete="current-password" style="padding:10px" />
+      <button value="ok" style="padding:10px">دخول ورفع</button>
+      <button value="cancel" style="padding:10px">إلغاء</button>
+    </form>
+  </dialog>
+</body>
+</html>
