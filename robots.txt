@@ -1,0 +1,6 @@
+# متجر ودليل التطبيقات — المطور يوسف عبدالحميد
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://apps.good01149453477.workers.dev/sitemap.xml

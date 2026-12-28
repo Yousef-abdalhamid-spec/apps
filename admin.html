@@ -43,6 +43,19 @@ textarea{min-height:96px;resize:vertical}
 .msg{margin-top:12px;font-size:.92rem;color:var(--ac);min-height:22px}
 .err{color:#f87171}
 .meta{color:var(--mu);font-size:.9rem}
+.note{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:12px;padding:10px 13px;font-size:.85rem;margin-bottom:14px;line-height:1.55}
+.reqrow{border-bottom:1px solid var(--bd);padding:12px 0}
+.reqrow:last-child{border-bottom:0}
+.reqhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.reqhead b{font-size:.95rem}
+.st{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid var(--bd);color:var(--mu)}
+.st.new{color:#fcd34d;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1)}
+.st.accepted{color:#6ee7b7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+.st.rejected{color:#fca5a5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)}
+.reqrow p{color:var(--mu);font-size:.85rem;white-space:pre-line;overflow-wrap:anywhere;margin-top:4px}
+.rowbtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.rowbtns .btn{padding:7px 13px;font-size:.83rem;min-height:38px}
+.btn.err{color:#fca5a5;border-color:rgba(239,68,68,.4)}
 </style>
 </head>
 <body>
@@ -68,7 +81,14 @@ textarea{min-height:96px;resize:vertical}
     </form>
   </section>
 
+  <section class="card" id="gate" hidden>
+    <h2>الحساب ده مش حساب المطور</h2>
+    <p class="meta">اللوحة دي بتفتح لبريد المطور فقط. سجّل الخروج وادخل بالحساب الصح.</p>
+    <button class="btn" id="gateOut" type="button" style="margin-top:12px">تسجيل الخروج</button>
+  </section>
+
   <section class="card" id="panelCard" hidden>
+    <p class="note" id="adminNote" hidden>تنبيه: لسه ما حدّدتش بريد الأدمن في قاعدة البيانات. شغّل الجزء 2 من <b>fix-all.sql</b> واكتب بريدك، وبعدها اللوحة هتتأكد إنك أنت المطور وتمنع أي حساب تاني من عرضها.</p>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div>
         <h2 id="formTitle">إضافة تطبيق</h2>
@@ -97,6 +117,12 @@ textarea{min-height:96px;resize:vertical}
       <label for="appUrl">رابط رسمي (إذا لم ترفع ملفاً)</label>
       <input id="appUrl" type="url" placeholder="https://">
 
+      <label for="appVersion">رقم الإصدار (اختياري)</label>
+      <input id="appVersion" type="text" maxlength="40" placeholder="مثال: 4.1.2">
+
+      <label for="appMin">أقل نسخة أندرويد (اختياري)</label>
+      <input id="appMin" type="text" maxlength="40" placeholder="مثال: Android 8">
+
       <label for="apkFile">ملف APK (الحد الأقصى 50MB)</label>
       <input id="apkFile" type="file">
 
@@ -112,6 +138,7 @@ textarea{min-height:96px;resize:vertical}
     <h2 style="margin-top:24px">الطلبات الواردة</h2>
     <div id="reqs"></div>
     <h2 style="margin-top:24px">المشتركون</h2>
+    <button class="btn" type="button" id="copySubs" style="margin-bottom:8px">نسخ كل الإيميلات</button>
     <p class="meta" id="subs" style="white-space:pre-line;overflow-wrap:anywhere"></p>
   </section>
 </main>
@@ -131,6 +158,7 @@ function setMsg(id,text,isErr=false){
 }
 
 let rows=[], editing=null;
+const mkBtn=(label,fn,danger)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(danger?' err':'');b.textContent=label;b.onclick=fn;return b};
 const auth=()=>({apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=representation'});
 async function loadList(){
   const r=await fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}}).catch(()=>null);
@@ -147,7 +175,8 @@ async function loadList(){
 }
 function startEdit(a){
   editing=a;
-  $('appName').value=a.name;$('appCat').value=a.category;$('appDesc').value=a.description||'';$('appUrl').value=a.download_url;
+  $('appName').value=a.name;$('appCat').value=a.category||'';$('appDesc').value=a.description||'';$('appUrl').value=a.download_url||'';
+  $('appVersion').value=a.version||'';$('appMin').value=a.min_android||'';
   $('formTitle').textContent='تعديل: '+a.name;$('cancelEdit').hidden=false;
   $('formTitle').scrollIntoView();
 }
@@ -182,18 +211,46 @@ async function uploadImages(files){
   return out;
 }
 
+async function downloadSubmission(q){
+  const path=String(q.file_url||'').replace(/^apk-submissions\//,'');
+  const r=await fetch(`${URL_}/storage/v1/object/sign/apk-submissions/${path}`,{method:'POST',headers:auth(),body:JSON.stringify({expiresIn:3600})}).catch(()=>null);
+  if(!r||!r.ok){
+    alert('تعذّر إنشاء رابط تنزيل للملف.\nلو لسه ما شغّلتش fix-all.sql، شغّله الأول (الجزء 2 بيفتح للأدمن قراءة ملفات الزوار)، أو نزّل الملف من لوحة Supabase ← Storage ← apk-submissions.\n\nمسار الملف: '+path);
+    return;
+  }
+  const d=await r.json();
+  window.open(URL_+'/storage/v1'+d.signedURL,'_blank','noopener');
+}
+async function setStatus(q,status){
+  const r=await fetch(URL_+'/rest/v1/requests?id=eq.'+q.id,{method:'PATCH',headers:auth(),body:JSON.stringify({status})}).catch(()=>null);
+  if(!r||!r.ok){setMsg('uploadMsg','تعذّر تغيير حالة الطلب. تأكد أنك شغّلت fix-all.sql.',true);return}
+  loadRequests();
+}
 async function loadRequests(){
   const r=await fetch(URL_+'/rest/v1/requests?select=*&order=created_at.desc',{headers:auth()}).catch(()=>null);
   if(!r||!r.ok){$('reqs').textContent='تعذّر تحميل الطلبات، ادخل من جديد.';return;}
   const list=await r.json();
+  if(!list.length){$('reqs').textContent='لا توجد طلبات.';return}
   $('reqs').replaceChildren(...list.map(q=>{
-    const d=document.createElement('div');d.style.cssText='padding:10px 0;border-bottom:1px solid var(--bd);white-space:pre-line;overflow-wrap:anywhere';
-    d.textContent=[(q.type==='submit'?'تطبيق مُرسل: ':'اقتراح: ')+q.app_name,q.name,q.email,q.link,q.message].filter(Boolean).join('\n')+'\n';
-    const b=document.createElement('button');b.type='button';b.className='btn err';b.textContent='حذف';
-    b.onclick=async()=>{if(!confirm('حذف الطلب؟'))return;await fetch(URL_+'/rest/v1/requests?id=eq.'+q.id,{method:'DELETE',headers:auth()});loadRequests();};
-    d.append(b);return d;
+    const d=document.createElement('div');d.className='reqrow';
+    const head=document.createElement('div');head.className='reqhead';
+    const t=document.createElement('b');t.textContent=(q.type==='submit'?'تطبيق مُرسل: ':'اقتراح: ')+(q.app_name||'بدون اسم');
+    const st=document.createElement('span');st.className='st '+(q.status||'new');
+    st.textContent=q.status==='accepted'?'مقبول':q.status==='rejected'?'مرفوض':'جديد';
+    head.append(t,st);d.append(head);
+    for(const v of [q.name,q.email,q.message]){
+      if(!v)continue;const p=document.createElement('p');p.textContent=v;d.append(p);
+    }
+    const row=document.createElement('div');row.className='rowbtns';
+    if(q.file_url)row.append(mkBtn('تنزيل الملف',()=>downloadSubmission(q)));
+    if(q.link&&/^https:\/\//.test(q.link)){
+      const a=document.createElement('a');a.className='btn';a.href=q.link;a.target='_blank';a.rel='noopener';a.textContent='فتح الرابط';row.append(a);
+    }
+    row.append(mkBtn('قبول',()=>setStatus(q,'accepted')),mkBtn('رفض',()=>setStatus(q,'rejected')));
+    row.append(mkBtn('حذف',async()=>{if(!confirm('حذف الطلب؟'))return;await fetch(URL_+'/rest/v1/requests?id=eq.'+q.id,{method:'DELETE',headers:auth()});loadRequests();},true));
+    d.append(row);
+    return d;
   }));
-  if(!list.length)$('reqs').textContent='لا توجد طلبات.';
 }
 
 async function loadSubs(){
@@ -201,12 +258,25 @@ async function loadSubs(){
   $('subs').textContent=r&&r.ok?((await r.json()).map(x=>x.email).join('\n')||'لا يوجد مشتركون.'):'تعذّر التحميل.';
 }
 
-function showState(){
+async function checkAdmin(){
+  if(!session||!session.access_token)return 'unknown';
+  try{
+    const r=await fetch(URL_+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}'});
+    if(!r.ok)return 'unknown';
+    const v=await r.json();
+    return v===true?'yes':v===false?'no':'unknown';
+  }catch(e){return 'unknown'}
+}
+async function showState(){
   const logged=Boolean(session&&session.access_token);
   $('loginCard').hidden=logged;
-  $('panelCard').hidden=!logged;
   $('userEmail').textContent=logged?(session.user?.email||''):'';
-  if(logged){loadList();loadRequests();loadSubs();}
+  if(!logged){$('panelCard').hidden=true;$('gate').hidden=true;return}
+  const st=await checkAdmin();
+  if(st==='no'){$('panelCard').hidden=true;$('gate').hidden=false;return}
+  $('gate').hidden=true;$('panelCard').hidden=false;
+  $('adminNote').hidden=(st==='yes');
+  loadList();loadRequests();loadSubs();
 }
 
 try{
@@ -237,10 +307,17 @@ $('loginForm').addEventListener('submit',async e=>{
 
 $('cancelEdit').addEventListener('click',endEdit);
 
-$('logoutBtn').addEventListener('click',()=>{
+const doLogout=()=>{
   session=null;
   try{sessionStorage.removeItem('sb_dev_session');}catch(x){}
   showState();
+};
+$('logoutBtn').addEventListener('click',doLogout);
+$('gateOut').addEventListener('click',doLogout);
+$('copySubs').addEventListener('click',()=>{
+  const txt=$('subs').textContent.trim();
+  if(!txt||txt==='لا يوجد مشتركون.')return;
+  navigator.clipboard.writeText(txt).then(()=>{$('copySubs').textContent='تم النسخ ✓'},()=>{$('copySubs').textContent='تعذّر النسخ'});
 });
 
 $('uploadForm').addEventListener('submit',async e=>{
@@ -285,7 +362,18 @@ $('uploadForm').addEventListener('submit',async e=>{
     const pics=[...$('appImgs').files];
     if(pics.some(f=>f.size>5*1024*1024))throw new Error('إحدى الصور أكبر من 5MB.');
     if(pics.length)body.images=await uploadImages(pics);
-    const dbRes=await fetch(`${URL_}/rest/v1/apps`+(editing?`?id=eq.${editing.id}`:''),{method:editing?'PATCH':'POST',headers:auth(),body:JSON.stringify(body)});
+    if($('appVersion').value.trim())body.version=$('appVersion').value.trim();
+    if($('appMin').value.trim())body.min_android=$('appMin').value.trim();
+    const urlApps=`${URL_}/rest/v1/apps`+(editing?`?id=eq.${editing.id}`:'');
+    let dbRes=await fetch(urlApps,{method:editing?'PATCH':'POST',headers:auth(),body:JSON.stringify(body)});
+    if(dbRes.status===400){
+      const e=await dbRes.clone().json().catch(()=>null);
+      if(e&&e.code==='PGRST204'){
+        const trimmed={...body};delete trimmed.version;delete trimmed.min_android;
+        dbRes=await fetch(urlApps,{method:editing?'PATCH':'POST',headers:auth(),body:JSON.stringify(trimmed)});
+        if(dbRes.ok)setMsg('uploadMsg','تم الحفظ، لكن الإصدار لم يُحفظ: شغّل fix-all.sql لإضافة عمودي الإصدار.',false);
+      }
+    }
     if(!dbRes.ok||!(await dbRes.json()).length){
       if(file)await removeFile(body.download_url);
       await removeImages(body.images);

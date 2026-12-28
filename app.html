@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق | متجر ودليل التطبيقات</title>
+<meta name="description" content="صفحة تطبيق في متجر ودليل التطبيقات للمطور يوسف عبدالحميد: الحجم، الإصدار، خطوات التثبيت، وفحص الملف قبل التثبيت.">
+<meta name="theme-color" content="#080d1a">
+<link rel="canonical" href="https://apps.good01149453477.workers.dev/app.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="متجر ودليل التطبيقات">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تطبيق | متجر ودليل التطبيقات">
+<meta property="og:description" content="تفاصيل التطبيق وحجمه وخطوات تثبيته وفحص الملف قبل التثبيت.">
+<meta property="og:image" content="https://apps.good01149453477.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://yfoxtbhcjzmqbljvsfnd.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080d1a;--sur:#0f1626;--el:#141c30;
+  --bd:rgba(148,163,184,.16);--bd2:rgba(148,163,184,.28);
+  --tx:#f1f5f9;--mu:#94a3b8;
+  --ac:#22d3ee;--pu:#8b5cf6;
+  --gr:linear-gradient(135deg,#22d3ee 0%,#6366f1 55%,#8b5cf6 100%);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',system-ui,sans-serif}
+html,body{overflow-x:clip}
+body{
+  background:
+    radial-gradient(circle at 88% 4%,rgba(139,92,246,.20),transparent 34%),
+    radial-gradient(circle at 12% 22%,rgba(34,211,238,.11),transparent 34%),
+    var(--bg);
+  color:var(--tx);line-height:1.65;min-height:100vh;
+}
+.wrap{max-width:900px;margin:auto;padding:0 18px}
+a{color:inherit}
+header{position:sticky;top:0;z-index:40;background:rgba(8,13,26,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:.95rem;min-width:0}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gr);color:#fff;font-weight:800;flex:none;font-size:.9rem}
+.brand small{display:block;color:var(--mu);font-weight:400;font-size:.7rem;line-height:1.2}
+.btn{
+  background:var(--el);color:var(--tx);border:1px solid var(--bd);border-radius:12px;
+  padding:9px 15px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.87rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s;min-height:42px;font-family:inherit;
+}
+.btn:hover{border-color:var(--bd2);background:#1a2338}
+.btn.main{background:var(--gr);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.3)}
+.btn.main:hover{filter:brightness(1.07)}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mu);font-size:.8rem;padding:16px 0 0}
+.crumbs a{text-decoration:none;color:var(--mu)}
+.crumbs a:hover{color:var(--ac)}
+.hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0 6px}
+.appicon{width:96px;height:96px;border-radius:24px;background:var(--gr);display:grid;place-items:center;font-size:2rem;font-weight:800;color:#fff;overflow:hidden;box-shadow:0 12px 30px rgba(99,102,241,.3)}
+.appicon img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.3;font-weight:800}
+.hero .dev{color:var(--mu);font-size:.88rem;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{border:1px solid var(--bd);background:var(--sur);color:var(--mu);border-radius:999px;padding:3px 11px;font-size:.75rem;font-weight:700}
+.chip.mine{color:var(--ac);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.1)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.actions .btn.main{min-height:48px;padding-inline:26px;font-size:.95rem}
+.trust{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#6ee7b7;text-decoration:none;border:1px dashed rgba(16,185,129,.42);border-radius:12px;padding:9px 13px;line-height:1.4;margin-top:12px}
+.trust:hover{background:rgba(16,185,129,.09);border-style:solid}
+.trust small{color:var(--mu);font-size:.75rem}
+section.card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-top:16px}
+section.card h2{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+section.card p{color:#cbd5e1;font-size:.92rem}
+section.card p+p{margin-top:9px}
+section.card .mu{color:var(--mu);font-size:.85rem}
+ol.steps{list-style:none;counter-reset:st;display:grid;gap:11px;margin-top:6px}
+ol.steps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;color:#cbd5e1;font-size:.9rem}
+ol.steps li::before{
+  content:counter(st);width:30px;height:30px;border-radius:9px;background:rgba(34,211,238,.13);
+  color:var(--ac);display:grid;place-items:center;font-weight:800;font-size:.85rem;border:1px solid rgba(34,211,238,.3);
+}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.fact{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:11px 13px}
+.fact span{display:block;color:var(--mu);font-size:.74rem}
+.fact b{font-size:.95rem;font-weight:800}
+.shots{display:flex;gap:9px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.shots img{height:250px;border-radius:14px;border:1px solid var(--bd)}
+.preview{display:grid;place-items:center;padding:16px;border:1px dashed var(--bd);border-radius:14px;background:rgba(255,255,255,.02);margin-top:8px}
+.phone{width:150px;height:270px;border:5px solid #1e293b;border-radius:30px;background:#0b1224;padding:14px 10px;box-shadow:0 0 50px rgba(99,102,241,.28);display:flex;flex-direction:column;gap:8px;align-items:center}
+.phone .notch{width:46px;height:4px;border-radius:9px;background:#243049}
+.phone .pic{width:64px;height:64px;border-radius:16px;background:var(--gr);display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:#fff;overflow:hidden}
+.phone .pic img{width:100%;height:100%;object-fit:cover}
+.phone b{font-size:.78rem}
+.phone .bars{width:100%;display:grid;gap:5px;margin-top:4px}
+.phone .bars i{height:7px;border-radius:4px;background:#17213a;display:block}
+.phone .bars i:nth-child(2){width:75%}
+.phone .bars i:nth-child(3){width:55%}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.relcard{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;text-decoration:none;transition:.18s;min-width:0}
+.relcard:hover{border-color:rgba(34,211,238,.34);transform:translateY(-1px)}
+.relcard .ri{width:34px;height:34px;border-radius:10px;background:var(--gr);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;flex:none;overflow:hidden}
+.relcard .ri img{width:100%;height:100%;object-fit:cover}
+.relcard span{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details{background:var(--sur);border:1px solid var(--bd);border-radius:13px;padding:12px 15px;margin-top:9px}
+summary{font-weight:700;cursor:pointer;font-size:.9rem}
+details p{color:var(--mu);margin-top:7px;font-size:.87rem}
+footer{text-align:center;color:var(--mu);border-top:1px solid var(--bd);padding:22px 16px;margin-top:26px;font-size:.83rem}
+footer a{color:var(--ac);text-decoration:none;font-weight:700}
+.skel{height:1.2rem;border-radius:8px;background:linear-gradient(90deg,#131c2e,#1a2540,#131c2e);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.err{text-align:center;padding:40px 10px}
+.err h1{font-size:1.2rem;margin-bottom:8px}
+@media (max-width:560px){
+  .hero{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  .appicon{width:72px;height:72px;border-radius:19px;font-size:1.6rem}
+  .actions{display:grid;grid-template-columns:1fr 1fr}
+  .actions .btn{width:100%}
+  .actions .btn.main{grid-column:1/-1}
+  .wrap{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hdr">
+    <a href="./" class="brand">
+      <span class="logo" dir="ltr">&lt;/&gt;</span>
+      <span>متجر التطبيقات<small>المطور يوسف عبدالحميد</small></span>
+    </a>
+    <a href="index.html#lib" class="btn">كل التطبيقات</a>
+  </div>
+</header>
+
+<main class="wrap" id="page">
+  <div class="crumbs"><a href="./">الرئيسية</a> <span>›</span> <span id="crumb">صفحة التطبيق</span></div>
+  <div class="hero" id="hero">
+    <div class="appicon skel" id="icon"></div>
+    <div><h1 class="skel" style="max-width:260px">&nbsp;</h1><p class="dev skel" style="max-width:180px;margin-top:8px">&nbsp;</p></div>
+  </div>
+  <section class="card"><h2>عن التطبيق</h2><p class="skel">&nbsp;</p><p class="skel" style="max-width:70%">&nbsp;</p></section>
+</main>
+
+<footer>
+  © 2026 المطور يوسف عبدالحميد · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="index.html">المتجر</a>
+</footer>
+
+<script>
+const URL_='https://yfoxtbhcjzmqbljvsfnd.supabase.co';
+const KEY='sb_publishable_dy0KTGNXz9cX4EKIT265_g_EI5WDw1u';
+const SITE='https://apps.good01149453477.workers.dev';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const arNum=v=>Number(v||0).toLocaleString('ar-EG');
+const absUrl=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+const vtUrl=u=>'https://www.virustotal.com/gui/search/'+encodeURIComponent(absUrl(u));
+
+/* نسخة احتياطية مطابقة لمتجر الصفحة الرئيسية، تُستخدم لو تعذّر تحميل بيانات التطبيقات */
+const fallback=[
+  {slug:'canva',name:'كانفا',dev:'Canva',cat:'صور وفيديو',os:['أندرويد','آيفون'],size:112,url:'https://www.canva.com/download/',desc:'تصميم منشورات وشعارات وعروض تقديمية من الجوال أو الحاسب.'},
+  {slug:'whatsapp',name:'واتساب',dev:'WhatsApp Inc.',cat:'تواصل اجتماعي',os:['أندرويد','آيفون'],size:68,url:'https://www.whatsapp.com/download',desc:'مراسلة ومكالمات صوتية ومرئية مع مجموعات وقنوات.'},
+  {slug:'minecraft',name:'ماين كرافت',dev:'Mojang Studios',cat:'ألعاب',os:['أندرويد'],size:640,url:'https://www.minecraft.net/en-us/download',desc:'عالم مفتوح من البناء والاستكشاف.'},
+  {slug:'duolingo',name:'دولينجو',dev:'Duolingo',cat:'تعليم',os:['أندرويد','آيفون'],size:46,url:'https://www.duolingo.com/',desc:'تعلّم اللغات بجلسات قصيرة يومية.'},
+  {slug:'notion',name:'نوتشن',dev:'Notion Labs',cat:'إنتاجية',os:['أندرويد','آيفون'],size:74,url:'https://www.notion.com/desktop',desc:'ملاحظات ومهام ومستندات في مساحة واحدة.'},
+  {slug:'bitwarden',name:'بت واردن',dev:'Bitwarden Inc.',cat:'أدوات',os:['أندرويد'],size:32,url:'https://bitwarden.com/download/',desc:'مدير كلمات مرور مفتوح المصدر.'}
+];
+
+/* نصوص عربية مكتوبة لكل تطبيق، بكلمات يبحث بها الناس فعلاً.
+   لا تحتوي أرقاماً أو ادعاءات غير موجودة في بيانات التطبيق. */
+const COPY={
+  'مذاكرتي':{
+    intro:'مذاكرتي تطبيق أندرويد للمذاكرة من تطوير يوسف عبدالحميد، ويُستضاف ملفه على تخزين الموقع مباشرة بدل ربطه بمتجر خارجي.',
+    who:'لمن يفضّل تطبيقاً عربياً بسيطاً للمذاكرة وتنظيم وقت المراجعة على هاتفه.',
+    note:'الملف بصيغة APK، أي أنه يُثبَّت يدوياً على أندرويد ولا يمر عبر متجر جوجل بلاي. افحص الملف قبل التثبيت إن أردت.'
+  },
+  'واتساب':{
+    intro:'واتساب تطبيق مراسلة من WhatsApp Inc. يجمع المحادثات الفردية والجماعية والمكالمات الصوتية والمرئية في تطبيق واحد.',
+    who:'لمن يحتاج تواصلاً يومياً مع الأهل والأصدقاء والعمل عبر رقم الهاتف.',
+    note:'زر التحميل هنا يفتح صفحة التحميل الرسمية من واتساب نفسها، لا ملفاً مستضافاً على هذا الموقع.'
+  },
+  'كانفا':{
+    intro:'كانفا أداة تصميم من Canva تتيح تجهيز منشورات وشعارات وعروض تقديمية من الجوال أو الحاسب دون خبرة في برامج التصميم.',
+    who:'لأصحاب المشاريع الصغيرة وصنّاع المحتوى ومن يحتاج تصميماً سريعاً لمنشور أو إعلان.',
+    note:'زر التحميل يفتح موقع كانفا الرسمي، حيث تختار نسخة الجوال أو الحاسب المناسبة لك.'
+  },
+  'ماين كرافت':{
+    intro:'ماين كرافت لعبة عالم مفتوح من Mojang Studios، أساسها البناء والاستكشاف وجمع الموارد.',
+    who:'لمن يحب الألعاب التي تترك له حرية البناء والتنقل بدل مسار ثابت.',
+    note:'اللعبة مدفوعة من مطوّرها الرسمي، وزر التحميل هنا ينقلك إلى موقع ماين كرافت الرسمي. لا يوفر هذا الموقع نسخة مجانية منها.'
+  },
+  'دولينجو':{
+    intro:'دولينجو تطبيق لتعلّم اللغات من Duolingo، يعتمد على جلسات قصيرة يومية بدل دروس طويلة.',
+    who:'لمن يريد بداية في لغة جديدة أو المحافظة على مستوى موجود بوقت قليل يومياً.',
+    note:'زر التحميل ينقلك إلى موقع دولينجو الرسمي لاختيار النسخة المناسبة لجهازك.'
+  },
+  'نوتشن':{
+    intro:'نوتشن تطبيق من Notion Labs يجمع الملاحظات والمهام والمستندات في مساحة عمل واحدة.',
+    who:'للطلاب والفرق الصغيرة ومن يريد تنظيم عمله وملاحظاته في مكان واحد.',
+    note:'زر التحميل يفتح موقع نوتشن الرسمي، ومنه تختار نسخة الجوال أو برنامج الحاسب.'
+  },
+  'بت واردن':{
+    intro:'بت واردن مدير كلمات مرور مفتوح المصدر من Bitwarden Inc.، يخزّن كلمات المرور ويولّد كلمات قوية بدل حفظها في الملاحظات.',
+    who:'لمن يستخدم كلمات مرور كثيرة ويحتاج مكاناً واحداً محمياً لها.',
+    note:'زر التحميل يفتح موقع بت واردن الرسمي، والخدمة لها نسخة مجانية وأخرى مدفوعة يحددها المطوّر.'
+  }
+};
+
+const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
+
+function fact(label,value){return value?`<div class="fact"><span>${esc(label)}</span><b>${esc(value)}</b></div>`:''}
+
+function stepsHtml(a){
+  if(a.mine)return `<ol class="steps">
+    <li>اضغط زر «تحميل APK» وانتظر انتهاء التنزيل. حجم الملف ${a.size?esc(a.size+' ميجابايت'):'مذكور فوق'}.</li>
+    <li>افتح الملف من إشعار التنزيل أو من مجلد <span dir="ltr">Downloads</span> في هاتفك.</li>
+    <li>لو ظهرت رسالة «التثبيت من مصدر غير معروف»، اضغط «الإعدادات» وامنح المتصفح أو مدير الملفات السماح مرة واحدة.</li>
+    <li>اضغط «تثبيت» وانتظر حتى تنتهي العملية، ثم افتح التطبيق.</li>
+    <li>بعد التثبيت ارجع إلى الإعدادات وأوقف السماح بالتثبيت من المصادر غير المعروفة.</li>
+  </ol>`;
+  return `<ol class="steps">
+    <li>اضغط زر التحميل، وسيُفتح موقع المطوّر الرسمي في تبويب جديد.</li>
+    <li>اختر النسخة المناسبة لجهازك: أندرويد من متجر جوجل بلاي أو ملف APK من الموقع، وآيفون من آب ستور.</li>
+    <li>أكمل التثبيت من المتجر أو افتح ملف APK واتبع خطوات الهاتف.</li>
+    <li>لا تحمّل التطبيق من مواقع أخرى تنشر نسخاً معدّلة؛ النسخة الرسمية هي الآمنة.</li>
+  </ol>`;
+}
+
+function render(a, related){
+  const copy=COPY[norm(a.name)]||null;
+  const title=a.name+' — تحميل وتفاصيل التطبيق | متجر التطبيقات';
+  document.title=title;
+  const desc=(copy&&copy.intro)||a.desc||('تفاصيل تطبيق '+a.name+' وحجمه وخطوات تثبيته.');
+  const metaD=document.querySelector('meta[name=description]');if(metaD)metaD.setAttribute('content',desc);
+  const pageUrl=a.dbId?absUrl('app.html?id='+a.dbId):absUrl('app.html?slug='+encodeURIComponent(a.slug||a.name));
+  const canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.setAttribute('href',pageUrl);
+  for(const [p,v] of [['og:title',a.name+' | متجر التطبيقات'],['og:description',desc],['og:url',pageUrl],['twitter:title',a.name+' | متجر التطبيقات'],['twitter:description',desc]]){
+    const m=document.querySelector('meta[property="'+p+'"],meta[name="'+p+'"]');if(m)m.setAttribute('content',v);
+  }
+  $('crumb').textContent=a.name;
+  const icon=a.imgs&&a.imgs.length?`<img src="${esc(a.imgs[0])}" alt="${esc(a.name)}">`:esc((a.name||'?')[0]);
+  const chips=[a.cat,a.os.join(' و'),a.size?a.size+' ميجابايت':'',a.rating?'★ '+a.rating:''].filter(Boolean).map(t=>`<span class="chip">${esc(t)}</span>`).join('');
+  const facts=[fact('الحجم',a.size?a.size+' ميجابايت':''),fact('الإصدار',a.version||''),fact('أقل نسخة أندرويد',a.minAndroid||''),fact('القسم',a.cat||''),fact('التقييم',a.rating?'★ '+a.rating:''),fact('التحميلات',a.dl?arNum(a.dl):'')].join('');
+  const shots=a.imgs&&a.imgs.length?`<section class="card"><h2>صور من التطبيق</h2><div class="shots">${a.imgs.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="لقطة من ${esc(a.name)}" loading="lazy"></a>`).join('')}</div></section>`
+    :`<section class="card"><h2>شكل التطبيق</h2><div class="preview"><div class="phone"><div class="notch"></div><div class="pic">${icon}</div><b>${esc(a.name)}</b><div class="bars"><i></i><i></i><i></i></div></div></div><p class="mu" style="margin-top:10px">لسه مفيش صور شاشة مرفوعة لهذا التطبيق. الصور بتتضاف من لوحة المطور، وأول ما تتضاف هتظهر هنا.</p></section>`;
+  const relHtml=related.length?`<section class="card"><h2>تطبيقات ذات صلة</h2><div class="rel">${related.map(r=>`<a class="relcard" href="${esc(r.href)}"><span class="ri">${r.imgs&&r.imgs.length?`<img src="${esc(r.imgs[0])}" alt="">`:esc((r.name||'?')[0])}</span><span>${esc(r.name)}</span></a>`).join('')}</div></section>`:'';
+
+  $('page').innerHTML=`
+  <div class="crumbs"><a href="./">الرئيسية</a> <span>›</span> <a href="index.html#lib">التطبيقات</a> <span>›</span> <span>${esc(a.name)}</span></div>
+  <div class="hero">
+    <div class="appicon">${icon}</div>
+    <div>
+      <h1>${esc(a.name)}</h1>
+      <p class="dev">${esc(a.dev||'رابط رسمي')}</p>
+      <div class="chips">${chips}${a.mine?'<span class="chip mine">تطبيق المطور</span>':''}</div>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener" id="dlBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
+      ${a.mine?'تحميل APK':'التحميل من الموقع الرسمي'}</a>
+    <button class="btn" type="button" id="shareBtn">مشاركة على واتساب</button>
+    <button class="btn" type="button" id="copyBtn">نسخ رابط الصفحة</button>
+  </div>
+  ${a.mine?`<a class="trust" href="${esc(vtUrl(a.url))}" target="_blank" rel="noopener">🛡 افحص الملف قبل التثبيت<small>يفتح فحص الملف على VirusTotal في تبويب جديد</small></a>`:''}
+  <section class="card">
+    <h2>عن التطبيق</h2>
+    <p>${esc((copy&&copy.intro)||a.desc||'')}</p>
+    ${copy&&copy.who?`<p><b>لمين التطبيق؟</b> ${esc(copy.who)}</p>`:''}
+    ${copy&&copy.note?`<p class="mu">${esc(copy.note)}</p>`:''}
+    <div class="facts">${facts}</div>
+  </section>
+  ${shots}
+  <section class="card"><h2>خطوات التثبيت</h2>${stepsHtml(a)}</section>
+  <section class="card">
+    <h2>قبل ما تثبّت</h2>
+    <p>تأكد أن الهاتف يشغّل أندرويد، وأن المساحة الفاضية تكفي حجم الملف${a.size?' ('+esc(a.size+' ميجابايت')+')':''}. ملفات APK لا تعمل على آيفون.</p>
+    <details><summary>هل الملف آمن؟</summary><p>ملفات APK التي تُرفع هنا تُراجع قبل النشر، ويمكنك فحص الملف بنفسك على VirusTotal من الزر أعلى الصفحة. لا يوجد فحص يضمن الأمان بنسبة مئة بالمئة، لكن الفحص يكشف الملفات المعروفة بالضرر.</p></details>
+    <details><summary>ليه المتصفح بيحذّرني وقت التثبيت؟</summary><p>لأن التطبيق لا يأتي من متجر جوجل بلاي. التحذير إجراء اعتيادي لأي ملف APK، ويُسمح بالتثبيت مرة واحدة من الإعدادات.</p></details>
+    <details><summary>إزاي أحدّث التطبيق بعد كده؟</summary><p>نزّل النسخة الجديدة من نفس الصفحة وثبّتها فوق القديمة؛ بياناتك تبقى كما هي في الغالب، إلا إذا ذكر المطوّر غير ذلك.</p></details>
+  </section>
+  ${relHtml}
+  <section class="card"><h2>تصفح بقية التطبيقات</h2><p class="mu">ارجع إلى <a href="index.html#lib" style="color:var(--ac)">قائمة التطبيقات</a> في المتجر، أو استخدم <a href="index.html#contact" style="color:var(--ac)">نموذج الاقتراح</a> لو عايز تطبيقاً معيناً.</p></section>`;
+
+  const share=()=>{
+    const text=a.name+' — صفحة التطبيق على متجر التطبيقات:\n'+pageUrl;
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  };
+  $('shareBtn').addEventListener('click',share);
+  $('copyBtn').addEventListener('click',()=>{
+    navigator.clipboard.writeText(pageUrl).then(()=>{$('copyBtn').textContent='تم النسخ ✓'},()=>{$('copyBtn').textContent='تعذّر النسخ'});
+  });
+  const dl=$('dlBtn');
+  if(dl&&a.dbId)dl.addEventListener('click',()=>{
+    fetch(URL_+'/rest/v1/rpc/count_download',{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({app_id:Number(a.dbId)})}).catch(()=>{});
+  });
+
+  const ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":a.name,"applicationCategory":a.cat||"Application","operatingSystem":(a.os||['أندرويد']).join(', '),"description":((copy&&copy.intro)||a.desc||''),"url":pageUrl,"downloadUrl":absUrl(a.url),"inLanguage":"ar"};
+  if(a.size)ld.fileSize=a.size+'MB';
+  const tag=document.createElement('script');tag.type='application/ld+json';tag.textContent=JSON.stringify(ld);document.head.appendChild(tag);
+}
+
+function notFound(msg){
+  $('page').innerHTML=`<div class="err"><h1>التطبيق غير موجود</h1><p class="mu" style="color:var(--mu)">${esc(msg)}</p><p style="margin-top:16px"><a class="btn main" href="index.html#lib">ارجع لقائمة التطبيقات</a></p></div>`;
+}
+
+(async function(){
+  const qs=new URLSearchParams(location.search);
+  const id=qs.get('id'), slug=qs.get('slug');
+  let rows=[];
+  try{
+    const r=await fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}});
+    if(r.ok)rows=await r.json();
+  }catch(e){}
+  const hosted=/\/storage\/v1\/object\/public\//;
+  const map=r=>({dbId:r.id,name:r.name,dev:r.dev||(hosted.test(r.download_url||'')?'يوسف عبدالحميد':'رابط رسمي'),cat:r.category||'',os:(r.os||'أندرويد').split(' و'),size:r.size_mb,rating:hosted.test(r.download_url||'')?(Number(r.rating)||0):0,url:r.download_url||'',desc:r.description||'',dl:r.downloads||0,imgs:(r.images||[]).filter(u=>/^https:\/\//.test(u)),version:r.version||'',minAndroid:r.min_android||'',mine:hosted.test(r.download_url||'')});
+  let a=null;
+  if(id){const hit=rows.find(r=>String(r.id)===String(id));if(hit){a=map(hit);a.slug=String(hit.id);}}
+  if(!a&&slug){const f=fallback.find(x=>x.slug===slug);if(f)a={...f,mine:false,dbId:null,imgs:[],rating:0,version:'',minAndroid:'',dl:0};}
+  if(!a&&rows.length){const f=rows.find(r=>norm(r.name)===norm(qs.get('name')||''));if(f)a=map(f);}
+  if(!a)return notFound('الرابط اللي فتحته مش بيوصل لتطبيق في المتجر. جرّب تختار التطبيق من القائمة.');
+  const all=rows.map(map);
+  const notMe=x=>!(a.dbId?x.dbId===a.dbId:x.name===a.name);
+  const related=all.filter(x=>notMe(x)&&x.url&&x.cat&&x.cat===a.cat).slice(0,6).map(x=>({name:x.name,imgs:x.imgs,href:'app.html?id='+x.dbId}));
+  const relatedFill=related.length?related:all.filter(x=>notMe(x)&&x.url).slice(0,3).map(x=>({name:x.name,imgs:x.imgs,href:'app.html?id='+x.dbId}));
+  render(a,relatedFill);
+})();
+</script>
+</body>
+</html>

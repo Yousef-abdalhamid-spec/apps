@@ -3,6 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="متجر ودليل تطبيقات عربي: روابط تحميل رسمية للتطبيقات العالمية، وملفات APK من المطور يوسف عبدالحميد تُراجع يدوياً قبل النشر، مع فحص كل ملف قبل التثبيت.">
+<meta name="theme-color" content="#080d1a">
+<link rel="canonical" href="https://apps.good01149453477.workers.dev/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="متجر التطبيقات">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="متجر ودليل التطبيقات">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="متجر ودليل التطبيقات | المطور يوسف عبدالحميد">
+<meta property="og:description" content="روابط تحميل رسمية للتطبيقات العالمية، وملفات APK من المطور يوسف عبدالحميد تُراجع يدوياً قبل النشر.">
+<meta property="og:url" content="https://apps.good01149453477.workers.dev/">
+<meta property="og:image" content="https://apps.good01149453477.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="متجر ودليل التطبيقات للمطور يوسف عبدالحميد">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="متجر ودليل التطبيقات | المطور يوسف عبدالحميد">
+<meta name="twitter:description" content="روابط تحميل رسمية للتطبيقات العالمية، وملفات APK تُراجع قبل النشر.">
+<meta name="twitter:image" content="https://apps.good01149453477.workers.dev/og.png">
+<link rel="preconnect" href="https://yfoxtbhcjzmqbljvsfnd.supabase.co" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"متجر ودليل التطبيقات","alternateName":"متجر المطور يوسف عبدالحميد","url":"https://apps.good01149453477.workers.dev/","inLanguage":"ar","description":"دليل تطبيقات عربي بروابط رسمية وملفات APK مراجعة قبل النشر.","publisher":{"@type":"Person","name":"يوسف عبدالحميد","jobTitle":"مطور تطبيقات أندرويد"}}
+</script>
 <title>متجر ودليل التطبيقات | المطور يوسف عبدالحميد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +314,23 @@ body.locked{overflow:hidden}
   .brand small{font-size:.66rem}
   .hero h1{font-size:1.55rem}
 }
+
+/* ---------- بطاقة: أزرار صغيرة + شارة فحص الملف ---------- */
+.cardacts{display:flex;gap:6px;margin-top:1px}
+.minibtn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--el);border:1px solid var(--bd);color:var(--mu);border-radius:10px;padding:7px 6px;font-size:.75rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:36px;font-family:inherit;line-height:1.2;text-align:center}
+.minibtn:hover{color:var(--tx);border-color:var(--bd2);background:#1a2338}
+.trust{display:flex;align-items:center;gap:6px;font-size:.72rem;color:#6ee7b7;text-decoration:none;border:1px dashed rgba(16,185,129,.42);border-radius:10px;padding:6px 9px;line-height:1.35}
+.trust:hover{background:rgba(16,185,129,.09);border-style:solid}
+.trust small{color:var(--mu);font-weight:400;font-size:.68rem}
+#topList a{color:var(--tx);text-decoration:none;font-weight:700}
+#topList a:hover{color:var(--ac)}
+.top-empty{color:var(--mu);font-size:.9rem;border:1px dashed var(--bd);border-radius:var(--r);padding:16px;text-align:center;list-style:none}
+.trustsec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:15px}
+.tcard b{display:block;font-size:.92rem;margin-bottom:4px}
+.tcard p{color:var(--mu);font-size:.84rem;line-height:1.55}
+.tcard .ti{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(34,211,238,.12);color:var(--ac);margin-bottom:9px;font-size:1rem}
+@media (max-width:720px){.minibtn{min-height:42px}.trustsec{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -340,6 +385,7 @@ body.locked{overflow:hidden}
     <div class="dfoot">
       <button class="btn main" type="button" data-goto="#dev" data-close>⬆ ارفع تطبيقك</button>
       <a class="btn" href="admin.html">لوحة المطور</a>
+      <button class="btn" type="button" id="installBtn" hidden>📲 ثبّت الموقع على جهازك</button>
     </div>
   </div>
 </div>
@@ -349,7 +395,7 @@ body.locked{overflow:hidden}
     <div>
       <span class="badge">✦ متجر ودليل تطبيقات عربية · روابط رسمية ومباشرة</span>
       <h1>متجر التطبيقات الخاص بـ <span>المطور يوسف عبدالحميد</span></h1>
-      <p>اكتشف وحمّل أحدث التطبيقات والألعاب العربية بروابط مباشرة وآمنة، مع مراجعة دورة لضمان الأمان والجودة، مع إمكانية رفع ملفات APK للمطورين.</p>
+      <p>اكتشف وحمّل التطبيقات والألعاب بروابط رسمية مباشرة. ملفات APK التي تُرفع هنا تُراجع يدوياً قبل النشر، وكل ملف تقدر تفحصه بنفسك قبل التثبيت.</p>
       <div class="hero-actions">
         <a href="#lib" class="btn main">⬇ تصفح التطبيقات</a>
         <a href="#about" class="btn">عن المطور</a>
@@ -437,7 +483,7 @@ body.locked{overflow:hidden}
     </div>
   </section>
 
-  <section id="top" class="sec" hidden><h2>الأكثر تحميلاً</h2><ol id="topList"></ol></section>
+  <section id="top" class="sec"><h2>الأكثر تحميلاً</h2><p class="sub">مرتّب حسب عدد التحميلات المسجّلة من زوار الموقع.</p><ol id="topList" style="margin-top:10px"></ol></section>
 
   <section class="about-card" id="about">
     <div class="avatar">يع</div>
@@ -456,6 +502,14 @@ body.locked{overflow:hidden}
     <h2 style="font-size:1rem;margin-top:20px">أرسل تطبيقك</h2>
     <form class="req" data-type="submit"><input name="name" required maxlength="100" placeholder="اسم المطوّر"><input name="email" type="email" required maxlength="200" placeholder="البريد الإلكتروني"><input name="app_name" required maxlength="100" placeholder="اسم التطبيق"><input name="link" type="url" pattern="https://.*" required maxlength="500" placeholder="رابط التحميل الرسمي https://"><button class="btn main">إرسال للمراجعة</button><p class="meta"></p></form>
     <p class="meta" style="margin-top:12px">لطلب حذف بياناتك أو حسابك، استخدم نموذج الاقتراح واكتب «طلب حذف».</p>
+  </section>
+
+  <section class="sec" id="trust"><h2>ليه تثق في الملفات اللي هنا؟</h2>
+    <div class="trustsec" style="margin-top:12px">
+      <div class="tcard"><span class="ti">🛡</span><b>مراجعة يدوية قبل النشر</b><p>أي ملف APK يرفعه مطور لا يظهر في المتجر تلقائياً؛ يراجعه المطور يوسف أولاً ثم ينشره.</p></div>
+      <div class="tcard"><span class="ti">🔍</span><b>تفحص الملف بنفسك</b><p>على كل ملف APK مستضاف هنا زر «افحص الملف» يفتح فحص الملف على VirusTotal، وتشوف النتيجة بعينك قبل التثبيت.</p></div>
+      <div class="tcard"><span class="ti">🔗</span><b>الروابط العالمية رسمية</b><p>التطبيقات العالمية تفتح على موقع مطوّرها الأصلي، والمتجر لا يعيد استضافة ملفاتها.</p></div>
+    </div>
   </section>
 
   <section id="guide" class="sec"><h2>الدليل</h2>
@@ -486,7 +540,7 @@ body.locked{overflow:hidden}
 
 <dialog id="dlg"></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
 <script>
 const URL_='https://yfoxtbhcjzmqbljvsfnd.supabase.co';
@@ -526,11 +580,19 @@ function cats(){
   pills('osPills','كل الأنظمة',[A,I],selOs);
   drawStats();
 }
+const appPage=a=>a.dbId?('app.html?id='+a.dbId):('app.html?slug='+encodeURIComponent(a.id));
+const absUrl=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+const vtUrl=u=>'https://www.virustotal.com/gui/search/'+encodeURIComponent(absUrl(u));
+function shareWa(name,url){
+  const text=name+' — من متجر التطبيقات:\n'+url;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
 function drawTop(){
   const withDl=[...apps].filter(a=>(a.dl||0)>0).sort((x,y)=>(y.dl||0)-(x.dl||0)).slice(0,5);
-  const sec=document.getElementById('top');if(sec)sec.hidden=withDl.length===0;
-  const nav=document.querySelector('nav a[href="#top"]');if(nav)nav.hidden=withDl.length===0;
-  $('topList').innerHTML=withDl.map(a=>`<li>${esc(a.name)} <span class="meta">· ${a.dl||0} تحميل</span></li>`).join('');
+  const nav=document.querySelector('nav a[href="#top"]');if(nav)nav.hidden=false;
+  $('topList').innerHTML=withDl.length
+    ? withDl.map(a=>`<li><a href="${esc(appPage(a))}">${esc(a.name)}</a> <span class="meta">· ${arNum(a.dl)} تحميل</span></li>`).join('')
+    : '<li class="top-empty">لسه مفيش تحميلات مسجّلة. أول تطبيق يتحمّل من هنا هيظهر في القائمة دي.</li>';
 }
 function draw(){
   drawTop();
@@ -551,7 +613,13 @@ function draw(){
       +'<div class="line">'+line+(a.mine?'<span class="mine">تطبيقي</span>':'')+'</div>'
       +'<a class="dlbtn" href="'+esc(a.url)+'" target="_blank" rel="noopener">'
       +'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>'
-      +(a.mine?'تحميل APK':'تحميل')+'</a></article>';
+      +(a.mine?'تحميل APK':'تحميل')+'</a>'
+      +'<div class="cardacts">'
+      +'<a class="minibtn" href="'+esc(appPage(a))+'">صفحة التطبيق</a>'
+      +'<button class="minibtn" type="button" data-share="'+esc(a.name)+'" data-surl="'+esc(appPage(a))+'">مشاركة</button>'
+      +'</div>'
+      +(a.mine?'<a class="trust" href="'+esc(vtUrl(a.url))+'" target="_blank" rel="noopener">🛡 افحص الملف<small>على VirusTotal</small></a>':'')
+      +'</article>';
   }).join('')||'<p class="empty">لا يوجد تطبيق مطابق.</p>';
   const nf=apps.filter(a=>favs.includes(a.id)).length;
   $('favBtn').textContent='★ '+(onlyFav?'عرض الكل':'المفضلة')+' ('+nf+')';
@@ -587,6 +655,8 @@ $('sub').addEventListener('submit',async e=>{
 document.addEventListener('click',e=>{
   if(e.target.dataset.copy)navigator.clipboard.writeText(e.target.dataset.copy).then(()=>e.target.textContent='تم النسخ',()=>e.target.textContent='تعذّر النسخ');
   if(e.target.dataset.qr){const box=$('qr');box.replaceChildren();if(window.QRCode)new QRCode(box,{text:e.target.dataset.qr,width:180,height:180});else box.textContent='تعذّر إنشاء الرمز.'}
+  const sh=e.target.closest('[data-share]');
+  if(sh){e.preventDefault();shareWa(sh.dataset.share,absUrl(sh.dataset.surl));return}
   const link=e.target.closest('a[target=_blank]');
   if(link){const a=apps.find(x=>x.url===link.getAttribute('href'));if(a&&a.id.startsWith('db')){a.dl=(a.dl||0)+1;drawTop();fetch(URL_+'/rest/v1/rpc/count_download',{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({app_id:Number(a.id.slice(2))})}).catch(()=>{})}}
   if(e.target.dataset.goal){selCat=e.target.dataset.goal;selOs='';onlyFav=false;$('q').value='';cats();draw();$('lib').scrollIntoView()}
@@ -594,7 +664,7 @@ document.addEventListener('click',e=>{
   if(d.cat!==undefined){selCat=d.cat;cats();draw()}
   if(d.os!==undefined){selOs=d.os;cats();draw()}
   if(f){favs=favs.includes(f)?favs.filter(x=>x!==f):[...favs,f];saveFavs();draw()}
-  if(i){const a=apps.find(x=>x.id===i);$('dlg').innerHTML=`<h2>${esc(a.name)}</h2><p class="meta">${esc(a.dev)} · ${esc(meta(a))}</p><p>${esc(a.desc)}</p><div class="shots">${(a.imgs||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="لقطة من ${esc(a.name)}"></a>`).join('')}</div><div class="qr" id="qr"></div><form method="dialog" class="row"><button class="btn" type="button" data-qr="${esc(a.url)}">امسح للتحميل</button><button class="btn" type="button" data-copy="${esc(a.url)}">نسخ الرابط</button><a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener">تحميل</a><button class="btn">إغلاق</button></form>`;$('dlg').showModal()}
+  if(i){const a=apps.find(x=>x.id===i);$('dlg').innerHTML=`<h2>${esc(a.name)}</h2><p class="meta">${esc(a.dev)} · ${esc(meta(a))}</p><p>${esc(a.desc)}</p><div class="shots">${(a.imgs||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="لقطة من ${esc(a.name)}"></a>`).join('')}</div><div class="qr" id="qr"></div>${a.mine?`<p style="margin-top:10px"><a class="trust" href="${esc(vtUrl(a.url))}" target="_blank" rel="noopener">🛡 افحص الملف<small>على VirusTotal</small></a></p>`:''}<form method="dialog" class="row"><button class="btn" type="button" data-qr="${esc(a.url)}">امسح للتحميل</button><button class="btn" type="button" data-copy="${esc(a.url)}">نسخ الرابط</button><a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener">تحميل</a><a class="btn" href="${esc(appPage(a))}">صفحة التطبيق</a><button class="btn" type="button" data-share="${esc(a.name)}" data-surl="${esc(appPage(a))}">مشاركة</button><button class="btn">إغلاق</button></form>`;$('dlg').showModal()}
 });
 const drawer=$('drawer');
 function openDrawer(){
@@ -669,9 +739,14 @@ $('upForm').addEventListener('submit',async e=>{
     const path=Date.now()+'_'+safe;
     const up=await fetch(URL_+'/storage/v1/object/apk-submissions/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/vnd.android.package-archive','x-upsert':'false'},body:f});
     if(!up.ok)throw new Error('upload');
-    const link=URL_+'/storage/v1/object/public/apk-submissions/'+path;
-    const body={type:'submit',app_name:nm,message:'القسم: '+cat+(ds?'\n'+ds:''),link};
-    const r=await fetch(URL_+'/rest/v1/requests',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    /* الملف يُخزَّن في bucket خاص، فنحفظ مساره فقط لا رابطاً عاماً */
+    const base={type:'submit',app_name:nm,message:'القسم: '+cat+(ds?'\n'+ds:'')};
+    const post=b=>fetch(URL_+'/rest/v1/requests',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
+    let r=await post({...base,file_url:path});
+    if(r.status===400){
+      const e=await r.clone().json().catch(()=>null);
+      if(e&&e.code==='PGRST204')r=await post({...base,message:base.message+'\nملف: '+path});
+    }
     if(!r.ok)throw new Error('insert');
     $('upForm').reset();resetDrop();
     say('تم استلام تطبيقك، هيتراجع قبل النشر.',1);
@@ -682,6 +757,13 @@ $('upForm').addEventListener('submit',async e=>{
 });
 
 cats();draw();
+/* ---- تثبيت الموقع على الجهاز (PWA) ---- */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('installBtn');if(b)b.hidden=false});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#installBtn')){if(!installEvt)return;installEvt.prompt();installEvt=null;e.target.closest('#installBtn').hidden=true}
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}})
   .then(r=>{if(!r.ok)throw r.status;return r.json()})
   .then(rows=>{
@@ -693,11 +775,15 @@ fetch(URL_+'/rest/v1/apps?select=*&order=created_at.desc',{headers:{apikey:KEY}}
       const url=r.download_url,isMine=hosted.test(url),key=norm(url);
       if(seen.has(key))return;
       seen.add(key);
-      const item={id:'db'+r.id,name:r.name,dev:r.dev||(isMine?'يوسف عبدالحميد':'رابط رسمي'),cat:r.category,os:(r.os||A).split(' و'),size:r.size_mb,rating:isMine?(Number(r.rating)||0):0,url,desc:r.description||'',dl:r.downloads||0,imgs:(r.images||[]).filter(u=>/^https:\/\//.test(u)),date:Date.parse(r.created_at),mine:isMine};
+      const item={id:'db'+r.id,dbId:r.id,name:r.name,dev:r.dev||(isMine?'يوسف عبدالحميد':'رابط رسمي'),cat:r.category,os:(r.os||A).split(' و'),size:r.size_mb,rating:isMine?(Number(r.rating)||0):0,url,desc:r.description||'',dl:r.downloads||0,imgs:(r.images||[]).filter(u=>/^https:\/\//.test(u)),date:Date.parse(r.created_at),mine:isMine};
       (isMine?mine:extra).push(item);
     });
     apps=[...mine,...extra,...apps];
     $('sort').value='new';cats();draw();
+    try{
+      const ld={"@context":"https://schema.org","@type":"ItemList","name":"تطبيقات المتجر","itemListElement":apps.slice(0,20).map((a,i)=>({"@type":"ListItem",position:i+1,name:a.name,url:absUrl(appPage(a))}))};
+      const tag=document.createElement('script');tag.type='application/ld+json';tag.textContent=JSON.stringify(ld);document.head.appendChild(tag);
+    }catch(x){}
   })
   .catch(()=>{apps=fallback;cats();draw();$('count').textContent+=' · تعذّر تحميل تطبيقات المطور، حدّث الصفحة.'});
 </script>
