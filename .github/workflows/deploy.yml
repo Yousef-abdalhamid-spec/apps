@@ -34,6 +34,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://tijgraqyjyhuurzjnwjp.supabase.co' }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpamdyYXF5anlodXVyempud2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NTgzMzQsImV4cCI6MjExNDMzNDMzNH0.VLbfJOkU4bXuRoUHYnc-oL2jMfL92mBdDzpKqQ0TsX4' }}
           NEXT_PUBLIC_SITE_NAME: متجر التطبيقات
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://matjar-v2.matjaryousef.workers.dev' }}
           NEXT_TELEMETRY_DISABLED: "1"
         run: npx opennextjs-cloudflare build
 

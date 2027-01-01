@@ -8,5 +8,6 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  "vars": { "NEXT_PUBLIC_SITE_URL": "https://matjar-v2.matjaryousef.workers.dev" },
   "r2_buckets": [{ "binding": "R2", "bucket_name": "matjar-apk" }]
 }
