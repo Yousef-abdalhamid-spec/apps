@@ -12,6 +12,7 @@ export default function MfaPage() {
   const [enrolled, setEnrolled] = useState(false);
 
   useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
     (async () => {
       const supabase = createClient();
       const { data } = await supabase.auth.mfa.listFactors();
@@ -21,6 +22,7 @@ export default function MfaPage() {
   }, []);
 
   async function startEnroll() {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) { setMsg({ t: 'Supabase غير مربوط بعد.', ok: false }); return; }
     setBusy(true); setMsg(null);
     const supabase = createClient();
     const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Google Authenticator' });
@@ -32,6 +34,7 @@ export default function MfaPage() {
   async function verify(e: React.FormEvent) {
     e.preventDefault();
     if (!factorId) return;
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) { setMsg({ t: 'Supabase غير مربوط بعد.', ok: false }); return; }
     setBusy(true); setMsg(null);
     const supabase = createClient();
     const { data: ch, error: chErr } = await supabase.auth.mfa.challenge({ factorId });

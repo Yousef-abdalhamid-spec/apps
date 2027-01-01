@@ -11,6 +11,7 @@ export default function LoginPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) { setMsg({ t: 'Supabase غير مربوط بعد.', ok: false }); return; }
     setBusy(true); setMsg(null);
     const supabase = createClient();
     if (mode === 'up') {
