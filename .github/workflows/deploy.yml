@@ -67,7 +67,13 @@ jobs:
         run: |
           URL="${{ steps.deploy.outputs.url }}"
           for path in / /api/health; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL$path")
+            code=000
+            for i in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL$path")
+              [ "$code" = "200" ] && break
+              echo "$path attempt $i -> $code, retrying in 10s"
+              sleep 10
+            done
             echo "$path -> $code"
             [ "$code" = "200" ] || exit 1
           done
