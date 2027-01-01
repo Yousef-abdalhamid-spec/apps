@@ -37,6 +37,15 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npx opennextjs-cloudflare build
 
+      - name: Upload build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-next-build
+          path: .open-next
+          retention-days: 3
+          include-hidden-files: true
+
       - name: Deploy worker
         id: deploy
         env:
