@@ -3,9 +3,10 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   if (!isConfigured()) return NextResponse.json({ error: 'not_configured' }, { status: 503 });
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'unauthenticated' }, { status: 401 });
 
@@ -19,7 +20,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
   const { error } = await supabase
     .from('requests')
     .update({ status: action === 'accept' ? 'accepted' : 'rejected' })
-    .eq('id', Number(params.id));
+    .eq('id', Number(id));
 
   if (error) return NextResponse.json({ error: 'db' }, { status: 502 });
   return NextResponse.redirect(new URL('/admin', req.url), 303);

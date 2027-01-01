@@ -2,6 +2,9 @@
 
 آخر تحديث: 2026-01-01 04:35
 
+## إلزامي قبل أي إطلاق حقيقي
+- [ ] حذف البيانات التجريبية من جدول apps (واتساب، تيليجرام — slugs: whatsapp, telegram) قبل النشر النهائي.
+
 ## شغال ومتحقق
 - `next build` يمرّ (9 مسارات) — تم التحقق الآن.
 - لينك تجريبي: https://matjar-v2-preview.pages.dev (نسخة static من الواجهة).
@@ -16,13 +19,10 @@
 - `app/admin` مراجعة الطلبات + `app/api/admin/requests/[id]` قبول/رفض (يتحقق من جدول admins).
 - `lib/r2.ts` توقيع SigV4 بـWeb Crypto بدون أي مكتبة خارجية.
 
-## خطوات ترقية Next 15 (متوقفة بسبب سقف 120 ثانية على npm في بيئة التنفيذ)
-1. `npm install next@15.5.4 react@19 react-dom@19 --legacy-peer-deps`
-2. `npm install wrangler@4 @opennextjs/cloudflare@1 --legacy-peer-deps`
-3. في `lib/supabase/server.ts`: `const store = await cookies();` وتصبح الدالة `async`.
-   وكذلك `app/auth/callback/route.ts` و`app/page.tsx` (استدعاء `await createClient()`).
-4. `npx next build` ثم `npx opennextjs-cloudflare build`
-5. `npx wrangler deploy` (worker: matjar-v2) — يحتاج `nodejs_compat` في wrangler.jsonc (موجود).
+## ترقية Next 15 — تمت
+- Next 15.5.4 + React 19 + wrangler 4.177 مثبتين عبر pnpm، و`next build` يمرّ.
+- `createClient()` أصبحت async مع `await cookies()`، وكل مسارات `[id]/[slug]` تستخدم `params` كـPromise.
+- المتبقي: `npx opennextjs-cloudflare build` (خطوة التحزيم تتجاوز سقف 120 ثانية في هذه البيئة) ثم `npx wrangler deploy`.
 
 بديل بدون npm لو استمر القطع: تنزيل الحزم يدويًا
 ```

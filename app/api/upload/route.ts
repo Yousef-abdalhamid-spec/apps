@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if (!ALLOWED.has(body.type)) return NextResponse.json({ error: 'bad_type' }, { status: 415 });
   if (body.size > 500 * 1024 * 1024) return NextResponse.json({ error: 'too_large' }, { status: 413 });
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'unauthenticated' }, { status: 401 });
 

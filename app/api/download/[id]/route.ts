@@ -4,12 +4,12 @@ import { presign, r2Config } from '@/lib/r2';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
-  const id = Number(params.id);
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const id = Number((await params).id);
   if (!id) return NextResponse.json({ error: 'bad_id' }, { status: 400 });
   if (!isConfigured()) return NextResponse.json({ error: 'not_configured' }, { status: 503 });
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase
     .from('apps')
     .select('id,apk_path,status')

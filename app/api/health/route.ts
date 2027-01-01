@@ -8,7 +8,7 @@ export async function GET() {
   let db = 'not-configured';
   if (isConfigured()) {
     try {
-      const supabase = createClient();
+      const supabase = await createClient();
       const { error } = await supabase.from('categories').select('id', { head: true, count: 'exact' });
       db = error ? `error:${error.message}` : 'ok';
     } catch (e) {

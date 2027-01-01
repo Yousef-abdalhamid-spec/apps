@@ -16,7 +16,7 @@ type AppRow = {
 
 async function load(slug: string): Promise<AppRow | null> {
   if (!isConfigured()) return null;
-  const supabase = process.env.STATIC_DEMO ? createStaticClient() : createClient();
+  const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
   const { data } = await supabase
     .from('apps')
     .select('id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,screenshots,categories(name)')
@@ -33,8 +33,8 @@ export async function generateStaticParams() {
   return (data ?? []).map((r: { slug: string }) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const app = await load(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const app = await load((await params).slug);
   if (!app) return { title: 'التطبيق غير موجود' };
   return {
     title: `${app.name} — تحميل مباشر ولينك جوجل بلاي`,
@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function AppPage({ params }: { params: { slug: string } }) {
-  const app = await load(params.slug);
+export default async function AppPage({ params }: { params: Promise<{ slug: string }> }) {
+  const app = await load((await params).slug);
   if (!app) notFound();
 
   const jsonLd = {

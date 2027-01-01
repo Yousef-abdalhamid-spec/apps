@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   if (!b.play_url && !b.file_path) return NextResponse.json({ error: 'need_source' }, { status: 400 });
   if (b.play_url && !/^https:\/\/play\.google\.com\//.test(b.play_url)) return NextResponse.json({ error: 'bad_play_url' }, { status: 400 });
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.from('requests').insert({
     app_name: b.app_name.trim().slice(0, 100),
     play_url: b.play_url ?? null,

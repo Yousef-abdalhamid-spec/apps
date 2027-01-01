@@ -17,7 +17,7 @@ type AppRow = {
 async function getApps(): Promise<AppRow[]> {
   if (!isConfigured()) return [];
   try {
-    const supabase = process.env.STATIC_DEMO ? createStaticClient() : createClient();
+    const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
     const { data } = await supabase
       .from('apps')
       .select('id,name,developer,rating,icon_path,play_url,apk_path')

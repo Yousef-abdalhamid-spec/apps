@@ -7,7 +7,7 @@ export default async function AdminPage() {
   if (!isConfigured()) {
     return <main className="wrap"><div className="msg">Supabase غير مربوط بعد.</div></main>;
   }
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
 
