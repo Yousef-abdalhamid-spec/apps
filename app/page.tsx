@@ -1,6 +1,9 @@
 import { createClient, isConfigured } from '@/lib/supabase/server';
+import { createStaticClient } from '@/lib/supabase/static';
 
 export const dynamic = 'force-dynamic';
+
+
 
 
 
@@ -14,7 +17,7 @@ type AppRow = {
 async function getApps(): Promise<AppRow[]> {
   if (!isConfigured()) return [];
   try {
-    const supabase = createClient();
+    const supabase = process.env.STATIC_DEMO ? createStaticClient() : createClient();
     const { data } = await supabase
       .from('apps')
       .select('id,name,developer,rating,icon_path,play_url,apk_path')

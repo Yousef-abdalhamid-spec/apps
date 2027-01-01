@@ -1,8 +1,11 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { createClient, isConfigured } from '@/lib/supabase/server';
+import { createStaticClient } from '@/lib/supabase/static';
 
 export const dynamic = 'force-dynamic';
+
+
 
 type AppRow = {
   id: number; name: string; slug: string; developer: string | null; description: string;
@@ -13,7 +16,7 @@ type AppRow = {
 
 async function load(slug: string): Promise<AppRow | null> {
   if (!isConfigured()) return null;
-  const supabase = createClient();
+  const supabase = process.env.STATIC_DEMO ? createStaticClient() : createClient();
   const { data } = await supabase
     .from('apps')
     .select('id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,screenshots,categories(name)')
@@ -21,6 +24,13 @@ async function load(slug: string): Promise<AppRow | null> {
     .eq('status', 'published')
     .maybeSingle();
   return (data as unknown as AppRow) ?? null;
+}
+
+export async function generateStaticParams() {
+  if (!process.env.STATIC_DEMO || !isConfigured()) return [];
+  const supabase = createStaticClient();
+  const { data } = await supabase.from('apps').select('slug').eq('status', 'published').limit(200);
+  return (data ?? []).map((r: { slug: string }) => ({ slug: r.slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
