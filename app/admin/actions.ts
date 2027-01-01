@@ -1,0 +1,105 @@
+'use server';
+import { revalidatePath } from 'next/cache';
+import { createClient } from '@/lib/supabase/server';
+
+async function guard() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('unauthenticated');
+  const { data: admin } = await supabase.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  if (!admin) throw new Error('forbidden');
+  return supabase;
+}
+
+export async function setAppStatus(formData: FormData) {
+  const supabase = await guard();
+  const id = Number(formData.get('id'));
+  const status = String(formData.get('status'));
+  if (!id || !['published', 'hidden', 'pending'].includes(status)) return;
+  await supabase.from('apps').update({ status }).eq('id', id);
+  revalidatePath('/admin');
+}
+
+export async function toggleFeatured(formData: FormData) {
+  const supabase = await guard();
+  const id = Number(formData.get('id'));
+  const featured = String(formData.get('featured')) === 'true';
+  await supabase.from('apps').update({ featured: !featured }).eq('id', id);
+  revalidatePath('/admin');
+}
+
+export async function deleteApp(formData: FormData) {
+  const supabase = await guard();
+  await supabase.from('apps').delete().eq('id', Number(formData.get('id')));
+  revalidatePath('/admin');
+}
+
+export async function saveApp(formData: FormData) {
+  const supabase = await guard();
+  const id = Number(formData.get('id'));
+  const patch = {
+    name: String(formData.get('name') || '').slice(0, 120),
+    developer: String(formData.get('developer') || '').slice(0, 120),
+    description: String(formData.get('description') || '').slice(0, 4000),
+    play_url: String(formData.get('play_url') || '').trim() || null,
+    size_mb: Number(formData.get('size_mb')) || null
+  };
+  if (!id || !patch.name) return;
+  await supabase.from('apps').update(patch).eq('id', id);
+  revalidatePath('/admin');
+}
+
+export async function saveCategory(formData: FormData) {
+  const supabase = await guard();
+  const id = Number(formData.get('id')) || null;
+  const name = String(formData.get('name') || '').trim().slice(0, 60);
+  const slug = String(formData.get('slug') || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 60);
+  if (!name || !slug) return;
+  if (id) await supabase.from('categories').update({ name, slug, enabled: formData.get('enabled') === 'on' }).eq('id', id);
+  else await supabase.from('categories').insert({ name, slug, enabled: true, sort: Number(formData.get('sort')) || 0 });
+  revalidatePath('/admin');
+}
+
+export async function deleteCategory(formData: FormData) {
+  const supabase = await guard();
+  await supabase.from('categories').delete().eq('id', Number(formData.get('id')));
+  revalidatePath('/admin');
+}
+
+export async function setRequestStatus(formData: FormData) {
+  const supabase = await guard();
+  const status = String(formData.get('status'));
+  if (!['accepted', 'rejected', 'new'].includes(status)) return;
+  await supabase.from('requests').update({ status }).eq('id', Number(formData.get('id')));
+  revalidatePath('/admin');
+}
+
+export async function deleteSubscriber(formData: FormData) {
+  const supabase = await guard();
+  await supabase.from('subscribers').delete().eq('id', Number(formData.get('id')));
+  revalidatePath('/admin');
+}
+
+export async function addAdmin(formData: FormData) {
+  const supabase = await guard();
+  const email = String(formData.get('email') || '').trim().toLowerCase();
+  if (!email) return;
+  const { data } = await supabase.from('profiles').select('id').eq('display_name', email).maybeSingle();
+  if (data?.id) await supabase.from('admins').insert({ user_id: data.id });
+  revalidatePath('/admin');
+}
+
+export async function removeAdmin(formData: FormData) {
+  const supabase = await guard();
+  await supabase.from('admins').delete().eq('user_id', String(formData.get('user_id')));
+  revalidatePath('/admin');
+}
+
+export async function saveSetting(formData: FormData) {
+  const supabase = await guard();
+  const key = String(formData.get('key') || '').trim().slice(0, 60);
+  const value = String(formData.get('value') || '').slice(0, 500);
+  if (!key) return;
+  await supabase.from('settings').upsert({ key, value, updated_at: new Date().toISOString() });
+  revalidatePath('/admin');
+}

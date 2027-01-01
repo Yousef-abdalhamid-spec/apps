@@ -75,7 +75,7 @@ function getOpenNextErrorLogLevel() {
   }
 }
 
-// node_modules/.pnpm/@opennextjs+cloudflare@1.21.2_next@15.5.4_react-dom@19.2.0_react@19.2.0__react@19.2.0___961bedf4dcac2213fb9fdad2ec27cae6/node_modules/@opennextjs/cloudflare/dist/cli/templates/images.js
+// node_modules/.pnpm/@opennextjs+cloudflare@1.21.2_next@15.5.4_react-dom@19.2.0_react@19.2.0__react@19.2.0__suppor_m6xfapt3lrko3tsc263tiohdx4/node_modules/@opennextjs/cloudflare/dist/cli/templates/images.js
 async function handleImageRequest(requestURL, requestHeaders, env) {
   const parseResult = parseImageRequest(requestURL, requestHeaders);
   if (!parseResult.ok) {

@@ -1,3 +1,3 @@
-export const production = {"NEXT_PUBLIC_SUPABASE_URL":"https://tijgraqyjyhuurzjnwjp.supabase.co","NEXT_PUBLIC_SUPABASE_ANON_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpamdyYXF5anlodXVyempud2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NTgzMzQsImV4cCI6MjExNDMzNDMzNH0.VLbfJOkU4bXuRoUHYnc-oL2jMfL92mBdDzpKqQ0TsX4","NEXT_PUBLIC_SITE_URL":"https://matjar-v2-preview.pages.dev","NEXT_PUBLIC_SITE_NAME":"متجر التطبيقات"};
-export const development = {"NEXT_PUBLIC_SUPABASE_URL":"https://tijgraqyjyhuurzjnwjp.supabase.co","NEXT_PUBLIC_SUPABASE_ANON_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpamdyYXF5anlodXVyempud2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NTgzMzQsImV4cCI6MjExNDMzNDMzNH0.VLbfJOkU4bXuRoUHYnc-oL2jMfL92mBdDzpKqQ0TsX4","NEXT_PUBLIC_SITE_URL":"https://matjar-v2-preview.pages.dev","NEXT_PUBLIC_SITE_NAME":"متجر التطبيقات"};
+export const production = {};
+export const development = {};
 export const test = {};
