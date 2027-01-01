@@ -6,5 +6,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+.open-next
+.wrangler
 .dbpass
-.env.local
+deploy.log
