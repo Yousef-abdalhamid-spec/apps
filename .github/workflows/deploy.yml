@@ -31,8 +31,8 @@ jobs:
 
       - name: Build (Next + OpenNext for Cloudflare)
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://tijgraqyjyhuurzjnwjp.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpamdyYXF5anlodXVyempud2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NTgzMzQsImV4cCI6MjExNDMzNDMzNH0.VLbfJOkU4bXuRoUHYnc-oL2jMfL92mBdDzpKqQ0TsX4' }}
           NEXT_PUBLIC_SITE_NAME: متجر التطبيقات
           NEXT_TELEMETRY_DISABLED: "1"
         run: npx opennextjs-cloudflare build
@@ -41,7 +41,7 @@ jobs:
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '72a7b165039ec0fe74f8601ab21cee73' }}
         run: |
           set -o pipefail
           npx wrangler deploy 2>&1 | tee deploy.log
