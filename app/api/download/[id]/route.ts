@@ -20,11 +20,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!data?.apk_path) return NextResponse.json({ error: 'no_file' }, { status: 404 });
 
   const cfg = r2Config();
-  if (!cfg) return NextResponse.json({ error: 'r2_not_configured' }, { status: 503 });
 
   // عدّاد التحميلات — لا يوقف التحميل لو فشل
   try { await supabase.rpc('bump_downloads', { p_app: id }); } catch { /* ignore */ }
 
-  const url = await presign(cfg, data.apk_path, { method: 'GET', expires: 300 });
+  // مفاتيح S3 موجودة → رابط موقّع مباشر؛ غير كده → تمرير عبر الـWorker من R2
+  const url = cfg ? await presign(cfg, data.apk_path, { method: 'GET', expires: 300 }) : new URL(`/api/file/${data.apk_path}`, _req.url).toString();
   return NextResponse.redirect(url, 302);
 }

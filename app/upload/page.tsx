@@ -10,14 +10,12 @@ export default function UploadPage() {
   const [play, setPlay] = useState('');
 
   async function upload(file: File, kind: 'apk' | 'img') {
-    const res = await fetch('/api/upload', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind, name: file.name, type: file.type || 'application/octet-stream', size: file.size })
-    });
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('kind', kind);
+    const res = await fetch('/api/upload', { method: 'POST', body: fd });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok || !j.uploadUrl) throw new Error(j.error || 'upload_failed');
-    const put = await fetch(j.uploadUrl, { method: 'PUT', body: file, headers: { 'content-type': file.type } });
-    if (!put.ok) throw new Error('r2_put_failed');
+    if (!res.ok || !j.key) throw new Error(j.error || 'upload_failed');
     return j.key as string;
   }
 
