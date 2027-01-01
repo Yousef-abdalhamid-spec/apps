@@ -9,6 +9,10 @@
 ```
 apps-v2/
 ├─ app/
+│  ├─ app/[slug]/page.tsx     # صفحة التطبيق (SSR + JSON-LD)
+│  ├─ upload/page.tsx         # رفع تطبيق (APK + أيقونة + رابط بلاي)
+│  ├─ admin/page.tsx          # مراجعة الطلبات للمدراء
+│  ├─ api/upload, api/download, api/requests, api/admin  # مسارات API
 │  ├─ layout.tsx              # الهيكل العام، عربي RTL، الخطوط
 │  ├─ globals.css             # التصميم (نفس هوية الموقع الحالي)
 │  ├─ page.tsx                # الرئيسية — Server Component يقرأ التطبيقات من Supabase
@@ -16,6 +20,7 @@ apps-v2/
 │  ├─ mfa/page.tsx            # تفعيل والتحقق بخطوتين (TOTP / Google Authenticator)
 │  ├─ auth/callback/route.ts  # تبادل كود التأكيد بجلسة
 │  └─ api/health/route.ts     # فحص الصحة + الاتصال بقاعدة البيانات
+├─ lib/r2.ts                 # توقيع روابط R2 (SigV4) بدون مكتبات
 ├─ lib/supabase/
 │  ├─ server.ts               # عميل Supabase للسيرفر (Server Components / Route Handlers)
 │  └─ client.ts               # عميل Supabase للمتصفح
