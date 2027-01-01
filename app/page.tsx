@@ -4,6 +4,8 @@ export const dynamic = 'force-dynamic';
 
 
 
+
+
 type AppRow = {
   id: number; name: string; developer: string | null; rating: number;
   icon_path: string | null; play_url: string | null; apk_path: string | null;
