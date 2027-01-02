@@ -118,3 +118,13 @@ export async function savePayments(formData: FormData) {
   revalidatePath('/admin');
   revalidatePath('/');
 }
+
+export async function setReviewStatus(formData: FormData) {
+  const supabase = await guard();
+  const id = Number(formData.get('id'));
+  const status = String(formData.get('status'));
+  if (!id || !['published', 'pending', 'rejected'].includes(status)) return;
+  await supabase.from('reviews').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
+  revalidatePath('/admin');
+  revalidatePath('/app/[slug]', 'page');
+}

@@ -5,6 +5,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
 import { decodeName } from '@/lib/text';
+import Reviews from './Reviews';
 
 export const dynamic = 'force-dynamic';
 
@@ -129,6 +130,8 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
           <div className="row"><b>{app.categories?.name || '—'}</b><span>القسم</span></div>
         </div>
       </section>
+
+      <Reviews appId={app.id} initialRating={Number(app.rating) || 0} />
 
       {related.length > 0 && (
         <section className="section">

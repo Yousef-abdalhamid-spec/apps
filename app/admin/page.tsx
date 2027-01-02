@@ -3,7 +3,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import {
   setAppStatus, toggleFeatured, deleteApp, saveApp,
   saveCategory, deleteCategory, setRequestStatus,
-  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments
+  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments, setReviewStatus
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +14,7 @@ const TABS = [
   ['requests', 'الطلبات'],
   ['subscribers', 'المشتركون'],
   ['admins', 'الأدمنة'],
+  ['reviews', 'التقييمات'],
   ['payments', 'المدفوعات'],
   ['settings', 'الإعدادات']
 ] as const;
@@ -44,6 +45,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('subscribers').select('id,email,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'admins') {
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
+  } else if (tab === 'reviews') {
+    rows = (await supabase.from('reviews').select('id,app_id,rating,body,status,created_at,apps(name,slug)').order('created_at', { ascending: false }).limit(60)).data ?? [];
   } else if (tab === 'payments') {
     rows = (await supabase.from('settings').select('key,value').in('key', ['payments_enabled', 'gumroad_url', 'support_price'])).data ?? [];
     const { data: pur } = await supabase.from('purchases').select('sale_id,product_name,email,price_cents,currency,refunded,created_at').order('created_at', { ascending: false }).limit(50);
@@ -166,6 +169,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             ))}
           </div>
         </>
+      )}
+
+      {tab === 'reviews' && (
+        <div style={{ display: 'grid', gap: 8 }}>
+          {rows.length === 0 && <div className="msg ok">لا توجد تقييمات.</div>}
+          {rows.map((r) => {
+            const app = r.apps as { name?: string; slug?: string } | null;
+            return (
+              <div className="card" key={String(r.id)}>
+                <h3>{app?.name || 'تطبيق #' + String(r.app_id)} · {String(r.rating)}/5</h3>
+                {r.body ? <span className="meta">{String(r.body).slice(0, 400)}</span> : null}
+                <span className="meta">الحالة: {String(r.status)} · {String(r.created_at).slice(0, 10)}</span>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <form action={setReviewStatus}><input type="hidden" name="id" value={String(r.id)} /><input type="hidden" name="status" value="published" /><button className="btn">نشر</button></form>
+                  <form action={setReviewStatus}><input type="hidden" name="id" value={String(r.id)} /><input type="hidden" name="status" value="rejected" /><button className="btn ghost">رفض</button></form>
+                  <form action={setReviewStatus}><input type="hidden" name="id" value={String(r.id)} /><input type="hidden" name="status" value="pending" /><button className="btn ghost">تعليق</button></form>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       )}
 
       {tab === 'payments' && (() => {
