@@ -16,8 +16,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // /new و/category و/developer لسه مش متبنية في v2 — تتضاف هنا أول ما تتبني.
   const out: MetadataRoute.Sitemap = [
     { url: BASE + '/', changeFrequency: 'daily', priority: 1 },
+    { url: BASE + '/new', changeFrequency: 'daily', priority: 0.9 },
+    { url: BASE + '/developer', changeFrequency: 'weekly', priority: 0.7 },
     { url: BASE + '/upload', changeFrequency: 'monthly', priority: 0.6 }
   ];
+
+  const { data: cats } = await db.from('categories').select('slug').eq('enabled', true).order('sort');
+  for (const c of (cats as { slug: string }[]) ?? []) out.push({ url: BASE + '/category/' + c.slug, changeFrequency: 'daily', priority: 0.8 });
+
+  const { data: devs } = await db.from('developers').select('name').order('apps_count', { ascending: false }).limit(5000);
+  for (const d of (devs as { name: string }[]) ?? []) out.push({ url: BASE + '/developer/' + encodeURIComponent(d.name), changeFrequency: 'weekly', priority: 0.4 });
 
   for (let from = 0; from < MAX_URLS; from += PAGE) {
     const { data, error } = await db
