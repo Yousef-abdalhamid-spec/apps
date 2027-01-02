@@ -14,13 +14,13 @@ export default function AppGrid({ apps }: { apps: AppCard[] }) {
           ) : (
             <div className="ic" aria-hidden />
           )}
-          <h3><Link href={`/app/${a.slug}`}>{decodeName(a.name)}</Link></h3>
-          <span className="meta">{decodeName(a.developer) || 'مطور'}</span>
+          <h3 className="bidi"><Link href={`/app/${a.slug}`}>{decodeName(a.name)}</Link></h3>
+          <span className="meta bidi">{decodeName(a.developer) || 'مطور'}</span>
           <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
             {a.apk_path ? (
               <a className="btn coral" href={`/api/download/${a.id}`}>تحميل مباشر</a>
             ) : a.play_url ? (
-              <a className="btn coral" href={a.play_url} target="_blank" rel="noopener">تحميل من Google Play</a>
+              <a className="btn coral" href={a.play_url} target="_blank" rel="noopener">تحميل <span aria-hidden>⤓</span></a>
             ) : a.official_url ? (
               <a className="btn coral" href={a.official_url} target="_blank" rel="noopener">موقع المطور</a>
             ) : (

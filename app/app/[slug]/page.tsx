@@ -87,8 +87,8 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
         ) : (
           <div className="ic" aria-hidden />
         )}
-        <h1>{name}</h1>
-        <div className="dev">{dev}</div>
+        <h1 className="bidi">{name}</h1>
+        <div className="dev bidi">{dev}</div>
         <div className="chipsrow">
           {app.rating > 0 && <span className="tag">★ {Number(app.rating).toFixed(1)}</span>}
           {app.size_mb ? <span className="tag">{Number(app.size_mb)} م.ب</span> : null}
@@ -145,7 +145,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
                 ) : (
                   <div className="ph" aria-hidden />
                 )}
-                <span className="nm">{decodeName(r.name)}</span>
+                <span className="nm bidi">{decodeName(r.name)}</span>
                 <span className="go">تحميل</span>
               </Link>
             ))}
