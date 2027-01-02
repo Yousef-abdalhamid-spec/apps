@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { AppCard } from '@/lib/apps';
 import { decodeName } from '@/lib/text';
+import AppIcon from '@/components/AppIcon';
 
 function since(iso?: string | null) {
   if (!iso) return '';
@@ -22,12 +23,7 @@ export default function AppRows({ apps }: { apps: AppCard[] }) {
         return (
           <article className="rowcard" key={a.id}>
             <Link href={`/app/${a.slug}`}>
-              {a.icon_path ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="ic" src={a.icon_path} alt="" width={60} height={60} loading="lazy" />
-              ) : (
-                <div className="ic letter" aria-hidden>{decodeName(a.name).trim().charAt(0)}</div>
-              )}
+              <AppIcon src={a.icon_path} name={decodeName(a.name)} size={60} />
             </Link>
             <div className="tx">
               <Link href={`/app/${a.slug}`} className="nm bidi">{decodeName(a.name)}</Link>
