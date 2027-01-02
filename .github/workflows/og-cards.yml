@@ -1,0 +1,70 @@
+name: OG cards (batched, resumable)
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'   # كل 6 ساعات
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'عدد الكروت في الدفعة'
+        default: '1500'
+        required: false
+      workers:
+        description: 'عدد صفحات Chrome المتوازية'
+        default: '4'
+        required: false
+
+concurrency:
+  group: og-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install deps
+        run: npm install --no-save puppeteer-core@23
+
+      - name: Which chrome
+        run: |
+          ls -la /usr/bin/google-chrome* 2>/dev/null || true
+          google-chrome --version || chromium --version || true
+
+      - name: Generate + upload batch
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL_V1 }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY_V1 }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: matjar-apk
+          CHROME_PATH: /usr/bin/google-chrome
+          CONVERT_BIN: convert
+        run: |
+          mkdir -p /tmp/og
+          node scripts/og-cards.mjs \
+            --limit "${{ github.event.inputs.limit || '1500' }}" \
+            --workers "${{ github.event.inputs.workers || '4' }}" \
+            --skip-existing --upload --optimize \
+            --out /tmp/og | tee /tmp/og/report.json
+          echo "--- ملخص ---"
+          cat /tmp/og/report.json
+
+      - name: Progress note
+        if: always()
+        run: |
+          echo "### كروت المشاركة" >> $GITHUB_STEP_SUMMARY
+          node -e "const fs=require('fs');try{const t=fs.readFileSync('/tmp/og/report.json','utf8');const j=JSON.parse(t.slice(t.indexOf('{')));console.log('- اتولد في الدفعة: '+j.ok+'\n- فشل: '+j.fail);}catch(e){console.log('- مفيش تقرير (الدفعة اتوقفت)')}" >> $GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: og-batch-report
+          path: /tmp/og/report.json
+          if-no-files-found: ignore
