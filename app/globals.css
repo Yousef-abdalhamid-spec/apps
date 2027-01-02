@@ -141,3 +141,13 @@ footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:cente
 .devstats span{font-size:11px;color:var(--muted)}
 .banner{background:linear-gradient(135deg,#eaf6f0,#fff3ea);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
 .card .ic.letter,.rowcard .ic.letter{display:grid;place-items:center;background:linear-gradient(140deg,#0E7A5F,#00A272);color:#fff;font-weight:700;font-size:26px}
+
+/* هيدر الموبايل: من غير زحمة — التنقل في الشريط السفلي */
+@media(max-width:720px){
+  header.site .nav{display:none}
+  header.site .wrap{flex-wrap:nowrap;gap:8px}
+  header.site .topsearch{flex:1;min-width:0;margin-inline-start:0}
+  header.site .topsearch input{min-width:0;width:100%;padding:8px 10px;font-size:13px}
+  header.site .topsearch .btn{padding:8px 12px;font-size:13px;flex:none}
+  header.site .brand{font-size:16px;flex:none;white-space:nowrap}
+}
