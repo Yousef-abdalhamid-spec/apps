@@ -7,12 +7,12 @@ on:
       - 'scripts/og-cards.mjs'
       - '.github/workflows/og-cards.yml'
   schedule:
-    - cron: '15 */6 * * *'   # كل 6 ساعات
+    - cron: '15 * * * *'     # كل ساعة
   workflow_dispatch:
     inputs:
       limit:
         description: 'عدد الكروت في الدفعة'
-        default: '1500'
+        default: '3000'
         required: false
       workers:
         description: 'عدد صفحات Chrome المتوازية'
@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p /tmp/og
           node scripts/og-cards.mjs \
-            --limit "${{ github.event.inputs.limit || '1500' }}" \
+            --limit "${{ github.event.inputs.limit || '3000' }}" \
             --workers "${{ github.event.inputs.workers || '4' }}" \
             --skip-existing --upload --optimize \
             --out /tmp/og | tee /tmp/og/report.json
