@@ -22,6 +22,13 @@ export default function LoginPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) { setMsg({ t: error.message, ok: false }); }
       else {
+        const { data: prof } = await supabase.from('profiles').select('banned').maybeSingle();
+        if (prof?.banned) {
+          await supabase.auth.signOut();
+          setMsg({ t: 'الحساب ده محظور. كلّم الدعم لو في مشكلة.', ok: false });
+          setBusy(false);
+          return;
+        }
         const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
         window.location.href = data?.currentLevel === 'aal2' || data?.nextLevel !== 'aal2' ? '/' : '/mfa';
       }

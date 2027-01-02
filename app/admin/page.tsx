@@ -3,7 +3,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import {
   setAppStatus, toggleFeatured, deleteApp, saveApp,
   saveCategory, deleteCategory, setRequestStatus,
-  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments, setReviewStatus, saveContent, addContent
+  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments, setReviewStatus, saveContent, addContent, setUserBan
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +16,9 @@ const TABS = [
   ['admins', 'الأدمنة'],
   ['reviews', 'التقييمات'],
   ['content', 'المحتوى والألوان'],
+  ['accounts', 'الحسابات'],
+  ['stats', 'الإحصائيات'],
+  ['activity', 'سجل التعديلات'],
   ['payments', 'المدفوعات'],
   ['settings', 'الإعدادات']
 ] as const;
@@ -46,6 +49,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('subscribers').select('id,email,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'admins') {
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
+  } else if (tab === 'accounts') {
+    let rq = supabase.from('profiles').select('id,display_name,email,banned,created_at').order('created_at', { ascending: false }).limit(100);
+    if (q) rq = rq.or(`email.ilike.%${q}%,display_name.ilike.%${q}%`);
+    rows = (await rq).data ?? [];
+  } else if (tab === 'stats') {
+    const since = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+    const { data: dl } = await supabase.from('download_daily').select('day,count,apps(name)').gte('day', since).limit(5000);
+    rows = (dl as Record<string, unknown>[]) ?? [];
+  } else if (tab === 'activity') {
+    rows = (await supabase.from('admin_activity').select('id,actor,action,target,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'content') {
     rows = (await supabase.from('site_content').select('id,page,key,label,kind,value,sort').order('page').order('sort')).data ?? [];
   } else if (tab === 'reviews') {
@@ -172,6 +185,96 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             ))}
           </div>
         </>
+      )}
+
+      {tab === 'accounts' && (
+        <div style={{ display: 'grid', gap: 8 }}>
+          <form method="get" action="/admin" style={{ display: 'flex', gap: 6 }}>
+            <input type="hidden" name="tab" value="accounts" />
+            <input name="q" defaultValue={q} placeholder="ابحث بالبريد أو الاسم" style={{ flex: '1 1 200px', padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
+            <button className="btn">بحث</button>
+          </form>
+          {rows.length === 0 && <div className="msg ok">لا توجد حسابات.</div>}
+          {rows.map((r) => (
+            <div key={String(r.id)} style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 12, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                <div style={{ fontWeight: 700 }}>{String(r.display_name || '—')} {r.banned ? <span className="badge" style={{ background: '#fde8e6', color: '#b3261e' }}>محظور</span> : null}</div>
+                <div className="meta" dir="ltr">{String(r.email || r.id)}</div>
+                <div className="note">عضو من {String(r.created_at).slice(0, 10)}</div>
+              </div>
+              <form action={setUserBan}>
+                <input type="hidden" name="id" value={String(r.id)} />
+                <input type="hidden" name="banned" value={r.banned ? 'false' : 'true'} />
+                <button className="btn ghost" style={{ width: 'auto' }}>{r.banned ? 'فك الحظر' : 'حظر'}</button>
+              </form>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'stats' && (() => {
+        const byDay: Record<string, number> = {};
+        const byApp: Record<string, number> = {};
+        for (const r of rows) {
+          const d = String(r.day).slice(0, 10);
+          byDay[d] = (byDay[d] || 0) + Number(r.count || 0);
+          const nm = ((r.apps as { name?: string } | null)?.name) || '—';
+          byApp[nm] = (byApp[nm] || 0) + Number(r.count || 0);
+        }
+        const days = Object.keys(byDay).sort();
+        const total = days.reduce((s, d) => s + byDay[d], 0);
+        const max = Math.max(1, ...days.map((d) => byDay[d]));
+        const top = Object.entries(byApp).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        return (
+          <div style={{ display: 'grid', gap: 14 }}>
+            <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <h3 style={{ margin: 0 }}>تنزيلات آخر ٧ أيام: {total}</h3>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <a className="btn ghost" style={{ width: 'auto' }} href="/api/admin/export?type=downloads&days=30">تصدير التنزيلات CSV</a>
+                  <a className="btn ghost" style={{ width: 'auto' }} href="/api/admin/export?type=apps">تصدير التطبيقات CSV</a>
+                  <a className="btn ghost" style={{ width: 'auto' }} href="/api/admin/export?type=reviews">تصدير التقييمات CSV</a>
+                </div>
+              </div>
+              {days.length === 0 ? <p className="note">مفيش تنزيلات مسجّلة في الفترة دي.</p> : (
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 160, marginTop: 14 }}>
+                  {days.map((d) => (
+                    <div key={d} style={{ flex: 1, textAlign: 'center' }}>
+                      <div style={{ height: Math.max(4, (byDay[d] / max) * 120), background: 'var(--green)', borderRadius: 8 }} />
+                      <div className="note" style={{ marginTop: 6 }}>{d.slice(5)}</div>
+                      <div className="meta">{byDay[d]}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14 }}>
+              <h3 style={{ marginTop: 0 }}>أكثر التطبيقات تنزيلًا (٧ أيام)</h3>
+              {top.length === 0 ? <p className="note">لا يوجد.</p> : (
+                <div style={{ display: 'grid', gap: 6 }}>
+                  {top.map(([name, n]) => (
+                    <div key={name} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <span>{name}</span><strong>{n}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {tab === 'activity' && (
+        <div style={{ display: 'grid', gap: 6 }}>
+          {rows.length === 0 && <div className="msg ok">السجل فاضي لحد دلوقتي.</div>}
+          {rows.map((r) => (
+            <div key={String(r.id)} style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 12, padding: 10, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <strong style={{ fontSize: 13 }}>{String(r.action)}</strong>
+              <span className="meta" dir="ltr" style={{ flex: 1 }}>{String(r.target || '')}</span>
+              <span className="note">{String(r.actor || '')} · {String(r.created_at).slice(0, 16).replace('T', ' ')}</span>
+            </div>
+          ))}
+        </div>
       )}
 
       {tab === 'content' && (

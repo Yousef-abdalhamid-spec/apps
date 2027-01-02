@@ -8,7 +8,15 @@ async function guard() {
   if (!user) throw new Error('unauthenticated');
   const { data: admin } = await supabase.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
   if (!admin) throw new Error('forbidden');
+  (supabase as unknown as { _actor?: string })._actor = user.email ?? user.id;
   return supabase;
+}
+
+async function log(supabase: Awaited<ReturnType<typeof createClient>>, action: string, target: string) {
+  try {
+    const actor = (supabase as unknown as { _actor?: string })._actor ?? 'admin';
+    await supabase.from('admin_activity').insert({ actor, action, target });
+  } catch { /* السجل مش حرج */ }
 }
 
 export async function setAppStatus(formData: FormData) {
@@ -17,6 +25,7 @@ export async function setAppStatus(formData: FormData) {
   const status = String(formData.get('status'));
   if (!id || !['published', 'hidden', 'pending'].includes(status)) return;
   await supabase.from('apps').update({ status }).eq('id', id);
+  await log(supabase, 'تغيير حالة تطبيق', `${id} → ${status}`);
   revalidatePath('/admin');
 }
 
@@ -125,6 +134,7 @@ export async function setReviewStatus(formData: FormData) {
   const status = String(formData.get('status'));
   if (!id || !['published', 'pending', 'rejected'].includes(status)) return;
   await supabase.from('reviews').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
+  await log(supabase, 'مراجعة تقييم', `${id} → ${status}`);
   revalidatePath('/admin');
   revalidatePath('/app/[slug]', 'page');
 }
@@ -135,6 +145,7 @@ export async function saveContent(formData: FormData) {
   const value = String(formData.get('value') ?? '');
   if (!key) return;
   await supabase.from('site_content').update({ value, updated_at: new Date().toISOString() }).eq('key', key);
+  await log(supabase, 'تعديل محتوى', key);
   revalidatePath('/admin');
   revalidatePath('/');
 }
@@ -152,4 +163,14 @@ export async function addContent(formData: FormData) {
   });
   revalidatePath('/admin');
   revalidatePath('/');
+}
+
+export async function setUserBan(formData: FormData) {
+  const supabase = await guard();
+  const id = String(formData.get('id') || '');
+  const banned = String(formData.get('banned')) === 'true';
+  if (!id) return;
+  await supabase.from('profiles').update({ banned }).eq('id', id);
+  await log(supabase, banned ? 'حظر حساب' : 'فك حظر', id);
+  revalidatePath('/admin');
 }
