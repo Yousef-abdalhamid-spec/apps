@@ -2,6 +2,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
 import { getCategories } from '@/lib/apps';
+import AppGrid from '@/components/AppGrid';
 import type { Metadata } from 'next';
 import { siteBase } from '@/lib/site';
 
@@ -22,7 +23,7 @@ export const dynamic = 'force-dynamic';
 
 
 type AppRow = {
-  id: number; name: string; developer: string | null; rating: number;
+  id: number; name: string; slug: string; developer: string | null; rating: number;
   icon_path: string | null; play_url: string | null; apk_path: string | null;
 };
 
@@ -32,7 +33,7 @@ async function getApps(): Promise<AppRow[]> {
     const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
     const { data } = await supabase
       .from('apps')
-      .select('id,name,developer,rating,icon_path,play_url,apk_path')
+      .select('id,name,slug,developer,rating,icon_path,play_url,apk_path')
       .eq('status', 'published')
       .order('created_at', { ascending: false })
       .limit(24);
@@ -88,24 +89,7 @@ export default async function HomePage() {
         <h2>تطبيقات جديدة</h2>
         <a href="/new">عرض الكل ‹</a>
       </div>
-      <div className="grid">
-        {apps.map((a) => (
-          <article className="card" key={a.id}>
-            {a.icon_path ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="ic" src={a.icon_path} alt="" width={56} height={56} />
-            ) : (
-              <div className="ic" aria-hidden />
-            )}
-            <h3>{a.name}</h3>
-            <span className="meta">{a.developer || 'مطور'}</span>
-            <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
-              {a.apk_path && <a className="btn" href={a.apk_path}>تحميل</a>}
-              {a.play_url && <a className="btn ghost" href={a.play_url} target="_blank" rel="noopener">جوجل بلاي</a>}
-            </div>
-          </article>
-        ))}
-      </div>
+      <AppGrid apps={apps.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
     </main>
   );
 }
