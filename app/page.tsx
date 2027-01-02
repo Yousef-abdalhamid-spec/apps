@@ -1,6 +1,7 @@
 import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
+import { getCategories } from '@/lib/apps';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +35,7 @@ async function getApps(): Promise<AppRow[]> {
 export default async function HomePage() {
   const apps = await getApps();
   const support = supportLink(await getPublicSettings());
+  const cats = await getCategories();
   return (
     <main className="wrap">
       <section className="hero">
@@ -48,6 +50,13 @@ export default async function HomePage() {
           <a className="btn" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a>
         </section>
       )}
+
+      <nav className="chips" aria-label="الأقسام" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '14px 0' }}>
+        <a className="btn ghost" href="/new">الأحدث</a>
+        {cats.map((c) => (
+          <a className="btn ghost" key={c.slug} href={`/category/${c.slug}`}>{c.name}</a>
+        ))}
+      </nav>
 
       {!isConfigured() && (
         <div className="msg">

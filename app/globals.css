@@ -39,3 +39,10 @@ input[dir=ltr]{text-align:left}
 .msg.ok{background:var(--green-soft);color:var(--green)}
 .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
 footer.site{border-top:1px solid var(--line);margin-top:32px;padding:18px 0;color:var(--muted);font-size:12px}
+
+/* هيدر وفوتر */
+header.site .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.site .nav{display:flex;gap:12px;flex-wrap:wrap}
+header.site .topsearch{display:flex;gap:6px;margin-inline-start:auto}
+header.site .topsearch input{min-width:180px}
+footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}

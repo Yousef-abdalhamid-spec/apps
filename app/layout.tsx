@@ -16,14 +16,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <a className="brand" href="/">متجر التطبيقات</a>
             <nav className="nav">
-              <a href="/">الرئيسية</a>
+              <a href="/new">الأحدث</a>
+              <a href="/developer">المطورون</a>
+              <a href="/upload">أضف تطبيقك</a>
               <a href="/login">حسابي</a>
             </nav>
+            <form className="topsearch" action="/search" method="get" role="search">
+              <input type="search" name="q" placeholder="ابحث عن تطبيق أو مطور..." aria-label="بحث" />
+              <button className="btn" type="submit">بحث</button>
+            </form>
           </div>
         </header>
         {children}
         <footer className="site">
-          <div className="wrap">© {new Date().getFullYear()} متجر التطبيقات — كل الحقوق محفوظة.</div>
+          <div className="wrap footer-links">
+            <a href="/new">أحدث التطبيقات</a>
+            <a href="/developer">المطورون</a>
+            <a href="/upload">أضف تطبيقك</a>
+            <a href="/privacy">الخصوصية</a>
+            <a href="/terms">الشروط</a>
+            <a href="/support">الدعم</a>
+            <span>© {new Date().getFullYear()} متجر التطبيقات — كل الحقوق محفوظة.</span>
+          </div>
         </footer>
       </body>
     </html>

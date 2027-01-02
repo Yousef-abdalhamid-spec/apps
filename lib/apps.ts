@@ -9,14 +9,30 @@ export type AppCard = {
 
 const SELECT = 'id,name,slug,developer,rating,icon_path,play_url,apk_path,official_url';
 
-export async function listApps(opts: { page?: number; categoryId?: number | null; developer?: string | null } = {}) {
+export async function listApps(opts: { page?: number; categoryId?: number | null; developer?: string | null; os?: string | null } = {}) {
   const db = createStaticClient();
   const page = Math.max(1, opts.page || 1);
   const from = (page - 1) * PER_PAGE;
   let q = db.from('apps').select(SELECT, { count: 'exact' }).eq('status', 'published');
   if (opts.categoryId) q = q.eq('category_id', opts.categoryId);
   if (opts.developer) q = q.eq('developer', opts.developer);
+  if (opts.os) q = q.eq('os', opts.os);
   const { data, count, error } = await q.order('created_at', { ascending: false }).range(from, from + PER_PAGE - 1);
+  if (error) return { apps: [] as AppCard[], total: 0, page };
+  return { apps: (data as AppCard[]) ?? [], total: count ?? 0, page };
+}
+
+export async function searchApps(q: string, page = 1) {
+  const db = createStaticClient();
+  const from = (Math.max(1, page) - 1) * PER_PAGE;
+  const term = q.replace(/[%,()]/g, ' ').trim();
+  const { data, count, error } = await db
+    .from('apps')
+    .select(SELECT, { count: 'exact' })
+    .eq('status', 'published')
+    .or(`name.ilike.%${term}%,developer.ilike.%${term}%`)
+    .order('downloads', { ascending: false })
+    .range(from, from + PER_PAGE - 1);
   if (error) return { apps: [] as AppCard[], total: 0, page };
   return { apps: (data as AppCard[]) ?? [], total: count ?? 0, page };
 }
