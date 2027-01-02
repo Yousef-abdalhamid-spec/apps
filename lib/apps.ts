@@ -4,10 +4,10 @@ export const PER_PAGE = 24;
 
 export type AppCard = {
   id: number; name: string; slug: string; developer: string | null;
-  rating: number; icon_path: string | null; play_url: string | null; apk_path: string | null;
+  rating: number; icon_path: string | null; play_url: string | null; apk_path: string | null; official_url: string | null;
 };
 
-const SELECT = 'id,name,slug,developer,rating,icon_path,play_url,apk_path';
+const SELECT = 'id,name,slug,developer,rating,icon_path,play_url,apk_path,official_url';
 
 export async function listApps(opts: { page?: number; categoryId?: number | null; developer?: string | null } = {}) {
   const db = createStaticClient();

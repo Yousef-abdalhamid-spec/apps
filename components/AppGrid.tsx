@@ -18,6 +18,7 @@ export default function AppGrid({ apps }: { apps: AppCard[] }) {
           <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
             {a.apk_path && <a className="btn" href={`/api/download/${a.id}`}>تحميل</a>}
             {a.play_url && <a className="btn ghost" href={a.play_url} target="_blank" rel="noopener">جوجل بلاي</a>}
+            {!a.play_url && a.official_url && <a className="btn ghost" href={a.official_url} target="_blank" rel="noopener">موقع المطور</a>}
           </div>
         </article>
       ))}

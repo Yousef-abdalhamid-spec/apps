@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 type AppRow = {
   id: number; name: string; slug: string; developer: string | null; description: string;
   version: string | null; size_mb: number | null; rating: number; downloads: number;
-  icon_path: string | null; play_url: string | null; apk_path: string | null;
+  icon_path: string | null; play_url: string | null; apk_path: string | null; official_url: string | null;
   screenshots: string[]; categories: { name: string } | null;
 };
 
@@ -20,7 +20,7 @@ async function load(slug: string): Promise<AppRow | null> {
   const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
   const { data } = await supabase
     .from('apps')
-    .select('id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,screenshots,categories(name)')
+    .select('id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,official_url,screenshots,categories(name)')
     .eq('slug', slug)
     .eq('status', 'published')
     .maybeSingle();
@@ -77,6 +77,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
       <div style={{ display: 'flex', gap: 10, margin: '18px 0' }}>
         {app.apk_path && <a className="btn" href={`/api/download/${app.id}`}>تحميل مباشر</a>}
         {app.play_url && <a className="btn ghost" href={app.play_url} target="_blank" rel="noopener">جوجل بلاي</a>}
+        {!app.play_url && app.official_url && <a className="btn ghost" href={app.official_url} target="_blank" rel="noopener">موقع المطور</a>}
         {support && <a className="btn ghost" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a>}
       </div>
 
