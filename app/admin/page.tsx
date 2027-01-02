@@ -44,12 +44,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('subscribers').select('id,email,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'admins') {
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
-  } else {
-    rows = (await supabase.from('settings').select('key,value,updated_at').order('key')).data ?? [];
   } else if (tab === 'payments') {
     rows = (await supabase.from('settings').select('key,value').in('key', ['payments_enabled', 'gumroad_url', 'support_price'])).data ?? [];
     const { data: pur } = await supabase.from('purchases').select('sale_id,product_name,email,price_cents,currency,refunded,created_at').order('created_at', { ascending: false }).limit(50);
     purchases = (pur as Record<string, unknown>[]) ?? [];
+  } else {
+    rows = (await supabase.from('settings').select('key,value,updated_at').order('key')).data ?? [];
   }
 
   return (
