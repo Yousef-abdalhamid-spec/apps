@@ -44,6 +44,18 @@ async function getFeatured(): Promise<AppRow[]> {
   } catch { return []; }
 }
 
+async function getWeekly(): Promise<AppRow[]> {
+  if (!isConfigured()) return [];
+  try {
+    const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
+    const { data } = await supabase
+      .from('top_weekly')
+      .select('id,name,slug,developer,rating,icon_path,play_url,apk_path')
+      .limit(12);
+    return (data as AppRow[]) ?? [];
+  } catch { return []; }
+}
+
 async function getTop(): Promise<AppRow[]> {
   if (!isConfigured()) return [];
   try {
@@ -75,7 +87,7 @@ async function getApps(): Promise<AppRow[]> {
 }
 
 export default async function HomePage() {
-  const [apps, featured, top, c] = await Promise.all([getApps(), getFeatured(), getTop(), getContent()]);
+  const [apps, featured, top, weekly, c] = await Promise.all([getApps(), getFeatured(), getTop(), getWeekly(), getContent()]);
   const support = supportLink(await getPublicSettings());
   const cats = await getCategories();
   return (
@@ -132,7 +144,15 @@ export default async function HomePage() {
       </div>
       <AppGrid apps={apps.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
 
-      {top.length > 0 && (
+      {weekly.length > 0 ? (
+        <>
+          <div className="sechead" style={{ marginTop: 18 }}>
+            <h2>الأكثر تحميلاً الأسبوع ده</h2>
+            <a href="/new">عرض الكل ‹</a>
+          </div>
+          <AppGrid apps={weekly.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
+        </>
+      ) : top.length > 0 && (
         <>
           <div className="sechead" style={{ marginTop: 18 }}>
             <h2>{c.sec_top}</h2>
@@ -141,6 +161,14 @@ export default async function HomePage() {
           <AppGrid apps={top.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
         </>
       )}
+
+      <section className="section">
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 22, padding: 16 }}>
+          <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>هل لديك تطبيق؟</h3>
+          <p className="note" style={{ marginTop: 0 }}>ارفع تطبيقك على المتجر ووصّل للمستخدمين من غير تعقيد.</p>
+          <a className="btn coral" href="/upload" style={{ width: 'auto' }}>أضف تطبيقك</a>
+        </div>
+      </section>
 
       <section className="section">
         <div className="sechead"><h2>{c.sec_guides}</h2><a href="/guides">كل الشروحات ‹</a></div>

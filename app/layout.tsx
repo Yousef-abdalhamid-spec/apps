@@ -60,6 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <a href="/guides">شروحات بالصور</a>
             <a href="/request">اطلب تطبيقًا</a>
             <a href="/support">الدعم</a>
+            <a href="/support">أبلغ عن مشكلة</a>
             <span>© {new Date().getFullYear()} متجر التطبيقات — كل الحقوق محفوظة.</span>
           </div>
         </footer>

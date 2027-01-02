@@ -247,21 +247,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       )}
 
       {tab === 'stats' && (() => {
-        const byDay: Record<string, number> = {};
+        const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const counts: Record<string, number> = {};
         const byApp: Record<string, number> = {};
         for (const r of rows) {
           const d = String(r.day).slice(0, 10);
-          byDay[d] = (byDay[d] || 0) + Number(r.count || 0);
+          counts[d] = (counts[d] || 0) + Number(r.count || 0);
           const nm = ((r.apps as { name?: string } | null)?.name) || '—';
           byApp[nm] = (byApp[nm] || 0) + Number(r.count || 0);
         }
-        const days = Object.keys(byDay).sort();
-        const total = days.reduce((s, d) => s + byDay[d], 0);
-        const max = Math.max(1, ...days.map((d) => byDay[d]));
+        const days: { iso: string; label: string; n: number }[] = [];
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(Date.now() - i * 86400000);
+          const iso = dt.toISOString().slice(0, 10);
+          days.push({ iso, label: DAY_NAMES[dt.getUTCDay()], n: counts[iso] || 0 });
+        }
+        const total = days.reduce((s, d) => s + d.n, 0);
+        const peak = Math.max(1, ...days.map((d) => d.n));
         const top = Object.entries(byApp).sort((a, b) => b[1] - a[1]).slice(0, 10);
         return (
           <div style={{ display: 'grid', gap: 14 }}>
-            <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14 }}>
+            <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                 <h3 style={{ margin: 0 }}>تنزيلات آخر ٧ أيام: {total}</h3>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -270,25 +276,48 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <a className="btn ghost" style={{ width: 'auto' }} href="/api/admin/export?type=reviews">تصدير التقييمات CSV</a>
                 </div>
               </div>
-              {days.length === 0 ? <p className="note">مفيش تنزيلات مسجّلة في الفترة دي.</p> : (
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 160, marginTop: 14 }}>
-                  {days.map((d) => (
-                    <div key={d} style={{ flex: 1, textAlign: 'center' }}>
-                      <div style={{ height: Math.max(4, (byDay[d] / max) * 120), background: 'var(--green)', borderRadius: 8 }} />
-                      <div className="note" style={{ marginTop: 6 }}>{d.slice(5)}</div>
-                      <div className="meta">{byDay[d]}</div>
+
+              <div style={{ marginTop: 18, position: 'relative' }}>
+                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
+                  {[peak, Math.round(peak / 2), 0].map((v, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: 11, color: 'var(--muted)', width: 26, textAlign: 'left' }}>{v}</span>
+                      <span style={{ flex: 1, borderTop: '1px dashed var(--line)' }} />
                     </div>
                   ))}
                 </div>
-              )}
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 170, paddingInlineStart: 34, position: 'relative' }}>
+                  {days.map((d) => (
+                    <div key={d.iso} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%' }}>
+                      <span style={{ fontSize: 12, fontWeight: 800, color: d.n ? 'var(--green)' : 'var(--muted)', marginBottom: 4 }}>{d.n}</span>
+                      <div title={`${d.label} ${d.iso}: ${d.n}`}
+                           style={{ width: '70%', maxWidth: 46, height: `${Math.max(3, (d.n / peak) * 130)}px`, background: d.n ? 'var(--green)' : '#e7e0d2', borderRadius: '8px 8px 0 0' }} />
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', gap: 8, paddingInlineStart: 34, marginTop: 6, borderTop: '1px solid var(--line)', paddingTop: 6 }}>
+                  {days.map((d) => (
+                    <div key={d.iso} style={{ flex: 1, textAlign: 'center' }}>
+                      <div style={{ fontSize: 12, fontWeight: 700 }}>{d.label}</div>
+                      <div style={{ fontSize: 10.5, color: 'var(--muted)' }} dir="ltr">{d.iso.slice(5)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {total === 0 && <p className="note">مفيش تنزيلات مسجّلة في آخر ٧ أيام — الرسم بيبان فاضي لحد أول تحميل.</p>}
             </div>
+
             <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14 }}>
               <h3 style={{ marginTop: 0 }}>أكثر التطبيقات تنزيلًا (٧ أيام)</h3>
               {top.length === 0 ? <p className="note">لا يوجد.</p> : (
-                <div style={{ display: 'grid', gap: 6 }}>
+                <div style={{ display: 'grid', gap: 8 }}>
                   {top.map(([name, n]) => (
-                    <div key={name} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                      <span>{name}</span><strong>{n}</strong>
+                    <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span style={{ flex: '0 0 40%', fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
+                      <span style={{ flex: 1, height: 10, background: '#eef1ec', borderRadius: 6 }}>
+                        <span style={{ display: 'block', height: '100%', width: `${(n / top[0][1]) * 100}%`, background: 'var(--accent)', borderRadius: 6 }} />
+                      </span>
+                      <strong style={{ fontSize: 13, minWidth: 24, textAlign: 'left' }}>{n}</strong>
                     </div>
                   ))}
                 </div>
