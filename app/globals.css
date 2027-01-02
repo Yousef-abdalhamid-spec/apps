@@ -151,3 +151,10 @@ footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:cente
   header.site .topsearch .btn{padding:8px 12px;font-size:13px;flex:none}
   header.site .brand{font-size:16px;flex:none;white-space:nowrap}
 }
+
+/* الوضع الليلي */
+html.dark{--bg:#101715;--card:#17211e;--ink:#e8efe9;--muted:#9aa8a0;--line:#26332e;--green-soft:#1d2f27}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark .rowcard,html.dark .card,html.dark input,html.dark textarea,html.dark select{background:var(--card);color:var(--ink)}
+html.dark header.site{background:rgba(16,23,21,.92)}
+html.dark .bottomnav{background:rgba(16,23,21,.97)}

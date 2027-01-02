@@ -20,7 +20,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const brandCss = `:root{--green:${c.color_green};--accent:${c.color_coral};--bg:${c.color_bg}}`;
   return (
     <html lang="ar" dir="rtl">
-      <head><style dangerouslySetInnerHTML={{ __html: brandCss }} /></head>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: brandCss }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} />
+      </head>
       <body>
         <header className="site">
           <div className="wrap">

@@ -6,6 +6,7 @@ import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
 import { decodeName } from '@/lib/text';
 import Reviews from './Reviews';
+import AppActions from './AppActions';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,6 +103,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
           <a className="dlbtn secondary" href={app.play_url} target="_blank" rel="noopener">جوجل بلاي</a>
         ) : null}
         {support ? <a className="dlbtn secondary" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a> : null}
+        <AppActions appId={app.id} name={name} slug={app.slug} />
       </section>
 
       {shots.length > 0 && (
