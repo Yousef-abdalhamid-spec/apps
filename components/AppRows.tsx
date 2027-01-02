@@ -26,7 +26,7 @@ export default function AppRows({ apps }: { apps: AppCard[] }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img className="ic" src={a.icon_path} alt="" width={60} height={60} loading="lazy" />
               ) : (
-                <div className="ic" aria-hidden />
+                <div className="ic letter" aria-hidden>{decodeName(a.name).trim().charAt(0)}</div>
               )}
             </Link>
             <div className="tx">

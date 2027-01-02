@@ -61,6 +61,26 @@ export async function listDevelopers(page = 1, q = '', sort: 'apps' | 'name' = '
   return { devs: (data as { name: string; apps_count: number }[]) ?? [], total: count ?? 0, page: Math.max(1, page) };
 }
 
+export async function developerTopCategories(name: string) {
+  const db = createStaticClient();
+  const { data } = await db
+    .from('apps')
+    .select('categories(name,slug)')
+    .eq('status', 'published')
+    .eq('developer', name)
+    .limit(1000);
+  const counts = new Map<string, { name: string; slug: string; count: number }>();
+  for (const row of (data as unknown as { categories: { name: string; slug: string } | { name: string; slug: string }[] | null }[]) ?? []) {
+    const c = Array.isArray(row.categories) ? row.categories[0] : row.categories;
+    if (!c?.name) continue;
+    const k = c.slug || c.name;
+    const cur = counts.get(k) ?? { name: c.name, slug: c.slug, count: 0 };
+    cur.count += 1;
+    counts.set(k, cur);
+  }
+  return Array.from(counts.values()).sort((a, b) => b.count - a.count).slice(0, 6);
+}
+
 export async function developerStats(name: string) {
   const db = createStaticClient();
   const { data } = await db.from('developer_stats').select('apps_count,downloads_sum,rating_avg').eq('name', name).maybeSingle();

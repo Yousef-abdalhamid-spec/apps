@@ -140,3 +140,4 @@ footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:cente
 .devstats b{display:block;font-size:17px;color:var(--green)}
 .devstats span{font-size:11px;color:var(--muted)}
 .banner{background:linear-gradient(135deg,#eaf6f0,#fff3ea);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.card .ic.letter,.rowcard .ic.letter{display:grid;place-items:center;background:linear-gradient(140deg,#0E7A5F,#00A272);color:#fff;font-weight:700;font-size:26px}

@@ -41,7 +41,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           <a className={c.slug === slug ? 'chip on' : 'chip'} key={c.slug} href={`/category/${c.slug}`}>{c.name}</a>
         ))}
       </nav>
-      <AppGrid apps={apps} />
+      <AppGrid apps={apps} categoryFallback={cat.name} />
       <Pager page={page} total={total} per={PER_PAGE} base={`/category/${cat.slug}`} />
     </main>
   );
