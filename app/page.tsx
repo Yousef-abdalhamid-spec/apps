@@ -3,6 +3,7 @@ import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
 import { getCategories } from '@/lib/apps';
 import AppGrid from '@/components/AppGrid';
+import Newsletter from '@/components/Newsletter';
 import type { Metadata } from 'next';
 import { siteBase } from '@/lib/site';
 
@@ -27,6 +28,34 @@ type AppRow = {
   icon_path: string | null; play_url: string | null; apk_path: string | null;
 };
 
+async function getFeatured(): Promise<AppRow[]> {
+  if (!isConfigured()) return [];
+  try {
+    const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
+    const { data } = await supabase
+      .from('apps')
+      .select('id,name,slug,developer,rating,icon_path,play_url,apk_path')
+      .eq('status', 'published').eq('featured', true)
+      .order('downloads', { ascending: false })
+      .limit(12);
+    return (data as AppRow[]) ?? [];
+  } catch { return []; }
+}
+
+async function getTop(): Promise<AppRow[]> {
+  if (!isConfigured()) return [];
+  try {
+    const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
+    const { data } = await supabase
+      .from('apps')
+      .select('id,name,slug,developer,rating,icon_path,play_url,apk_path')
+      .eq('status', 'published')
+      .order('downloads', { ascending: false })
+      .limit(12);
+    return (data as AppRow[]) ?? [];
+  } catch { return []; }
+}
+
 async function getApps(): Promise<AppRow[]> {
   if (!isConfigured()) return [];
   try {
@@ -44,7 +73,7 @@ async function getApps(): Promise<AppRow[]> {
 }
 
 export default async function HomePage() {
-  const apps = await getApps();
+  const [apps, featured, top] = await Promise.all([getApps(), getFeatured(), getTop()]);
   const support = supportLink(await getPublicSettings());
   const cats = await getCategories();
   return (
@@ -85,11 +114,47 @@ export default async function HomePage() {
         <div className="msg ok">متصل بقاعدة البيانات — لا توجد تطبيقات منشورة بعد.</div>
       )}
 
+      {featured.length > 0 && (
+        <>
+          <div className="sechead" style={{ marginTop: 18 }}>
+            <h2>مميزة</h2>
+            <a href="/new">عرض الكل ‹</a>
+          </div>
+          <AppGrid apps={featured.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
+        </>
+      )}
+
       <div className="sechead" style={{ marginTop: 18 }}>
         <h2>تطبيقات جديدة</h2>
         <a href="/new">عرض الكل ‹</a>
       </div>
       <AppGrid apps={apps.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
+
+      {top.length > 0 && (
+        <>
+          <div className="sechead" style={{ marginTop: 18 }}>
+            <h2>الأكثر تحميلاً</h2>
+            <a href="/new">عرض الكل ‹</a>
+          </div>
+          <AppGrid apps={top.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
+        </>
+      )}
+
+      <section className="section">
+        <div className="sechead"><h2>شروحات بالصور</h2><a href="/guides">كل الشروحات ‹</a></div>
+        <p className="note" style={{ marginTop: 0 }}>تثبيت التطبيقات بأمان، تحديثها، وإنشاء حساب — خطوة بخطوة بالصور.</p>
+        <a className="btn ghost" href="/guides">افتح الشروحات</a>
+      </section>
+
+      <section className="section">
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 22, padding: 16 }}>
+          <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>مش لاقي تطبيق؟</h3>
+          <p className="note" style={{ marginTop: 0 }}>قولنا اسمه وهنحاول نجيبه ونضيفه.</p>
+          <a className="btn ghost" href="/request">اقترح تطبيقًا</a>
+        </div>
+      </section>
+
+      <Newsletter />
     </main>
   );
 }
