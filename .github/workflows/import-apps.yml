@@ -1,0 +1,36 @@
+name: Import apps (Google Play, resumable)
+
+on:
+  schedule:
+    - cron: '45 * * * *'    # كل ساعة عند :45
+  workflow_dispatch:
+  push:
+    branches: [v2]
+    paths:
+      - 'scripts/import-play.mjs'
+      - '.github/workflows/import-apps.yml'
+
+concurrency:
+  group: import-apps
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run import batch
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL_V1 }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY_V1 }}
+        run: |
+          node scripts/import-play.mjs --seeds 25 --max-new 400 --delay-ms 400 --db-cap-mb 400 | tee /tmp/import.log
+      - name: Summary
+        if: always()
+        run: |
+          echo "### استيراد التطبيقات" >> $GITHUB_STEP_SUMMARY
+          tail -6 /tmp/import.log >> $GITHUB_STEP_SUMMARY || true
