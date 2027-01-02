@@ -179,25 +179,25 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className="msg ok" style={{ marginBottom: 10 }}>أي تعديل هنا بيظهر على الموقع فورًا بعد الحفظ.</div>
           <div style={{ display: 'grid', gap: 8 }}>
             {rows.map((r) => (
-              <form key={String(r.key)} action={saveContent} className="card" style={{ gap: 6 }}>
+              <form key={String(r.key)} action={saveContent} className="card" style={{ gap: 6, width: '100%', alignItems: 'stretch', textAlign: 'right' }}>
                 <input type="hidden" name="key" value={String(r.key)} />
                 <span className="meta">{String(r.label || r.key)} <code dir="ltr" style={{ opacity: .6 }}>{String(r.key)}</code></span>
                 {String(r.kind) === 'color' ? (
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', width: '100%' }}>
                     <input type="color" name="value" defaultValue={String(r.value || '#000000')} style={{ width: 56, height: 40, padding: 2, border: '1px solid var(--line)', borderRadius: 10, background: '#fff' }} />
                     <span className="meta" dir="ltr">{String(r.value)}</span>
                     <button className="btn" style={{ marginInlineStart: 'auto' }}>حفظ</button>
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <input name="value" defaultValue={String(r.value || '')} style={{ flex: 1, padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit', background: '#fff' }} />
-                    <button className="btn">حفظ</button>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', width: '100%' }}>
+                    <input name="value" defaultValue={String(r.value || '')} style={{ flex: '1 1 auto', width: '100%', minWidth: 0, padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit', background: '#fff', textAlign: 'right' }} />
+                    <button className="btn" style={{ flex: 'none' }}>حفظ</button>
                   </div>
                 )}
               </form>
             ))}
           </div>
-          <form action={addContent} className="card" style={{ marginTop: 14, gap: 6 }}>
+          <form action={addContent} className="card" style={{ marginTop: 14, gap: 6, alignItems: 'stretch', textAlign: 'right' }}>
             <h3>إضافة نص جديد</h3>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <input name="key" placeholder="المفتاح (إنجليزي)" dir="ltr" required style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
