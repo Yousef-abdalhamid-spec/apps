@@ -5,6 +5,7 @@ import { getCategories } from '@/lib/apps';
 import AppGrid from '@/components/AppGrid';
 import Newsletter from '@/components/Newsletter';
 import { getContent } from '@/lib/content';
+import InstallPrompt from '@/components/InstallPrompt';
 import type { Metadata } from 'next';
 import { siteBase } from '@/lib/site';
 
@@ -154,6 +155,8 @@ export default async function HomePage() {
           <a className="btn ghost" href="/request">اقترح تطبيقًا</a>
         </div>
       </section>
+
+      <InstallPrompt />
 
       <Newsletter title={c.news_title} />
     </main>
