@@ -2,6 +2,16 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
 import { getCategories } from '@/lib/apps';
+import type { Metadata } from 'next';
+import { siteBase } from '@/lib/site';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const base = await siteBase();
+  return {
+    alternates: { canonical: base + '/' },
+    openGraph: { url: base + '/', title: 'متجر التطبيقات', description: 'تحميل التطبيقات والألعاب — مباشر من الموقع ورابط جوجل بلاي.' }
+  };
+}
 
 export const dynamic = 'force-dynamic';
 

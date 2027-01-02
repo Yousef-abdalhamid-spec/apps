@@ -1,16 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { createStaticClient } from '@/lib/supabase/static';
+import { siteBase } from '@/lib/site';
 
 export const revalidate = 3600;
 export const dynamic = 'force-dynamic';
 
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://matjar-v2.matjaryousef.workers.dev').replace(/\/+$/, '');
+
 const MAX_URLS = 45000;
 const PAGE = 1000;
 
 type Row = { slug: string; updated_at?: string | null; developer?: string | null };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const BASE = await siteBase();
   const db = createStaticClient();
   // صفحات موجودة فعلًا في v2 دلوقتي: الرئيسية + نموذج الرفع + صفحات التطبيقات.
   // /new و/category و/developer لسه مش متبنية في v2 — تتضاف هنا أول ما تتبني.

@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { siteBase } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'متجر التطبيقات',
-  description: 'تحميل التطبيقات والألعاب — مباشر من الموقع ورابط جوجل بلاي.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  openGraph: { type: 'website', locale: 'ar_EG', siteName: 'متجر التطبيقات' }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const base = await siteBase();
+  return {
+    metadataBase: new URL(base),
+    title: 'متجر التطبيقات',
+    description: 'تحميل التطبيقات والألعاب — مباشر من الموقع ورابط جوجل بلاي.',
+    openGraph: { type: 'website', locale: 'ar_EG', siteName: 'متجر التطبيقات', url: base },
+    alternates: { canonical: '/' }
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
