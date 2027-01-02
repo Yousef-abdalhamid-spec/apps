@@ -25,9 +25,9 @@ jobs:
           node-version: 22
       - name: Run cleanup batch
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL_V1 }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY_V1 }}
-        run: node scripts/clean-icons.mjs --batch 3000 --min-bytes 2500 | tee /tmp/clean.log
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://tijgraqyjyhuurzjnwjp.supabase.co' }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY_V2 }}
+        run: node scripts/clean-icons.mjs --mode v2 --batch 3000 --min-bytes 2500 | tee /tmp/clean.log
       - name: Summary
         if: always()
         run: |
