@@ -28,7 +28,7 @@ export default function AppRows({ apps }: { apps: AppCard[] }) {
             <div className="tx">
               <Link href={`/app/${a.slug}`} className="nm bidi">{decodeName(a.name)}</Link>
               <div className="sub bidi">
-                <span>{decodeName(a.developer) || 'مطور'}</span>
+                <bdi>{decodeName(a.developer) || 'مطور'}</bdi>
                 {since(a.created_at) && <span>· {since(a.created_at)}</span>}
                 {fresh && <span className="badge">جديد</span>}
               </div>

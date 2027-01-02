@@ -11,7 +11,7 @@ export default function AppGrid({ apps, categoryFallback }: { apps: AppCard[]; c
         <article className="card" key={a.id}>
           <AppIcon src={a.icon_path} name={decodeName(a.name)} size={72} />
           <h3 className="bidi"><Link href={`/app/${a.slug}`}>{decodeName(a.name)}</Link></h3>
-          <span className="meta bidi">{decodeName(a.developer) || 'مطور'}</span>
+          <span className="meta bidi"><bdi>{decodeName(a.developer) || 'مطور'}</bdi></span>
           <span className="meta2">{[Array.isArray(a.categories) ? a.categories[0]?.name : a.categories?.name ?? categoryFallback, a.size_mb ? `${Number(a.size_mb)} م.ب` : ''].filter(Boolean).join(' · ')}</span>
           <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
             {a.apk_path ? (
