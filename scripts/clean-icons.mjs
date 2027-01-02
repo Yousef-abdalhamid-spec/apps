@@ -9,7 +9,7 @@ const KEY = process.env.SUPABASE_SERVICE_KEY;
 const A = process.argv.slice(2);
 const arg = (k, d) => { const i = A.indexOf('--' + k); return i > -1 ? (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true) : d; };
 const BATCH = Number(arg('batch', 3000));
-const MIN_BYTES = Number(arg('min-bytes', 2500));
+const MIN_BYTES = Number(arg('min-bytes', 2500)); // مهجور: الحجم مش مقياس للفراغ
 const DRY = !!arg('dry-run', false);
 const CONC = Number(arg('concurrency', 24));
 const MODE = arg('mode', 'v2'); // v2: apps.icon_path | v1: apps.images[]
