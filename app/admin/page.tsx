@@ -3,7 +3,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import {
   setAppStatus, toggleFeatured, deleteApp, saveApp,
   saveCategory, deleteCategory, setRequestStatus,
-  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments, setReviewStatus
+  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments, setReviewStatus, saveContent, addContent
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +15,7 @@ const TABS = [
   ['subscribers', 'المشتركون'],
   ['admins', 'الأدمنة'],
   ['reviews', 'التقييمات'],
+  ['content', 'المحتوى والألوان'],
   ['payments', 'المدفوعات'],
   ['settings', 'الإعدادات']
 ] as const;
@@ -45,6 +46,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('subscribers').select('id,email,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'admins') {
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
+  } else if (tab === 'content') {
+    rows = (await supabase.from('site_content').select('id,page,key,label,kind,value,sort').order('page').order('sort')).data ?? [];
   } else if (tab === 'reviews') {
     rows = (await supabase.from('reviews').select('id,app_id,rating,body,status,created_at,apps(name,slug)').order('created_at', { ascending: false }).limit(60)).data ?? [];
   } else if (tab === 'payments') {
@@ -168,6 +171,44 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </div>
             ))}
           </div>
+        </>
+      )}
+
+      {tab === 'content' && (
+        <>
+          <div className="msg ok" style={{ marginBottom: 10 }}>أي تعديل هنا بيظهر على الموقع فورًا بعد الحفظ.</div>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {rows.map((r) => (
+              <form key={String(r.key)} action={saveContent} className="card" style={{ gap: 6 }}>
+                <input type="hidden" name="key" value={String(r.key)} />
+                <span className="meta">{String(r.label || r.key)} <code dir="ltr" style={{ opacity: .6 }}>{String(r.key)}</code></span>
+                {String(r.kind) === 'color' ? (
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <input type="color" name="value" defaultValue={String(r.value || '#000000')} style={{ width: 56, height: 40, padding: 2, border: '1px solid var(--line)', borderRadius: 10, background: '#fff' }} />
+                    <span className="meta" dir="ltr">{String(r.value)}</span>
+                    <button className="btn" style={{ marginInlineStart: 'auto' }}>حفظ</button>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <input name="value" defaultValue={String(r.value || '')} style={{ flex: 1, padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit', background: '#fff' }} />
+                    <button className="btn">حفظ</button>
+                  </div>
+                )}
+              </form>
+            ))}
+          </div>
+          <form action={addContent} className="card" style={{ marginTop: 14, gap: 6 }}>
+            <h3>إضافة نص جديد</h3>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <input name="key" placeholder="المفتاح (إنجليزي)" dir="ltr" required style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
+              <input name="label" placeholder="الوصف بالعربي" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
+              <select name="kind" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }}>
+                <option value="text">نص</option>
+                <option value="color">لون</option>
+              </select>
+              <button className="btn">إضافة</button>
+            </div>
+          </form>
         </>
       )}
 

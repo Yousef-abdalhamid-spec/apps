@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-export default function Newsletter() {
+export default function Newsletter({ title }: { title?: string }) {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ t: string; ok: boolean } | null>(null);
@@ -23,7 +23,7 @@ export default function Newsletter() {
   return (
     <section className="section">
       <div style={{ background: 'linear-gradient(160deg,#eef6f1,#f7f0e6)', border: '1px solid var(--line)', borderRadius: 22, padding: 16 }}>
-        <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>اشترك في متابعة التطبيقات</h3>
+        <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>{title || 'اشترك في متابعة التطبيقات'}</h3>
         <p className="note" style={{ marginTop: 0 }}>نبعتلك رسالة لما ينزل تطبيق جديد. من غير سبام، وتقدر توقف في أي وقت.</p>
         <form onSubmit={submit} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
           <input type="email" dir="ltr" required placeholder="بريدك الإلكتروني" value={email}

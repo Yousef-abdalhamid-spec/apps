@@ -4,6 +4,7 @@ import { getPublicSettings, supportLink } from '@/lib/settings';
 import { getCategories } from '@/lib/apps';
 import AppGrid from '@/components/AppGrid';
 import Newsletter from '@/components/Newsletter';
+import { getContent } from '@/lib/content';
 import type { Metadata } from 'next';
 import { siteBase } from '@/lib/site';
 
@@ -73,7 +74,7 @@ async function getApps(): Promise<AppRow[]> {
 }
 
 export default async function HomePage() {
-  const [apps, featured, top] = await Promise.all([getApps(), getFeatured(), getTop()]);
+  const [apps, featured, top, c] = await Promise.all([getApps(), getFeatured(), getTop(), getContent()]);
   const support = supportLink(await getPublicSettings());
   const cats = await getCategories();
   return (
@@ -82,9 +83,9 @@ export default async function HomePage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="art" src="/muse/hero-character.png" alt="" width={190} height={285} />
         <div className="txt">
-          <h1>حمّل، اكتشف واستمتع بكل جديد!</h1>
-          <p>آلاف التطبيقات والألعاب في مكان واحد — تحميل مباشر أو من جوجل بلاي.</p>
-          <a className="btn coral" href="/new" style={{ marginTop: 12 }}>تصفح الآن</a>
+          <h1>{c.hero_title}</h1>
+          <p>{c.hero_sub}</p>
+          <a className="btn coral" href="/new" style={{ marginTop: 12 }}>{c.hero_cta}</a>
         </div>
       </section>
 
@@ -117,7 +118,7 @@ export default async function HomePage() {
       {featured.length > 0 && (
         <>
           <div className="sechead" style={{ marginTop: 18 }}>
-            <h2>مميزة</h2>
+            <h2>{c.sec_featured}</h2>
             <a href="/new">عرض الكل ‹</a>
           </div>
           <AppGrid apps={featured.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
@@ -125,7 +126,7 @@ export default async function HomePage() {
       )}
 
       <div className="sechead" style={{ marginTop: 18 }}>
-        <h2>تطبيقات جديدة</h2>
+        <h2>{c.sec_new}</h2>
         <a href="/new">عرض الكل ‹</a>
       </div>
       <AppGrid apps={apps.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
@@ -133,7 +134,7 @@ export default async function HomePage() {
       {top.length > 0 && (
         <>
           <div className="sechead" style={{ marginTop: 18 }}>
-            <h2>الأكثر تحميلاً</h2>
+            <h2>{c.sec_top}</h2>
             <a href="/new">عرض الكل ‹</a>
           </div>
           <AppGrid apps={top.map((a) => ({ ...a, slug: a.slug, official_url: null }))} />
@@ -141,20 +142,20 @@ export default async function HomePage() {
       )}
 
       <section className="section">
-        <div className="sechead"><h2>شروحات بالصور</h2><a href="/guides">كل الشروحات ‹</a></div>
+        <div className="sechead"><h2>{c.sec_guides}</h2><a href="/guides">كل الشروحات ‹</a></div>
         <p className="note" style={{ marginTop: 0 }}>تثبيت التطبيقات بأمان، تحديثها، وإنشاء حساب — خطوة بخطوة بالصور.</p>
         <a className="btn ghost" href="/guides">افتح الشروحات</a>
       </section>
 
       <section className="section">
         <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 22, padding: 16 }}>
-          <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>مش لاقي تطبيق؟</h3>
+          <h3 style={{ margin: '0 0 6px', fontFamily: 'Cairo, sans-serif', fontSize: 17, color: 'var(--green)' }}>{c.sec_suggest}</h3>
           <p className="note" style={{ marginTop: 0 }}>قولنا اسمه وهنحاول نجيبه ونضيفه.</p>
           <a className="btn ghost" href="/request">اقترح تطبيقًا</a>
         </div>
       </section>
 
-      <Newsletter />
+      <Newsletter title={c.news_title} />
     </main>
   );
 }

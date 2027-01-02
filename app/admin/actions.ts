@@ -128,3 +128,28 @@ export async function setReviewStatus(formData: FormData) {
   revalidatePath('/admin');
   revalidatePath('/app/[slug]', 'page');
 }
+
+export async function saveContent(formData: FormData) {
+  const supabase = await guard();
+  const key = String(formData.get('key') || '').trim();
+  const value = String(formData.get('value') ?? '');
+  if (!key) return;
+  await supabase.from('site_content').update({ value, updated_at: new Date().toISOString() }).eq('key', key);
+  revalidatePath('/admin');
+  revalidatePath('/');
+}
+
+export async function addContent(formData: FormData) {
+  const supabase = await guard();
+  const key = String(formData.get('key') || '').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 60);
+  if (!key) return;
+  await supabase.from('site_content').insert({
+    key,
+    page: String(formData.get('page') || 'home').slice(0, 40),
+    label: String(formData.get('label') || '').slice(0, 120),
+    kind: String(formData.get('kind') || 'text'),
+    value: String(formData.get('value') || '')
+  });
+  revalidatePath('/admin');
+  revalidatePath('/');
+}

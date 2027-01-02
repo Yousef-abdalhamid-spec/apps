@@ -13,9 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+import { getContent } from '@/lib/content';
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const c = await getContent();
+  const brandCss = `:root{--green:${c.color_green};--accent:${c.color_coral};--bg:${c.color_bg}}`;
   return (
     <html lang="ar" dir="rtl">
+      <head><style dangerouslySetInnerHTML={{ __html: brandCss }} /></head>
       <body>
         <header className="site">
           <div className="wrap">
