@@ -179,34 +179,37 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className="msg ok" style={{ marginBottom: 10 }}>أي تعديل هنا بيظهر على الموقع فورًا بعد الحفظ.</div>
           <div style={{ display: 'grid', gap: 8 }}>
             {rows.map((r) => (
-              <form key={String(r.key)} action={saveContent} className="card" style={{ gap: 6, width: '100%', alignItems: 'stretch', textAlign: 'right' }}>
+              <form key={String(r.key)} action={saveContent}
+                    style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 12, display: 'flex', flexDirection: 'column', gap: 8, textAlign: 'right' }}>
                 <input type="hidden" name="key" value={String(r.key)} />
                 <span className="meta">{String(r.label || r.key)} <code dir="ltr" style={{ opacity: .6 }}>{String(r.key)}</code></span>
                 {String(r.kind) === 'color' ? (
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', width: '100%' }}>
-                    <input type="color" name="value" defaultValue={String(r.value || '#000000')} style={{ width: 56, height: 40, padding: 2, border: '1px solid var(--line)', borderRadius: 10, background: '#fff' }} />
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <input type="color" name="value" defaultValue={String(r.value || '#000000')}
+                           style={{ width: 56, height: 40, padding: 2, border: '1px solid var(--line)', borderRadius: 10, background: '#fff' }} />
                     <span className="meta" dir="ltr">{String(r.value)}</span>
-                    <button className="btn" style={{ marginInlineStart: 'auto' }}>حفظ</button>
+                    <button className="btn" style={{ width: 'auto', flex: 'none', marginInlineStart: 'auto' }}>حفظ</button>
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', width: '100%' }}>
-                    <input name="value" defaultValue={String(r.value || '')} style={{ flex: '1 1 auto', width: '100%', minWidth: 0, padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit', background: '#fff', textAlign: 'right' }} />
-                    <button className="btn" style={{ flex: 'none' }}>حفظ</button>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <input name="value" defaultValue={String(r.value || '')}
+                           style={{ flex: '1 1 auto', width: 'auto', minWidth: 0, padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit', background: '#fff', textAlign: 'right' }} />
+                    <button className="btn" style={{ width: 'auto', flex: 'none' }}>حفظ</button>
                   </div>
                 )}
               </form>
             ))}
           </div>
-          <form action={addContent} className="card" style={{ marginTop: 14, gap: 6, alignItems: 'stretch', textAlign: 'right' }}>
-            <h3>إضافة نص جديد</h3>
+          <form action={addContent} style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 12, marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8, textAlign: 'right' }}>
+            <h3 style={{ margin: 0 }}>إضافة نص جديد</h3>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <input name="key" placeholder="المفتاح (إنجليزي)" dir="ltr" required style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
-              <input name="label" placeholder="الوصف بالعربي" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
+              <input name="key" placeholder="المفتاح (إنجليزي)" dir="ltr" required style={{ flex: '1 1 160px', padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
+              <input name="label" placeholder="الوصف بالعربي" style={{ flex: '1 1 160px', padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }} />
               <select name="kind" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 10, font: 'inherit' }}>
                 <option value="text">نص</option>
                 <option value="color">لون</option>
               </select>
-              <button className="btn">إضافة</button>
+              <button className="btn" style={{ width: 'auto', flex: 'none' }}>إضافة</button>
             </div>
           </form>
         </>
