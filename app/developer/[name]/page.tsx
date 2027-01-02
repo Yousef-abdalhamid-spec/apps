@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import AppGrid from '@/components/AppGrid';
 import Pager from '@/components/Pager';
 import { listApps, PER_PAGE } from '@/lib/apps';
@@ -18,6 +19,7 @@ export default async function DeveloperPage({ params, searchParams }: { params: 
   const name = decodeURIComponent((await params).name);
   const page = Number((await searchParams).page || 1) || 1;
   const { apps, total } = await listApps({ page, developer: name });
+  if (!total) notFound();
   return (
     <main className="wrap">
       <h1>{name}</h1>
