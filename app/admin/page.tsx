@@ -16,6 +16,7 @@ const TABS = [
   ['admins', 'الأدمنة'],
   ['reviews', 'التقييمات'],
   ['content', 'المحتوى والألوان'],
+  ['mine', 'تطبيقاتي'],
   ['accounts', 'الحسابات'],
   ['stats', 'الإحصائيات'],
   ['activity', 'سجل التعديلات'],
@@ -49,6 +50,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('subscribers').select('id,email,created_at').order('created_at', { ascending: false }).limit(100)).data ?? [];
   } else if (tab === 'admins') {
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
+  } else if (tab === 'mine') {
+    const { data: mine } = await supabase.from('apps').select('id,name,slug,status,downloads,rating,created_at').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100);
+    rows = (mine as Record<string, unknown>[]) ?? [];
   } else if (tab === 'accounts') {
     let rq = supabase.from('profiles').select('id,display_name,email,banned,created_at').order('created_at', { ascending: false }).limit(100);
     if (q) rq = rq.or(`email.ilike.%${q}%,display_name.ilike.%${q}%`);
@@ -186,6 +190,36 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </div>
         </>
       )}
+
+      {tab === 'mine' && (() => {
+        const total = rows.reduce((s, r) => s + Number(r.downloads || 0), 0);
+        const published = rows.filter((r) => String(r.status) === 'published').length;
+        return (
+          <div style={{ display: 'grid', gap: 12 }}>
+            <div className="devstats" style={{ gap: 10 }}>
+              <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14, flex: 1, textAlign: 'center' }}>
+                <strong style={{ display: 'block', fontSize: 20, color: 'var(--green)' }}>{rows.length}</strong><span className="note">تطبيق</span>
+              </div>
+              <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14, flex: 1, textAlign: 'center' }}>
+                <strong style={{ display: 'block', fontSize: 20, color: 'var(--green)' }}>{published}</strong><span className="note">منشور</span>
+              </div>
+              <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 14, flex: 1, textAlign: 'center' }}>
+                <strong style={{ display: 'block', fontSize: 20, color: 'var(--green)' }}>{total}</strong><span className="note">تنزيل</span>
+              </div>
+            </div>
+            {rows.length === 0 && <div className="msg ok">لسه مضفتش تطبيقات. <a href="/upload" style={{ fontWeight: 700 }}>أضف تطبيقك</a></div>}
+            {rows.map((r) => (
+              <div key={String(r.id)} style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 12, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                  <a href={`/app/${String(r.slug)}`} style={{ fontWeight: 700 }}>{String(r.name)}</a>
+                  <div className="note">الحالة: {String(r.status)} · تنزيلات: {String(r.downloads)} · تقييم: {String(r.rating)}</div>
+                </div>
+                <a className="btn ghost" style={{ width: 'auto' }} href={`/admin?tab=apps&q=${encodeURIComponent(String(r.slug))}`}>إدارة</a>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
 
       {tab === 'accounts' && (
         <div style={{ display: 'grid', gap: 8 }}>
