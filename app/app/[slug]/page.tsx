@@ -14,10 +14,11 @@ type AppRow = {
   id: number; name: string; slug: string; developer: string | null; description: string;
   version: string | null; size_mb: number | null; rating: number; downloads: number;
   icon_path: string | null; play_url: string | null; apk_path: string | null; official_url: string | null;
+  min_android: string | null;
   screenshots: string[]; categories: { name: string; slug: string } | null;
 };
 
-const SELECT = 'id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,official_url,screenshots,categories(name,slug)';
+const SELECT = 'id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,official_url,screenshots,min_android,categories(name,slug)';
 
 async function db() {
   return process.env.STATIC_DEMO ? createStaticClient() : await createClient();
@@ -130,6 +131,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
           <div className="row"><b>{app.size_mb ? `${Number(app.size_mb)} م.ب` : '—'}</b><span>الحجم</span></div>
           <div className="row"><b>{fmt(app.downloads)}</b><span>عمليات التنزيل</span></div>
           <div className="row"><b>{app.categories?.name || '—'}</b><span>القسم</span></div>
+          <div className="row"><b>{app.min_android || '—'}</b><span>أقل إصدار أندرويد</span></div>
         </div>
       </section>
 
