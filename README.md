@@ -90,3 +90,17 @@ curl /api/health       # {"ok":true,"db":"ok"}
 - ترقية Next.js إلى 15 (نسخة مدعومة أمنيًا) وتحديث `cookies()` لتصبح غير متزامنة.
 - نشر على لينك تجريبي (يحتاج توكن Vercel أو إتمام ترقية Cloudflare).
 - بقية المراحل: R2 للملفات، Resend للإيميل، الدفع، التحليلات، Sentry، SEO.
+
+## المدفوعات (Gumroad)
+
+الرسوم مأخوذة من صفحة Gumroad الرسمية وقت التنفيذ:
+- المصدر: https://gumroad.com/pricing (اتقرأت 2 يناير 2027)
+- **10% + 0.50 دولار** لكل عملية بيع من صفحتك أو من لينك مباشر.
+- **30%** لكل عملية بيع جاية من Discover (سوق Gumroad).
+- Gumroad بيشتغل Merchant of Record — بيحصّل ويورّد الضرايب بدل البائع (من 1 يناير 2025).
+
+التنفيذ:
+- الزرار «ادعم المطور» بيظهر بس لو `payments_enabled = true` و`gumroad_url` لينك gumroad.com صالح — غير كده مايظهرش خالص.
+- الإعدادات كلها من لوحة المطور → تبويب «المدفوعات»: تفعيل/تعطيل، لينك المنتج، السعر المعروض، وسر الـwebhook.
+- الـwebhook: `POST /api/gumroad/webhook?secret=<gumroad_webhook_secret>` — بيسجّل كل بيع في جدول `purchases` عن طريق دالة `record_gumroad_purchase` (security definer، بتتحقق من السر، و`sale_id` unique فمفيش تكرار).
+- RLS: `purchases` للأدمنة بس؛ مفيش قراءة للعامة ولا insert مباشر من أي دور عام.

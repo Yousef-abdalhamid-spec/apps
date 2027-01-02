@@ -103,3 +103,18 @@ export async function saveSetting(formData: FormData) {
   await supabase.from('settings').upsert({ key, value, updated_at: new Date().toISOString() });
   revalidatePath('/admin');
 }
+
+export async function savePayments(formData: FormData) {
+  const supabase = await guard();
+  const now = new Date().toISOString();
+  const rows = [
+    { key: 'payments_enabled', value: formData.get('payments_enabled') ? 'true' : 'false', updated_at: now },
+    { key: 'gumroad_url', value: String(formData.get('gumroad_url') || '').trim().slice(0, 300), updated_at: now },
+    { key: 'support_price', value: String(formData.get('support_price') || '').trim().slice(0, 40), updated_at: now }
+  ];
+  const secret = String(formData.get('gumroad_webhook_secret') || '').trim().slice(0, 120);
+  if (secret) rows.push({ key: 'gumroad_webhook_secret', value: secret, updated_at: now });
+  await supabase.from('settings').upsert(rows);
+  revalidatePath('/admin');
+  revalidatePath('/');
+}

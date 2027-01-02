@@ -1,5 +1,6 @@
 import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
+import { getPublicSettings, supportLink } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,12 +33,21 @@ async function getApps(): Promise<AppRow[]> {
 
 export default async function HomePage() {
   const apps = await getApps();
+  const support = supportLink(await getPublicSettings());
   return (
     <main className="wrap">
       <section className="hero">
         <h1>حمّل تطبيقاتك المفضلة</h1>
         <p>تحميل مباشر من الموقع، ولينك رسمي على جوجل بلاي لكل تطبيق.</p>
       </section>
+
+      {support && (
+        <section className="card" style={{ marginTop: 14 }}>
+          <h3>ادعم المطور</h3>
+          <p className="meta">لو التطبيقات فادتك، تقدر تدعم استمرار الموقع والتطبيقات.</p>
+          <a className="btn" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a>
+        </section>
+      )}
 
       {!isConfigured() && (
         <div className="msg">

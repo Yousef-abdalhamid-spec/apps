@@ -3,7 +3,7 @@ import { createClient, isConfigured } from '@/lib/supabase/server';
 import {
   setAppStatus, toggleFeatured, deleteApp, saveApp,
   saveCategory, deleteCategory, setRequestStatus,
-  deleteSubscriber, addAdmin, removeAdmin, saveSetting
+  deleteSubscriber, addAdmin, removeAdmin, saveSetting, savePayments
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +14,7 @@ const TABS = [
   ['requests', 'الطلبات'],
   ['subscribers', 'المشتركون'],
   ['admins', 'الأدمنة'],
+  ['payments', 'المدفوعات'],
   ['settings', 'الإعدادات']
 ] as const;
 
@@ -30,6 +31,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (!admin) return <main className="wrap"><div className="msg">هذه الصفحة للمدراء فقط.</div></main>;
 
   let rows: Record<string, unknown>[] = [];
+  let purchases: Record<string, unknown>[] = [];
   if (tab === 'apps') {
     let rq = supabase.from('apps').select('id,name,slug,developer,status,featured,play_url,size_mb,description,downloads,created_at').order('id', { ascending: false }).limit(50);
     if (q) rq = rq.or(`name.ilike.%${q}%,slug.ilike.%${q}%`);
@@ -44,6 +46,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     rows = (await supabase.from('admins').select('user_id,created_at')).data ?? [];
   } else {
     rows = (await supabase.from('settings').select('key,value,updated_at').order('key')).data ?? [];
+  } else if (tab === 'payments') {
+    rows = (await supabase.from('settings').select('key,value').in('key', ['payments_enabled', 'gumroad_url', 'support_price'])).data ?? [];
+    const { data: pur } = await supabase.from('purchases').select('sale_id,product_name,email,price_cents,currency,refunded,created_at').order('created_at', { ascending: false }).limit(50);
+    purchases = (pur as Record<string, unknown>[]) ?? [];
   }
 
   return (
@@ -161,6 +167,55 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </div>
         </>
       )}
+
+      {tab === 'payments' && (() => {
+        const map = new Map(rows.map((r) => [String(r.key), String(r.value)]));
+        const enabled = map.get('payments_enabled') === 'true';
+        return (
+          <>
+            <form action={savePayments} className="card" style={{ display: 'grid', gap: 10 }}>
+              <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <input type="checkbox" name="payments_enabled" defaultChecked={enabled} />
+                <span>تفعيل المدفوعات (زرار «ادعم المطور»)</span>
+              </label>
+              <label style={{ display: 'grid', gap: 4 }}>
+                <span className="meta">لينك منتج Gumroad</span>
+                <input name="gumroad_url" dir="ltr" defaultValue={map.get('gumroad_url') || ''} placeholder="https://username.gumroad.com/l/support" />
+              </label>
+              <label style={{ display: 'grid', gap: 4 }}>
+                <span className="meta">السعر المعروض (اختياري)</span>
+                <input name="support_price" dir="ltr" defaultValue={map.get('support_price') || ''} placeholder="مثال: 50 EGP" />
+              </label>
+              <label style={{ display: 'grid', gap: 4 }}>
+                <span className="meta">سر الـwebhook (اتركه فاضي عشان مايتغيرش)</span>
+                <input name="gumroad_webhook_secret" dir="ltr" placeholder="••••••" />
+              </label>
+              <div><button className="btn" type="submit">حفظ إعدادات المدفوعات</button></div>
+              <p className="note">
+                لينك الـwebhook اللي تحطه في Gumroad:
+                <code dir="ltr"> /api/gumroad/webhook?secret=السر </code>
+              </p>
+            </form>
+
+            <h2 style={{ marginTop: 18 }}>آخر المشتريات</h2>
+            {purchases.length === 0 ? (
+              <p className="note">لا توجد مشتريات مسجّلة بعد.</p>
+            ) : (
+              <div style={{ display: 'grid', gap: 8 }}>
+                {purchases.map((p) => (
+                  <div className="card" key={String(p.sale_id)} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+                    <span dir="ltr" className="meta">{String(p.sale_id)}</span>
+                    <span dir="ltr" className="meta">{String(p.email || '')}</span>
+                    <span className="meta">{Number(p.price_cents || 0) / 100} {String(p.currency || 'usd').toUpperCase()}</span>
+                    <span className="meta">{p.refunded ? 'مسترد' : 'مدفوع'}</span>
+                    <span className="meta" dir="ltr">{String(p.created_at || '').slice(0, 16).replace('T', ' ')}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        );
+      })()}
 
       {tab === 'settings' && (
         <div style={{ display: 'grid', gap: 8 }}>

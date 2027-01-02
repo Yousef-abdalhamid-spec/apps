@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
+import { getPublicSettings, supportLink } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function AppPage({ params }: { params: Promise<{ slug: string }> }) {
   const app = await load((await params).slug);
   if (!app) notFound();
+  const support = supportLink(await getPublicSettings());
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -75,6 +77,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
       <div style={{ display: 'flex', gap: 10, margin: '18px 0' }}>
         {app.apk_path && <a className="btn" href={`/api/download/${app.id}`}>تحميل مباشر</a>}
         {app.play_url && <a className="btn ghost" href={app.play_url} target="_blank" rel="noopener">جوجل بلاي</a>}
+        {support && <a className="btn ghost" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a>}
       </div>
 
       <p style={{ lineHeight: 1.9, whiteSpace: 'pre-wrap' }}>{app.description}</p>
