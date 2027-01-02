@@ -46,3 +46,53 @@ header.site .nav{display:flex;gap:12px;flex-wrap:wrap}
 header.site .topsearch{display:flex;gap:6px;margin-inline-start:auto}
 header.site .topsearch input{min-width:180px}
 footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* ===== muse look ===== */
+:root{ --coral:#f2622f; --coral-soft:#fdeee7; --teal:#12876a; --cream:#fdf8f1; }
+.btn.coral{background:var(--coral);color:#fff}
+.btn.coral:hover{background:#e4541f}
+.card{min-height:100%;}
+.card h3{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .btn{margin-top:auto;width:100%}
+.grid{align-items:stretch}
+
+/* هيرو التطبيق */
+.apphero{position:relative;background:linear-gradient(165deg,#fff,var(--cream));border:1px solid var(--line);border-radius:26px;padding:20px 18px;text-align:center;overflow:hidden}
+.apphero .ic{width:96px;height:96px;border-radius:24px;object-fit:cover;box-shadow:0 10px 24px rgba(31,42,36,.14);background:#fff}
+.apphero h1{font-family:'Cairo',sans-serif;font-size:24px;line-height:1.3;margin:12px 0 4px;color:var(--green);overflow-wrap:anywhere}
+.apphero .dev{color:var(--muted);font-size:13px}
+.apphero .chipsrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--teal);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+.tag.coral{background:var(--coral-soft);color:#b4471f}
+.dlbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:15px;border-radius:16px;background:var(--coral);color:#fff;font-weight:700;font-size:16px}
+.dlbtn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+.section{margin-top:22px}
+.sechead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sechead h2{font-family:'Cairo',sans-serif;font-size:17px;margin:0;color:var(--green)}
+.sechead a{font-size:12px;color:var(--muted)}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.shots img{width:150px;height:266px;object-fit:cover;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+.about{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;line-height:1.9;color:#3c4a43}
+.about.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.about-more{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+.inforows{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.inforows .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.inforows .row:last-child{border-bottom:0}
+.inforows .row b{font-weight:600;color:#2b3a33}
+.inforows .row span{color:var(--muted)}
+.simrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.simcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.simcard img,.simcard .ph{width:56px;height:56px;border-radius:14px;object-fit:cover;margin:0 auto;background:var(--green-soft)}
+.simcard .nm{font-size:12px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.simcard .go{background:var(--coral);color:#fff;border-radius:10px;padding:7px;font-size:12px;font-weight:700;margin-top:auto}
+
+/* شريط تنقل سفلي */
+.bottomnav{display:none}
+@media(max-width:720px){
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(253,248,241,.97);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+  .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .bottomnav a.on{color:var(--teal)}
+  .bottomnav i{font-style:normal;font-size:17px}
+  body{padding-bottom:64px}
+}

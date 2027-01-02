@@ -49,8 +49,9 @@ export default async function HomePage() {
   return (
     <main className="wrap">
       <section className="hero">
-        <h1>حمّل تطبيقاتك المفضلة</h1>
-        <p>تحميل مباشر من الموقع، ولينك رسمي على جوجل بلاي لكل تطبيق.</p>
+        <h1>حقل، اكتشف واستمتع بكل جديد!</h1>
+        <p>آلاف التطبيقات والألعاب في مكان واحد — تحميل مباشر أو من جوجل بلاي.</p>
+        <a className="btn coral" href="/new" style={{ marginTop: 12 }}>تصفح الآن</a>
       </section>
 
       {support && (
@@ -79,6 +80,10 @@ export default async function HomePage() {
         <div className="msg ok">متصل بقاعدة البيانات — لا توجد تطبيقات منشورة بعد.</div>
       )}
 
+      <div className="sechead" style={{ marginTop: 18 }}>
+        <h2>تطبيقات جديدة</h2>
+        <a href="/new">عرض الكل ‹</a>
+      </div>
       <div className="grid">
         {apps.map((a) => (
           <article className="card" key={a.id}>

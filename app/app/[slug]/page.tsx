@@ -1,95 +1,156 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createClient, isConfigured } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static';
 import { getPublicSettings, supportLink } from '@/lib/settings';
+import { decodeName } from '@/lib/text';
 
 export const dynamic = 'force-dynamic';
-
-
 
 type AppRow = {
   id: number; name: string; slug: string; developer: string | null; description: string;
   version: string | null; size_mb: number | null; rating: number; downloads: number;
   icon_path: string | null; play_url: string | null; apk_path: string | null; official_url: string | null;
-  screenshots: string[]; categories: { name: string } | null;
+  screenshots: string[]; categories: { name: string; slug: string } | null;
 };
+
+const SELECT = 'id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,official_url,screenshots,categories(name,slug)';
+
+async function db() {
+  return process.env.STATIC_DEMO ? createStaticClient() : await createClient();
+}
 
 async function load(slug: string): Promise<AppRow | null> {
   if (!isConfigured()) return null;
-  const supabase = process.env.STATIC_DEMO ? createStaticClient() : await createClient();
-  const { data } = await supabase
-    .from('apps')
-    .select('id,name,slug,developer,description,version,size_mb,rating,downloads,icon_path,play_url,apk_path,official_url,screenshots,categories(name)')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .maybeSingle();
+  const supabase = await db();
+  const { data } = await supabase.from('apps').select(SELECT).eq('slug', slug).eq('status', 'published').maybeSingle();
   return (data as unknown as AppRow) ?? null;
-}
-
-export async function generateStaticParams() {
-  if (!process.env.STATIC_DEMO || !isConfigured()) return [];
-  const supabase = createStaticClient();
-  const { data } = await supabase.from('apps').select('slug').eq('status', 'published').limit(200);
-  return (data ?? []).map((r: { slug: string }) => ({ slug: r.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const app = await load((await params).slug);
   if (!app) return { title: 'التطبيق غير موجود' };
+  const name = decodeName(app.name);
   return {
-    title: `${app.name} — تحميل مباشر ولينك جوجل بلاي`,
+    title: `${name} — تحميل مباشر ولينك جوجل بلاي`,
     description: app.description.slice(0, 150),
     alternates: { canonical: `/app/${app.slug}` },
-    openGraph: { title: app.name, description: app.description.slice(0, 150), images: app.icon_path ? [app.icon_path] : [] }
+    openGraph: { title: name, description: app.description.slice(0, 150), images: app.icon_path ? [app.icon_path] : [] }
   };
+}
+
+function fmt(n: number | null | undefined) {
+  return Number(n || 0).toLocaleString('en-US');
 }
 
 export default async function AppPage({ params }: { params: Promise<{ slug: string }> }) {
   const app = await load((await params).slug);
   if (!app) notFound();
+
+  const name = decodeName(app.name);
+  const dev = decodeName(app.developer) || 'مطور';
   const support = supportLink(await getPublicSettings());
+
+  const supabase = await db();
+  const { data: rel } = await supabase
+    .from('apps')
+    .select('id,name,slug,icon_path')
+    .eq('status', 'published')
+    .eq('developer', app.developer)
+    .neq('id', app.id)
+    .limit(8);
+  const related = (rel as { id: number; name: string; slug: string; icon_path: string | null }[]) ?? [];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: app.name,
+    name,
     applicationCategory: app.categories?.name || 'Application',
     operatingSystem: 'Android',
     description: app.description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
   };
 
+  const downloadHref = app.apk_path ? `/api/download/${app.id}` : app.play_url || app.official_url || '#';
+  const downloadLabel = app.apk_path ? 'تحميل مباشر (APK)' : app.play_url ? 'تحميل من Google Play' : 'موقع المطور';
+  const shots = (app.screenshots || []).filter((s) => /^https:\/\//.test(s)).slice(0, 8);
+
   return (
     <main className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="hero" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-        {app.icon_path && (
+
+      <section className="apphero">
+        {app.icon_path ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="ic" src={app.icon_path} alt="" width={72} height={72} />
+          <img className="ic" src={app.icon_path} alt={name} width={96} height={96} />
+        ) : (
+          <div className="ic" aria-hidden />
         )}
-        <div>
-          <h1 style={{ marginBottom: 4 }}>{app.name}</h1>
-          <p>{app.developer} · {app.categories?.name || 'تطبيقات'} · {app.size_mb ? `${app.size_mb} ميجابايت` : ''}</p>
+        <h1>{name}</h1>
+        <div className="dev">{dev}</div>
+        <div className="chipsrow">
+          {app.rating > 0 && <span className="tag">★ {Number(app.rating).toFixed(1)}</span>}
+          {app.size_mb ? <span className="tag">{Number(app.size_mb)} م.ب</span> : null}
+          {app.categories?.name ? <span className="tag coral">{app.categories.name}</span> : null}
+        </div>
+        <a className="dlbtn" href={downloadHref} target={downloadHref.startsWith('/') ? undefined : '_blank'} rel="noopener">
+          {downloadLabel}
+        </a>
+        {app.apk_path && app.play_url ? (
+          <a className="dlbtn secondary" href={app.play_url} target="_blank" rel="noopener">جوجل بلاي</a>
+        ) : null}
+        {support ? <a className="dlbtn secondary" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a> : null}
+      </section>
+
+      {shots.length > 0 && (
+        <section className="section">
+          <div className="sechead"><h2>لقطات من التطبيق</h2><span className="note">عرض الكل ‹</span></div>
+          <div className="shots">
+            {shots.map((s) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={s} src={s} alt={`لقطة من ${name}`} loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="sechead"><h2>عن التطبيق</h2></div>
+        <div className="about">{app.description || 'مفيش وصف للتطبيق ده لحد دلوقتي.'}</div>
+      </section>
+
+      <section className="section">
+        <div className="sechead"><h2>معلومات التطبيق</h2></div>
+        <div className="inforows">
+          <div className="row"><b>{app.version || '—'}</b><span>الإصدار</span></div>
+          <div className="row"><b>{app.size_mb ? `${Number(app.size_mb)} م.ب` : '—'}</b><span>الحجم</span></div>
+          <div className="row"><b>{fmt(app.downloads)}</b><span>عمليات التنزيل</span></div>
+          <div className="row"><b>{app.categories?.name || '—'}</b><span>القسم</span></div>
         </div>
       </section>
 
-      <div style={{ display: 'flex', gap: 10, margin: '18px 0' }}>
-        {app.apk_path && <a className="btn" href={`/api/download/${app.id}`}>تحميل مباشر</a>}
-        {app.play_url && <a className="btn ghost" href={app.play_url} target="_blank" rel="noopener">جوجل بلاي</a>}
-        {!app.play_url && app.official_url && <a className="btn ghost" href={app.official_url} target="_blank" rel="noopener">موقع المطور</a>}
-        {support && <a className="btn ghost" href={support} target="_blank" rel="noopener noreferrer">ادعم المطور</a>}
-      </div>
-
-      <p style={{ lineHeight: 1.9, whiteSpace: 'pre-wrap' }}>{app.description}</p>
-
-      {app.screenshots?.length > 0 && (
-        <div className="grid">
-          {app.screenshots.slice(0, 6).map((s) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={s} src={s} alt="" style={{ width: '100%', borderRadius: 12 }} />
-          ))}
-        </div>
+      {related.length > 0 && (
+        <section className="section">
+          <div className="sechead">
+            <h2>المزيد من {dev}</h2>
+            <Link href={`/developer/${encodeURIComponent(app.developer || '')}`}>عرض الكل ‹</Link>
+          </div>
+          <div className="simrow">
+            {related.map((r) => (
+              <Link className="simcard" key={r.id} href={`/app/${r.slug}`}>
+                {r.icon_path ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={r.icon_path} alt="" width={56} height={56} loading="lazy" />
+                ) : (
+                  <div className="ph" aria-hidden />
+                )}
+                <span className="nm">{decodeName(r.name)}</span>
+                <span className="go">تحميل</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
     </main>
   );

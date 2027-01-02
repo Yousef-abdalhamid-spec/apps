@@ -30,7 +30,16 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {q ? (
         <>
           <p className="note">{total.toLocaleString('en-US')} نتيجة عن «{q}»</p>
-          {total === 0 ? <p className="note">مفيش نتائج مطابقة. جرّب كلمة أقصر أو اسم المطور.</p> : <AppGrid apps={apps} />}
+          {total === 0 ? (
+            <div className="hero" style={{ textAlign: 'center' }}>
+              <h2 style={{ margin: '0 0 6px' }}>مفيش نتائج لـ«{q}»</h2>
+              <p className="note">جرّب كلمة أقصر، أو اسم المطور، أو ابدأ من الأقسام:</p>
+              <p style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+                <a className="btn coral" href="/new">أحدث التطبيقات</a>
+                <a className="btn ghost" href="/developer">المطورون</a>
+              </p>
+            </div>
+          ) : <AppGrid apps={apps} />}
           <Pager page={page} total={total} per={PER_PAGE} base={`/search?q=${encodeURIComponent(q)}`} />
         </>
       ) : (

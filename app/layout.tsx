@@ -33,6 +33,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         {children}
+        <nav className="bottomnav" aria-label="التنقل السفلي">
+          <a href="/" className="on"><i>⌂</i>الرئيسية</a>
+          <a href="/new"><i>▤</i>التطبيقات</a>
+          <a href="/#cats"><i>▦</i>الأقسام</a>
+          <a href="/search"><i>⌕</i>البحث</a>
+          <a href="/login"><i>☺</i>حسابي</a>
+        </nav>
         <footer className="site">
           <div className="wrap footer-links">
             <a href="/new">أحدث التطبيقات</a>
