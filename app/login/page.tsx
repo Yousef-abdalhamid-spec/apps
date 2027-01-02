@@ -45,12 +45,17 @@ export default function LoginPage() {
             <button className="btn" type="submit" disabled={busy}>
               {busy ? 'جارٍ...' : mode === 'in' ? 'دخول' : 'إنشاء الحساب'}
             </button>
-            <button className="btn ghost" type="button" onClick={() => { setMode(mode === 'in' ? 'up' : 'in'); setMsg(null); }}>
+            <a className="btn ghost" href={mode === 'in' ? '/signup' : '/login'}>
               {mode === 'in' ? 'حساب جديد' : 'لدي حساب'}
-            </button>
+            </a>
           </div>
         </form>
         {msg && <div className={msg.ok ? 'msg ok' : 'msg'}>{msg.t}</div>}
+        {mode === 'in' && (
+          <p className="note" style={{ marginTop: 10 }}>
+            <a href="/forgot" style={{ color: 'var(--green)', fontWeight: 700 }}>نسيت كلمة المرور؟</a>
+          </p>
+        )}
         <p className="note">
           الحماية بخطوتين (Google Authenticator) تُطلب تلقائيًا بعد الدخول إذا كانت مفعّلة على الحساب.
         </p>
