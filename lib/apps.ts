@@ -5,9 +5,10 @@ export const PER_PAGE = 24;
 export type AppCard = {
   id: number; name: string; slug: string; developer: string | null;
   rating: number; icon_path: string | null; play_url: string | null; apk_path: string | null; official_url: string | null;
+  size_mb?: number | null; created_at?: string | null; categories?: { name: string } | null;
 };
 
-const SELECT = 'id,name,slug,developer,rating,icon_path,play_url,apk_path,official_url';
+const SELECT = 'id,name,slug,developer,rating,icon_path,play_url,apk_path,official_url,size_mb,created_at,categories(name)';
 
 export async function listApps(opts: { page?: number; categoryId?: number | null; developer?: string | null; os?: string | null } = {}) {
   const db = createStaticClient();
@@ -19,7 +20,7 @@ export async function listApps(opts: { page?: number; categoryId?: number | null
   if (opts.os) q = q.eq('os', opts.os);
   const { data, count, error } = await q.order('created_at', { ascending: false }).range(from, from + PER_PAGE - 1);
   if (error) return { apps: [] as AppCard[], total: 0, page };
-  return { apps: (data as AppCard[]) ?? [], total: count ?? 0, page };
+  return { apps: (data as unknown as AppCard[]) ?? [], total: count ?? 0, page };
 }
 
 export async function searchApps(q: string, page = 1) {
@@ -34,7 +35,7 @@ export async function searchApps(q: string, page = 1) {
     .order('downloads', { ascending: false })
     .range(from, from + PER_PAGE - 1);
   if (error) return { apps: [] as AppCard[], total: 0, page };
-  return { apps: (data as AppCard[]) ?? [], total: count ?? 0, page };
+  return { apps: (data as unknown as AppCard[]) ?? [], total: count ?? 0, page };
 }
 
 export async function getCategories() {
@@ -49,9 +50,20 @@ export async function getCategory(slug: string) {
   return (data as { id: number; name: string; slug: string } | null) ?? null;
 }
 
-export async function listDevelopers(page = 1) {
+export async function listDevelopers(page = 1, q = '', sort: 'apps' | 'name' = 'apps') {
   const db = createStaticClient();
   const from = (Math.max(1, page) - 1) * 50;
-  const { data, count } = await db.from('developers').select('name,apps_count', { count: 'exact' }).order('apps_count', { ascending: false }).range(from, from + 49);
+  let query = db.from('developers').select('name,apps_count', { count: 'exact' });
+  if (q) query = query.ilike('name', `%${q.replace(/[%,()]/g, ' ')}%`);
+  const { data, count } = await query
+    .order(sort === 'name' ? 'name' : 'apps_count', { ascending: sort === 'name' })
+    .range(from, from + 49);
   return { devs: (data as { name: string; apps_count: number }[]) ?? [], total: count ?? 0, page: Math.max(1, page) };
+}
+
+export async function developerStats(name: string) {
+  const db = createStaticClient();
+  const { data } = await db.from('developer_stats').select('apps_count,downloads_sum,rating_avg').eq('name', name).maybeSingle();
+  const r = data as { apps_count: number; downloads_sum: number; rating_avg: number | null } | null;
+  return { apps_count: Number(r?.apps_count || 0), downloads_sum: Number(r?.downloads_sum || 0), rating_avg: r?.rating_avg ?? null };
 }

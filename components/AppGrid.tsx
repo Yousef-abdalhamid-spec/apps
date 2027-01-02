@@ -16,6 +16,7 @@ export default function AppGrid({ apps }: { apps: AppCard[] }) {
           )}
           <h3 className="bidi"><Link href={`/app/${a.slug}`}>{decodeName(a.name)}</Link></h3>
           <span className="meta bidi">{decodeName(a.developer) || 'مطور'}</span>
+          <span className="meta2">{[Array.isArray(a.categories) ? a.categories[0]?.name : a.categories?.name, a.size_mb ? `${Number(a.size_mb)} م.ب` : ''].filter(Boolean).join(' · ') || 'تطبيق'}</span>
           <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
             {a.apk_path ? (
               <a className="btn coral" href={`/api/download/${a.id}`}>تحميل مباشر</a>
