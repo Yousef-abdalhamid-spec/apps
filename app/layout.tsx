@@ -23,6 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="nav">
               <a href="/new">الأحدث</a>
               <a href="/developer">المطورون</a>
+              <a href="/guides">شروحات</a>
+              <a href="/request">اطلب تطبيق</a>
               <a href="/upload">أضف تطبيقك</a>
               <a href="/login">حسابي</a>
             </nav>
@@ -47,6 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/upload">أضف تطبيقك</a>
             <a href="/privacy">الخصوصية</a>
             <a href="/terms">الشروط</a>
+            <a href="/guides">شروحات بالصور</a>
+            <a href="/request">اطلب تطبيقًا</a>
             <a href="/support">الدعم</a>
             <span>© {new Date().getFullYear()} متجر التطبيقات — كل الحقوق محفوظة.</span>
           </div>
