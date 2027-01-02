@@ -1,0 +1,35 @@
+name: Clean blank icons (resumable)
+
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [v2]
+    paths:
+      - 'scripts/clean-icons.mjs'
+      - '.github/workflows/clean-icons.yml'
+
+concurrency:
+  group: clean-icons
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run cleanup batch
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL_V1 }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY_V1 }}
+        run: node scripts/clean-icons.mjs --batch 3000 --min-bytes 2500 | tee /tmp/clean.log
+      - name: Summary
+        if: always()
+        run: |
+          echo "### تنظيف الأيقونات" >> $GITHUB_STEP_SUMMARY
+          tail -3 /tmp/clean.log >> $GITHUB_STEP_SUMMARY || true
