@@ -48,10 +48,14 @@ export default async function HomePage() {
   const cats = await getCategories();
   return (
     <main className="wrap">
-      <section className="hero">
-        <h1>حقل، اكتشف واستمتع بكل جديد!</h1>
-        <p>آلاف التطبيقات والألعاب في مكان واحد — تحميل مباشر أو من جوجل بلاي.</p>
-        <a className="btn coral" href="/new" style={{ marginTop: 12 }}>تصفح الآن</a>
+      <section className="hero-muse">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="art" src="/muse/hero-character.png" alt="" width={190} height={285} />
+        <div className="txt">
+          <h1>حمّل، اكتشف واستمتع بكل جديد!</h1>
+          <p>آلاف التطبيقات والألعاب في مكان واحد — تحميل مباشر أو من جوجل بلاي.</p>
+          <a className="btn coral" href="/new" style={{ marginTop: 12 }}>تصفح الآن</a>
+        </div>
       </section>
 
       {support && (
@@ -62,10 +66,10 @@ export default async function HomePage() {
         </section>
       )}
 
-      <nav className="chips" aria-label="الأقسام" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '14px 0' }}>
-        <a className="btn ghost" href="/new">الأحدث</a>
+      <nav className="chips" aria-label="الأقسام" id="cats">
+        <a className="chip on" href="/new">الكل</a>
         {cats.map((c) => (
-          <a className="btn ghost" key={c.slug} href={`/category/${c.slug}`}>{c.name}</a>
+          <a className="chip" key={c.slug} href={`/category/${c.slug}`}>{c.name}</a>
         ))}
       </nav>
 

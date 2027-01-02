@@ -5,8 +5,8 @@
 @font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/cairo-800-arabic.woff2) format('woff2')}
 
 :root{
-  --bg:#fbf7f0; --card:#ffffff; --ink:#1f2a24; --muted:#6b7a72;
-  --green:#0f5132; --green-soft:#e8f3ec; --accent:#e2703a; --line:#e9e2d6;
+  --bg:#FCFAEE; --card:#ffffff; --ink:#14261f; --muted:#6b7a72;
+  --green:#00785A; --green-soft:#e8f3ec; --accent:#FB6436; --line:#ece5d7;
   --radius:16px;
 }
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ header.site .topsearch input{min-width:180px}
 footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 
 /* ===== muse look ===== */
-:root{ --coral:#f2622f; --coral-soft:#fdeee7; --teal:#12876a; --cream:#fdf8f1; }
+:root{ --coral:#FB6436; --coral-soft:#fdeee7; --teal:#00A272; --cream:#FCFAEE; }
 .btn.coral{background:var(--coral);color:#fff}
 .btn.coral:hover{background:#e4541f}
 .card{min-height:100%;}
@@ -96,3 +96,15 @@ footer.site .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:cente
   .bottomnav i{font-style:normal;font-size:17px}
   body{padding-bottom:64px}
 }
+
+/* هيرو muse */
+.hero-muse{position:relative;display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 6px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#eaf6f0,#fff7ee);border:1px solid var(--line);padding:16px}
+.hero-muse .txt{position:relative;z-index:2}
+.hero-muse h1{font-family:'Cairo',sans-serif;font-size:23px;line-height:1.35;margin:0 0 6px;color:var(--green)}
+.hero-muse p{margin:0;font-size:13px;color:#4b5a53}
+.hero-muse .art{position:absolute;inset-inline-start:-30px;bottom:-10px;width:190px;opacity:.95;pointer-events:none}
+@media(min-width:721px){ .hero-muse{grid-template-columns:1.4fr .6fr;align-items:center;padding:22px} .hero-muse .art{position:static;width:260px;justify-self:center;opacity:1} }
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.chips .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#3c4a43}
+.chips .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
