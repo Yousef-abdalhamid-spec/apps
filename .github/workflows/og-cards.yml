@@ -1,6 +1,11 @@
 name: OG cards (batched, resumable)
 
 on:
+  push:
+    branches: [v2]
+    paths:
+      - 'scripts/og-cards.mjs'
+      - '.github/workflows/og-cards.yml'
   schedule:
     - cron: '15 */6 * * *'   # كل 6 ساعات
   workflow_dispatch:
